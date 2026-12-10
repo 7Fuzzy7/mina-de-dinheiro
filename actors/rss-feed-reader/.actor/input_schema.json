@@ -1,0 +1,50 @@
+{
+  "title": "RSS & Atom Feed Reader input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Feed or website URLs",
+      "type": "array",
+      "description": "RSS/Atom feed URLs, or website pages whose feeds should be auto-discovered (via <link rel=alternate> or common paths like /feed).",
+      "editor": "requestListSources",
+      "prefill": [{"url": "https://blog.apify.com"}]
+    },
+    "maxResults": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Maximum number of feed items to return across all feeds. You are charged only for items returned.",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Only return items whose title, summary or categories contain at least one of these words (case-insensitive).",
+      "editor": "stringList",
+      "default": []
+    },
+    "publishedAfter": {
+      "title": "Published after (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only return items published on or after this date.",
+      "editor": "textfield"
+    },
+    "onlyNew": {
+      "title": "Only new items (monitoring mode)",
+      "type": "boolean",
+      "description": "Remember items from previous runs with the same feeds and return only new ones. Schedule the Actor for a news or content alert feed.",
+      "default": false
+    },
+    "maxItemsPerFeed": {
+      "title": "Max items per feed",
+      "type": "integer",
+      "description": "Safety limit on items read from each single feed.",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "required": ["startUrls"]
+}

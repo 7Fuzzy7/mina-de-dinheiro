@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "name": "rss-feed-reader",
+  "title": "RSS & Atom Feed Reader",
+  "description": "Read any RSS or Atom feed, or auto-discover feeds from a website. Clean items with title, link, date, author, summary and categories; keyword and date filters; monitoring mode for new items only.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "published",
+              "title",
+              "url",
+              "feedTitle",
+              "author",
+              "categories"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 1800
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}
