@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest apify httpx
+      - name: Testes da operação
+        run: python -m pytest -q tests
+      - name: Portão de qualidade de cada Actor
+        run: |
+          shopt -s nullglob
+          status=0
+          for d in actors/*/; do
+            echo "== $d"
+            (cd "$d" && python -m pytest -q tests) || status=1
+            python factory/quality_gate.py "$d" || echo "(ainda não publicável)"
+          done
+          exit $status

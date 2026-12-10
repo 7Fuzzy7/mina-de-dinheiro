@@ -1,0 +1,35 @@
+name: Inteligencia de mercado
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 06:17 em Brasília
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency: intel
+
+jobs:
+  intel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Testes
+        run: python -m pytest -q tests
+      - name: Coleta (5.000 Actors mais populares)
+        run: python intel/collect.py --max 5000
+      - name: Relatório
+        run: python intel/analyze.py
+      - name: Salvar
+        run: |
+          git config user.name "operacao-bot"
+          git config user.email "operacao-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Inteligência de mercado $(date +%F)"
+          git push

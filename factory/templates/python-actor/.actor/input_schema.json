@@ -1,0 +1,16 @@
+{
+  "title": "{{TITLE}} input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "maxResults": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "Maximum number of results to return (and to be charged for).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 100000
+    }
+  },
+  "required": []
+}

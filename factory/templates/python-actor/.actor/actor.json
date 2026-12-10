@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "{{NAME}}",
+  "title": "{{TITLE}}",
+  "description": "{{DESCRIPTION}}",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {},
+          "display": {"component": "table"}
+        }
+      }
+    }
+  }
+}
