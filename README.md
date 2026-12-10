@@ -1,6 +1,6 @@
 # Operação de Receita — infraestrutura
 
-Repositório privado da operação do Pedro. Estado e decisões: doc "Operação de Receita — Central de Controle" no Claude.
+Ferramentas de pesquisa de mercado, fábrica e operação de Actors para a Apify Store. Repositório público: nenhum token ou dado pessoal fica aqui; credenciais existem só como segredos do GitHub Actions.
 
 | Pasta | O que faz |
 | --- | --- |

@@ -36,7 +36,7 @@ def check(actor_dir, run_tests=True):
     add("sem login nem burlar bloqueio", src.get("requires_login") is False and src.get("bypasses_blocking") is False)
     add("sem dados pessoais", src.get("personal_data") is False)
     add("termos da fonte permitem uso automatizado", src.get("terms_allow_automation") is True, src.get("terms_url", ""))
-    add("sem conflito com o emprego do Pedro", spec.get("employer_conflict") is False)
+    add("sem conflito de interesse", spec.get("conflict_of_interest") is False)
     add("evidência de demanda registrada", bool(spec.get("demand_evidence")), str(spec.get("demand_evidence", ""))[:120])
 
     actor_json = d / ".actor" / "actor.json"

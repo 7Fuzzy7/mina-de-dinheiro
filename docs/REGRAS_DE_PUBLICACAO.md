@@ -1,12 +1,12 @@
 # Regras de publicação e de avaliação de Actors
 
-Proposta para aprovação do Pedro. Enquanto não for aprovada, cada publicação depende de aprovação individual.
+Proposta para aprovação do dono da conta. Enquanto não for aprovada, cada publicação depende de aprovação individual.
 
 ## 1. Quando um Actor pode ser publicado sem nova aprovação
 
 Todas as condições abaixo, sem exceção:
 
-1. **Portão de qualidade aprovado:** `python factory/quality_gate.py actors/<nome>` termina em PUBLICÁVEL (fonte oficial ou aberta, sem login, sem burlar bloqueios, sem dados pessoais, termos da fonte permitem automação, sem conflito com o emprego, evidência de demanda, README completo, margem ≥ 50%, sem segredos, testes passando).
+1. **Portão de qualidade aprovado:** `python factory/quality_gate.py actors/<nome>` termina em PUBLICÁVEL (fonte oficial ou aberta, sem login, sem burlar bloqueios, sem dados pessoais, termos da fonte permitem automação, sem conflito de interesse, evidência de demanda, README completo, margem ≥ 50%, sem segredos, testes passando).
 2. **Teste real:** pelo menos 3 execuções na Apify com entradas diferentes, todas com sucesso, e o resultado conferido por amostragem.
 3. **Custo:** execução típica abaixo de US$ 0,01 de custo de plataforma e nenhum uso de proxy residencial sem aprovação.
 4. **Limite do plano:** o consumo projetado do mês continua dentro dos créditos gratuitos da conta.

@@ -3,7 +3,7 @@
   "title": "RSS & Atom Feed Reader",
   "description": "Read any RSS or Atom feed, or auto-discover feeds from a website, and get clean items with title, link, date, author, summary and categories. Monitoring mode returns only new items.",
   "status": "pronto para publicar",
-  "employer_conflict": false,
+  "conflict_of_interest": false,
   "demand_evidence": "Apify Store (cópia de set/2026 da API pública), busca 'rss feed': santamaria-automations/rss-feed-reader 70 usuários/30d, automation-lab/rss-feed-reader 40, technicaldost/rss-feed-scraper 13; nenhum com avaliação. Preços US$ 0,00115–0,002/item.",
   "data_source": {
     "url": "Feeds RSS/Atom publicados pelos próprios sites",

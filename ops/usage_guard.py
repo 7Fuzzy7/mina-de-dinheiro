@@ -1,4 +1,4 @@
-"""Trava de custo: impede passar dos créditos gratuitos da conta Apify do Pedro.
+"""Trava de custo: impede passar dos créditos gratuitos da conta Apify.
 
 1. Fixa o teto de gasto mensal da conta (maxMonthlyUsageUsd) no valor gratuito.
 2. Se o uso do mês passar de ALERT_SHARE do teto, aborta as execuções em andamento

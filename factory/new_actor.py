@@ -21,7 +21,7 @@ def spec_skeleton(name, title, description):
         "title": title,
         "description": description,
         "status": "ideia",
-        "employer_conflict": None,
+        "conflict_of_interest": None,
         "demand_evidence": "",
         "data_source": {
             "url": "",

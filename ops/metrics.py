@@ -1,4 +1,4 @@
-"""Coleta métricas reais dos Actors do Pedro e grava data/ops/metrics.json.
+"""Coleta métricas reais dos Actors da conta e grava data/ops/metrics.json.
 
 Usuários e execuções vêm da API. Receita e pagamentos não têm endpoint público
 documentado; ficam como null até serem lidos no Console (aba Insights).
