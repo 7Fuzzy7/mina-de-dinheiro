@@ -22,6 +22,7 @@ jobs:
           status=0
           for d in actors/*/; do
             echo "== $d"
+            pip install -q -r "$d/requirements.txt"
             (cd "$d" && python -m pytest -q tests) || status=1
             python factory/quality_gate.py "$d" || echo "(ainda não publicável)"
           done

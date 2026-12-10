@@ -35,10 +35,11 @@ jobs:
       - name: Deploy dos Actors aprovados no portão de qualidade
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: |
-          pip install -q pytest apify httpx defusedxml
+          pip install -q pytest
           npm install -g apify-cli@latest >/dev/null
           apify login --token "$APIFY_TOKEN" >/dev/null
           for d in actors/*/; do
+            pip install -q -r "$d/requirements.txt"
             if python factory/quality_gate.py "$d" >/dev/null; then
               echo "== deploy $d"; (cd "$d" && apify push --force)
             else
