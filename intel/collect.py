@@ -104,3 +104,4 @@ if __name__ == "__main__":
     ap.add_argument("--max", type=int, default=5000)
     args = ap.parse_args()
     print(save(collect(args.max)))
+# Coleta diária via .github/workflows/intel.yml
