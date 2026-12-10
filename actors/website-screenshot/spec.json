@@ -1,0 +1,36 @@
+{
+  "name": "website-screenshot",
+  "title": "Website Screenshot",
+  "description": "Take full-page or viewport screenshots of any list of URLs as PNG, JPEG or PDF, with desktop, tablet and mobile presets, delays and element hiding. Pay only per successful screenshot.",
+  "status": "pronto para publicar",
+  "conflict_of_interest": false,
+  "demand_evidence": "Coleta real de 10/12/2026 (5.000 Actors mais populares): apify/screenshot-url 2.554 usuários em 30 dias, nota 3,88 (20 avaliações), cobra só computação; cheapapi/website-screenshot-api 387 a US$ 0,00089; moonweil/url-screenshot-api 157 a US$ 0,004; i-scraper/website-screenshot 58 a US$ 0,006. Nicho com ~3.700 usuários/mês e líder mal avaliado.",
+  "data_source": {
+    "url": "Páginas públicas indicadas pelo próprio usuário, abertas em navegador padrão",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "screenshot",
+    "price_usd": 0.002,
+    "typical_run": {
+      "results": 20,
+      "price_per_result": 0.002,
+      "start_fee": 0.0,
+      "memory_gb": 1.0,
+      "seconds": 120,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.0
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  }
+}

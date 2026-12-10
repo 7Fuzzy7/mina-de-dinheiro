@@ -1,0 +1,85 @@
+# Website Screenshot
+
+Capture any list of web pages as full-page PNG or JPEG images or printable PDFs, from desktop, laptop, tablet or mobile viewports. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay only for screenshots that succeed.
+
+## What it does
+
+- **Full-page or viewport** screenshots of any public URL, in **PNG, JPEG or PDF**.
+- **Device presets**: desktop 1440×900, laptop 1280×800, tablet 820×1180 (2× pixels) and mobile 390×844 (3× pixels, touch).
+- **Clean captures**: hide cookie banners, chat widgets or ads with CSS selectors; add an extra delay for animations and lazy-loaded images; choose when a page counts as loaded.
+- **Bulk**: thousands of URLs per run, two pages in parallel, each file stored with a direct public link.
+- **Metadata** per page: final URL after redirects, HTTP status, page title, file size and timestamp.
+- **Fair billing**: pages that fail to load are recorded with the error and are never charged.
+
+Typical uses: visual monitoring and archiving, website audits and client reports, design and competitor reviews, QA across devices, thumbnails for directories, and giving AI agents a visual snapshot of a page.
+
+## Input
+
+| Field | What it does |
+| --- | --- |
+| `urls` | Pages to capture. Required. |
+| `device` | `desktop` (default), `laptop`, `tablet` or `mobile`. |
+| `format` | `png` (default), `jpeg` or `pdf`. |
+| `fullPage` | Whole scrollable page (default) or only the visible viewport. |
+| `waitUntil` | `load` (default), `domcontentloaded` or `networkidle`. |
+| `delayMs` | Extra wait after loading, up to 30 seconds. |
+| `hideSelectors` | CSS selectors to hide, e.g. `#onetrust-banner-sdk`. |
+| `jpegQuality` | 1–100 when the format is JPEG. |
+| `pageTimeoutSecs` | Per-page time limit (default 45). |
+| `maxResults` | Maximum screenshots in the run (default 100). |
+
+```json
+{
+  "urls": [{ "url": "https://www.example.com" }, { "url": "https://www.example.org/pricing" }],
+  "device": "mobile",
+  "format": "jpeg",
+  "hideSelectors": ["#cookie-banner"]
+}
+```
+
+## Output
+
+Each screenshot is saved in the run's key-value store, and one dataset row describes it:
+
+```json
+{
+  "url": "https://www.example.com",
+  "finalUrl": "https://www.example.com/",
+  "httpStatus": 200,
+  "title": "Example Domain",
+  "device": "mobile",
+  "format": "jpeg",
+  "fullPage": true,
+  "bytes": 184233,
+  "takenAt": "2026-12-10T17:31:08+00:00",
+  "screenshotKey": "www-example-com-1b2df4ff0f.jpeg",
+  "screenshotUrl": "https://api.apify.com/v2/key-value-stores/.../records/www-example-com-1b2df4ff0f.jpeg"
+}
+```
+
+Pages that fail produce a row with `error` and `errorMessage` and are not charged.
+
+## Pricing
+
+Pay per result: **$2.00 per 1,000 screenshots** ($0.002 each), the same price for PNG, JPEG and PDF and for every device. No start fee and no charge for failed pages. `maxResults` and the maximum cost per run you can set in Apify Console both cap what a run can spend.
+
+## Data source and legal
+
+The Actor opens the public URLs you provide in a standard headless Chromium browser, exactly as a visitor would, and saves what it sees. It does not log in, solve CAPTCHAs, bypass paywalls or access controls, or extract personal data. You are responsible for having the right to capture and use the pages you submit and for respecting each website's terms and copyright.
+
+## Limits
+
+- Pages that require a login, sit behind a paywall or block automated browsers may fail or show a blocked page; such failures are not charged.
+- Full-page captures are limited to 20,000 px in height; taller pages fall back to the viewport.
+- PDF output uses A4 paper size with backgrounds.
+- Screenshots stay in the run's storage for your Apify plan's data retention period; download them if you need them longer.
+
+## FAQ
+
+**Can I remove cookie banners?** Yes. Add their CSS selectors to `hideSelectors`. Common ones are `#onetrust-banner-sdk`, `#CybotCookiebotDialog` and `.cc-window`.
+
+**Why is my screenshot blank or missing images?** Try `waitUntil: networkidle` or add `delayMs` of 2,000–5,000 for sites that load content late.
+
+**Can an AI agent use it?** Yes, through the Apify API or MCP server; each row includes a direct image link.
+
+**Need another device size or format?** Open an issue on the Actor's Issues tab.

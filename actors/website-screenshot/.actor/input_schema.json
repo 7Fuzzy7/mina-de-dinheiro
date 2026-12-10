@@ -1,0 +1,84 @@
+{
+  "title": "Website Screenshot input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs",
+      "type": "array",
+      "description": "Pages to capture. Each URL produces one screenshot (or PDF).",
+      "editor": "requestListSources",
+      "prefill": [{"url": "https://apify.com"}]
+    },
+    "device": {
+      "title": "Device",
+      "type": "string",
+      "description": "Viewport preset: desktop (1440x900), laptop (1280x800), tablet (820x1180, 2x) or mobile (390x844, 3x, touch).",
+      "editor": "select",
+      "enum": ["desktop", "laptop", "tablet", "mobile"],
+      "default": "desktop"
+    },
+    "format": {
+      "title": "Format",
+      "type": "string",
+      "description": "PNG (lossless), JPEG (smaller files) or PDF (A4, printable, with backgrounds).",
+      "editor": "select",
+      "enum": ["png", "jpeg", "pdf"],
+      "default": "png"
+    },
+    "fullPage": {
+      "title": "Full page",
+      "type": "boolean",
+      "description": "Capture the whole scrollable page instead of only the visible viewport (pages taller than 20,000 px fall back to the viewport).",
+      "default": true
+    },
+    "waitUntil": {
+      "title": "Wait until",
+      "type": "string",
+      "description": "When the page counts as loaded: load, domcontentloaded or networkidle (slower, best for heavy JavaScript sites).",
+      "editor": "select",
+      "enum": ["load", "domcontentloaded", "networkidle"],
+      "default": "load"
+    },
+    "delayMs": {
+      "title": "Extra delay (ms)",
+      "type": "integer",
+      "description": "Wait this many milliseconds after loading, e.g. for animations or lazy images.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 30000
+    },
+    "hideSelectors": {
+      "title": "Hide elements (CSS selectors)",
+      "type": "array",
+      "description": "CSS selectors of elements to hide before capturing, such as cookie banners or chat widgets.",
+      "editor": "stringList",
+      "default": []
+    },
+    "jpegQuality": {
+      "title": "JPEG quality",
+      "type": "integer",
+      "description": "Quality from 1 to 100 when format is JPEG.",
+      "default": 80,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "pageTimeoutSecs": {
+      "title": "Page timeout (seconds)",
+      "type": "integer",
+      "description": "Give up on a page after this many seconds. Failed pages are not charged.",
+      "default": 45,
+      "minimum": 5,
+      "maximum": 120
+    },
+    "maxResults": {
+      "title": "Max screenshots",
+      "type": "integer",
+      "description": "Maximum number of URLs to capture in this run. You are charged only for successful screenshots.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "required": ["urls"]
+}

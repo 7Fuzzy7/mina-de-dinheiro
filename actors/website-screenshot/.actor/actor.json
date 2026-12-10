@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "name": "website-screenshot",
+  "title": "Website Screenshot",
+  "description": "Full-page or viewport screenshots of any list of URLs as PNG, JPEG or PDF. Desktop, tablet and mobile presets, delays, cookie-banner hiding, public file links. Pay only per successful screenshot.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "url",
+              "screenshotUrl",
+              "httpStatus",
+              "title",
+              "device",
+              "format",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "screenshotUrl": {
+                "label": "Screenshot",
+                "format": "image"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 1024,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 1024,
+  "maxMemoryMbytes": 4096
+}
