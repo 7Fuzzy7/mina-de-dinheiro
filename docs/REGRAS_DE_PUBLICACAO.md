@@ -13,7 +13,7 @@ Todas as condições abaixo, sem exceção:
 5. **Não redundante:** não repete um Actor nosso e acrescenta algo concreto aos 3 concorrentes mais usados do nicho (cobertura, preço, formato, confiabilidade).
 6. **Texto honesto:** README sem promessas de resultado, sem avaliações ou números inventados, identificando a fonte dos dados.
 
-Qualquer item fora disso (proxy residencial, API paga, fonte com termos ambíguos, dado pessoal, preço acima de US$ 0,01 por resultado) volta para aprovação do Pedro.
+Qualquer item fora disso (proxy residencial, API paga, fonte com termos ambíguos, dado pessoal, preço acima de US$ 0,01 por resultado) volta para aprovação do dono da conta.
 
 ## 2. Avaliação de cada Actor publicado (dias 7, 15, 30 e 60)
 
