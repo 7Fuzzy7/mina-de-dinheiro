@@ -21,7 +21,7 @@ MIN_README_WORDS = 300
 
 
 def check(actor_dir, run_tests=True):
-    d = pathlib.Path(actor_dir)
+    d = pathlib.Path(actor_dir).resolve()
     results = []
 
     def add(name, ok, detail=""):

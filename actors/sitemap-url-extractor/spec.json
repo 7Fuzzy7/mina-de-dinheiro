@@ -1,0 +1,36 @@
+{
+  "name": "sitemap-url-extractor",
+  "title": "Sitemap URL Extractor",
+  "description": "Extract every URL from any website's sitemaps: auto-discovers sitemaps via robots.txt, follows sitemap indexes and .gz files, returns lastmod, priority, hreflang alternates and image counts, with filters and a monitoring mode that returns only new URLs.",
+  "status": "pronto para publicar",
+  "employer_conflict": false,
+  "demand_evidence": "Apify Store (cópia de set/2026 da API pública): apify/sitemap-extractor 56 usuários em 30 dias, nota 3,24 (8 avaliações), US$ 0,0005/URL; boxbox10/sitemap-extractor 35; maged120/get-urls-pro 19; demais <10. Demanda total ~140 usuários/30d com líder mal avaliado.",
+  "data_source": {
+    "url": "Sitemaps XML e robots.txt publicados pelos próprios sites",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "https://www.sitemaps.org/protocol.html",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "url",
+    "price_usd": 0.0004,
+    "typical_run": {
+      "results": 1000,
+      "price_per_result": 0.0004,
+      "start_fee": 0.0,
+      "memory_gb": 0.25,
+      "seconds": 20,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.0
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  }
+}

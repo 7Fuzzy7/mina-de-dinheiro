@@ -1,0 +1,57 @@
+{
+  "title": "Sitemap URL Extractor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Websites or sitemap URLs",
+      "type": "array",
+      "description": "Website home pages (sitemaps are discovered via robots.txt and standard paths) or direct sitemap URLs (.xml or .xml.gz).",
+      "editor": "requestListSources",
+      "prefill": [{"url": "https://apify.com"}]
+    },
+    "maxResults": {
+      "title": "Max URLs",
+      "type": "integer",
+      "description": "Maximum number of URLs to return across all websites. You are charged only for URLs returned.",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "includePatterns": {
+      "title": "Include patterns (regex)",
+      "type": "array",
+      "description": "Only return URLs that match at least one of these regular expressions, e.g. /blog/.",
+      "editor": "stringList",
+      "default": []
+    },
+    "excludePatterns": {
+      "title": "Exclude patterns (regex)",
+      "type": "array",
+      "description": "Skip URLs that match any of these regular expressions, e.g. /tag/ or \\.pdf$.",
+      "editor": "stringList",
+      "default": []
+    },
+    "modifiedAfter": {
+      "title": "Modified after (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only return URLs whose sitemap lastmod is on or after this date. URLs without lastmod are skipped when set.",
+      "editor": "textfield"
+    },
+    "onlyNew": {
+      "title": "Only new URLs (monitoring mode)",
+      "type": "boolean",
+      "description": "Remember URLs from previous runs with the same websites and return only URLs not seen before. Schedule the Actor to get a daily feed of new pages.",
+      "default": false
+    },
+    "maxSitemaps": {
+      "title": "Max sitemap files per website",
+      "type": "integer",
+      "description": "Safety limit on how many sitemap files (including nested indexes) are read per website.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  },
+  "required": ["startUrls"]
+}

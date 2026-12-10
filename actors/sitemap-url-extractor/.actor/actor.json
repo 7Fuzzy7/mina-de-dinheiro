@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "name": "sitemap-url-extractor",
+  "title": "Sitemap URL Extractor",
+  "description": "Extract every URL from any website's XML sitemaps. Auto-discovers sitemaps via robots.txt, follows indexes and .gz files, returns lastmod, priority and hreflang, with regex/date filters and a monitoring mode for new URLs only.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "site",
+              "url",
+              "lastmod",
+              "changefreq",
+              "priority",
+              "imageCount",
+              "sitemapUrl"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

@@ -1,6 +1,9 @@
 name: Inteligencia de mercado
 
 on:
+  push:
+    branches: [main]
+    paths: ["intel/**"]
   schedule:
     - cron: "17 9 * * *"   # 06:17 em Brasília
   workflow_dispatch: {}

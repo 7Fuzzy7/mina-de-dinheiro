@@ -1,0 +1,56 @@
+name: Operacao (trava de custo, deploy e metricas)
+
+on:
+  push:
+    branches: [main]
+    paths: ["actors/**"]
+  schedule:
+    - cron: "7 */3 * * *"   # a cada 3 horas: trava de custo e métricas
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency: ops
+
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verificar segredo
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then echo "Segredo APIFY_TOKEN não configurado"; exit 1; fi
+      - name: Trava de custo
+        run: python ops/usage_guard.py
+      - name: Deploy dos Actors aprovados no portão de qualidade
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          pip install -q pytest apify httpx defusedxml
+          npm install -g apify-cli@latest >/dev/null
+          apify login --token "$APIFY_TOKEN" >/dev/null
+          for d in actors/*/; do
+            if python factory/quality_gate.py "$d" >/dev/null; then
+              echo "== deploy $d"; (cd "$d" && apify push --force)
+            else
+              echo "== $d não passou no portão; sem deploy"
+            fi
+          done
+      - name: Métricas
+        run: python ops/metrics.py
+      - name: Salvar
+        run: |
+          git config user.name "operacao-bot"
+          git config user.email "operacao-bot@users.noreply.github.com"
+          git add data/ops || true
+          git diff --cached --quiet || git commit -m "Métricas $(date +%F-%H%M)"
+          git push

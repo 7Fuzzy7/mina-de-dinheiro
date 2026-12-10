@@ -100,3 +100,19 @@ class FactoryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OpsTest(unittest.TestCase):
+    def test_guard_thresholds(self):
+        sys.path.insert(0, str(ROOT / "ops"))
+        import usage_guard
+        self.assertEqual(usage_guard.decide(3.9), "ok")
+        self.assertEqual(usage_guard.decide(4.0), "abort")
+
+    def test_metrics_summary_has_no_revenue_guess(self):
+        sys.path.insert(0, str(ROOT / "ops"))
+        import metrics
+        s = metrics.summarize([{"name": "a", "isPublic": True, "stats": {"totalUsers": 2}}],
+                              {"current": {"monthlyUsageUsd": 0.1}, "limits": {"maxMonthlyUsageUsd": 5}})
+        self.assertIsNone(s["revenue_usd"])
+        self.assertEqual(s["actors"][0]["users_total"], 2)
