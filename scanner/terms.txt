@@ -1,0 +1,51 @@
+# Um termo por linha. Nichos internacionais com fonte de dados aberta ou oficial,
+# sem dados pessoais e sem login. Nada de marketplace de e-commerce (conflito com o emprego).
+cnpj
+licitacoes
+public tenders
+procurement
+company registry
+sec filings
+patents
+trademark
+court records
+government grants
+clinical trials
+academic papers
+job postings
+real estate listings
+app store reviews
+chrome web store
+wordpress plugins
+github repositories
+npm packages
+pypi
+domain whois
+ssl certificate
+website technology
+sitemap
+broken links
+pdf to text
+invoice parser
+currency exchange rates
+weather
+air quality
+flight prices
+hotel prices
+podcast
+rss feed
+news monitor
+youtube transcript
+reddit
+hacker news
+product hunt
+crypto
+stock prices
+earnings calls
+esg
+sanctions list
+vat validation
+iban validation
+email validation
+phone validation
+address geocoding
