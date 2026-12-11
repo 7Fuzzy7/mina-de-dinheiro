@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-11T12:36:24+00:00",
-  "total_cost_usd": 0.007,
+  "ran_at": "2026-12-11T12:38:13+00:00",
+  "total_cost_usd": 0.0047,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,13 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 19.923,
-      "cost_usd": 0.00448,
+      "seconds": 7.044,
+      "cost_usd": 0.00162,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
+      "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/aULuNGhAhjew0IxaJ/records/example-com-327c3fda87.png?signature=3AwSOdXOVhtDmzds1JI6"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/3wePe4ee7durYxrk1/records/example-com-327c3fda87.png?signature=1brR3sjO90O7KXt1wLsWV"
       }
     },
     {
@@ -22,13 +23,15 @@
       "case": 2,
       "status": "SUCCEEDED",
       "items": 1,
-      "errors": 1,
-      "seconds": 18.332,
-      "cost_usd": 5e-05,
-      "status_message": "0 capturas, 1 falhas (falhas não são cobradas).",
+      "errors": 0,
+      "seconds": 3.825,
+      "cost_usd": 0.00093,
+      "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
+      "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
-        "error": "Error"
+        "title": "Apify: Marketplace of ready-to-run tools for AI",
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/0Yd2q6ZZF9EGW3Kwb/records/apify-com-7c0cb88185.jpeg?signature=sb95rvPySMppaHjGQUJx"
       }
     },
     {
@@ -37,12 +40,16 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 3.232,
-      "cost_usd": 0.00081,
+      "seconds": 3.383,
+      "cost_usd": 0.00084,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
+      "errors_detail": [
+        "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/\nCall log:\n  - navigating to \"https://this-domain-does-not-exist-xyz.com/\", waiting until \"load\"\n"
+      ],
       "sample": {
         "url": "https://this-domain-does-not-exist-xyz.com",
-        "error": "Error"
+        "error": "Error",
+        "errorMessage": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/\nCall log:\n  - navigating to \"https://this-domain-does-not-exist-xyz.com/\", waiting until \"load\"\n"
       }
     },
     {
@@ -51,9 +58,10 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.434,
-      "cost_usd": 0.00025,
+      "seconds": 3.67,
+      "cost_usd": 0.00026,
       "status_message": "20 URLs extraídas.",
+      "errors_detail": [],
       "sample": {
         "url": "https://apify.com/",
         "lastmod": null
@@ -65,9 +73,12 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.657,
-      "cost_usd": 0.00026,
+      "seconds": 1.496,
+      "cost_usd": 0.00013,
       "status_message": "0 URLs extraídas.",
+      "errors_detail": [
+        "no_sitemap_found"
+      ],
       "sample": {
         "url": null,
         "error": "no_sitemap_found"
@@ -79,9 +90,12 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.733,
-      "cost_usd": 0.0002,
+      "seconds": 1.411,
+      "cost_usd": 0.00013,
       "status_message": "0 URLs extraídas.",
+      "errors_detail": [
+        "no_sitemap_found"
+      ],
       "sample": {
         "url": null,
         "error": "no_sitemap_found"
@@ -93,9 +107,10 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 6.839,
-      "cost_usd": 0.00044,
+      "seconds": 3.896,
+      "cost_usd": 0.00027,
       "status_message": "10 itens lidos.",
+      "errors_detail": [],
       "sample": {
         "title": "Don McLean, Singer-Songwriter of \"American Pie\" and \"Vincent,\" Dies at 81",
         "url": "https://donmclean.com/don-mclean-singer-songwriter-of-american-pie-and-vincent-dies-at-81/",
@@ -108,9 +123,10 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.406,
-      "cost_usd": 0.00024,
+      "seconds": 3.141,
+      "cost_usd": 0.00023,
       "status_message": "5 itens lidos.",
+      "errors_detail": [],
       "sample": {
         "title": "What is Apify Store? A guide to the largest marketplace of tools for AI",
         "url": "https://blog.apify.com/what-is-apify-store/",
@@ -121,15 +137,16 @@
       "actor": "rss-feed-reader",
       "case": 3,
       "status": "SUCCEEDED",
-      "items": 1,
+      "items": 5,
       "errors": 0,
-      "seconds": 3.512,
-      "cost_usd": 0.00025,
-      "status_message": "1 itens lidos.",
+      "seconds": 3.998,
+      "cost_usd": 0.00027,
+      "status_message": "5 itens lidos.",
+      "errors_detail": [],
       "sample": {
-        "title": "Generalized Center of Gravity",
-        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/generalized-center-of-gravity/",
-        "published": "2026-12-11T12:36:05+00:00"
+        "title": "Earth Atmosphere Model – Imperial",
+        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/earth-atmosphere-model-imperial/",
+        "published": "2026-12-11T12:37:59+00:00"
       }
     }
   ]
