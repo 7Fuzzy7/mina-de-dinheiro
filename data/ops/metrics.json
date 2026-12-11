@@ -1,0 +1,32 @@
+{
+  "collected_at": "2026-12-11T12:33:24+00:00",
+  "monthly_usage_usd": 0.00618952839139435,
+  "monthly_cap_usd": 5,
+  "revenue_usd": null,
+  "actors": [
+    {
+      "name": "rss-feed-reader",
+      "public": false,
+      "users_total": 1,
+      "users_30d": 0,
+      "runs_total": 0,
+      "last_run": null
+    },
+    {
+      "name": "sitemap-url-extractor",
+      "public": false,
+      "users_total": 1,
+      "users_30d": 0,
+      "runs_total": 0,
+      "last_run": null
+    },
+    {
+      "name": "website-screenshot",
+      "public": false,
+      "users_total": 1,
+      "users_30d": 0,
+      "runs_total": 0,
+      "last_run": null
+    }
+  ]
+}
