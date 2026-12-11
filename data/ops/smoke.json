@@ -1,0 +1,136 @@
+{
+  "ran_at": "2026-12-11T12:36:24+00:00",
+  "total_cost_usd": 0.007,
+  "results": [
+    {
+      "actor": "website-screenshot",
+      "case": 1,
+      "status": "SUCCEEDED",
+      "items": 1,
+      "errors": 0,
+      "seconds": 19.923,
+      "cost_usd": 0.00448,
+      "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
+      "sample": {
+        "url": "https://example.com",
+        "title": "Example Domain",
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/aULuNGhAhjew0IxaJ/records/example-com-327c3fda87.png?signature=3AwSOdXOVhtDmzds1JI6"
+      }
+    },
+    {
+      "actor": "website-screenshot",
+      "case": 2,
+      "status": "SUCCEEDED",
+      "items": 1,
+      "errors": 1,
+      "seconds": 18.332,
+      "cost_usd": 5e-05,
+      "status_message": "0 capturas, 1 falhas (falhas não são cobradas).",
+      "sample": {
+        "url": "https://apify.com",
+        "error": "Error"
+      }
+    },
+    {
+      "actor": "website-screenshot",
+      "case": 3,
+      "status": "SUCCEEDED",
+      "items": 2,
+      "errors": 1,
+      "seconds": 3.232,
+      "cost_usd": 0.00081,
+      "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
+      "sample": {
+        "url": "https://this-domain-does-not-exist-xyz.com",
+        "error": "Error"
+      }
+    },
+    {
+      "actor": "sitemap-url-extractor",
+      "case": 1,
+      "status": "SUCCEEDED",
+      "items": 20,
+      "errors": 0,
+      "seconds": 3.434,
+      "cost_usd": 0.00025,
+      "status_message": "20 URLs extraídas.",
+      "sample": {
+        "url": "https://apify.com/",
+        "lastmod": null
+      }
+    },
+    {
+      "actor": "sitemap-url-extractor",
+      "case": 2,
+      "status": "SUCCEEDED",
+      "items": 1,
+      "errors": 1,
+      "seconds": 3.657,
+      "cost_usd": 0.00026,
+      "status_message": "0 URLs extraídas.",
+      "sample": {
+        "url": null,
+        "error": "no_sitemap_found"
+      }
+    },
+    {
+      "actor": "sitemap-url-extractor",
+      "case": 3,
+      "status": "SUCCEEDED",
+      "items": 1,
+      "errors": 1,
+      "seconds": 2.733,
+      "cost_usd": 0.0002,
+      "status_message": "0 URLs extraídas.",
+      "sample": {
+        "url": null,
+        "error": "no_sitemap_found"
+      }
+    },
+    {
+      "actor": "rss-feed-reader",
+      "case": 1,
+      "status": "SUCCEEDED",
+      "items": 10,
+      "errors": 0,
+      "seconds": 6.839,
+      "cost_usd": 0.00044,
+      "status_message": "10 itens lidos.",
+      "sample": {
+        "title": "Don McLean, Singer-Songwriter of \"American Pie\" and \"Vincent,\" Dies at 81",
+        "url": "https://donmclean.com/don-mclean-singer-songwriter-of-american-pie-and-vincent-dies-at-81/",
+        "published": "2026-12-11T09:42:28+00:00"
+      }
+    },
+    {
+      "actor": "rss-feed-reader",
+      "case": 2,
+      "status": "SUCCEEDED",
+      "items": 5,
+      "errors": 0,
+      "seconds": 3.406,
+      "cost_usd": 0.00024,
+      "status_message": "5 itens lidos.",
+      "sample": {
+        "title": "What is Apify Store? A guide to the largest marketplace of tools for AI",
+        "url": "https://blog.apify.com/what-is-apify-store/",
+        "published": "2026-12-11T09:00:00+00:00"
+      }
+    },
+    {
+      "actor": "rss-feed-reader",
+      "case": 3,
+      "status": "SUCCEEDED",
+      "items": 1,
+      "errors": 0,
+      "seconds": 3.512,
+      "cost_usd": 0.00025,
+      "status_message": "1 itens lidos.",
+      "sample": {
+        "title": "Generalized Center of Gravity",
+        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/generalized-center-of-gravity/",
+        "published": "2026-12-11T12:36:05+00:00"
+      }
+    }
+  ]
+}
