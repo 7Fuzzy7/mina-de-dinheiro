@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-11T12:40:30+00:00",
-  "total_cost_usd": 0.0132,
+  "ran_at": "2026-12-11T12:43:57+00:00",
+  "total_cost_usd": 0.0032,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 6.872,
-      "cost_usd": 0.00159,
+      "seconds": 7.482,
+      "cost_usd": 0.00173,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/LLTM19tXnblxQMaIa/records/example-com-327c3fda87.png?signature=2aAhALidvSruXFJF8OPA"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/cMob0rAMhXLatOzxQ/records/example-com-327c3fda87.png?signature=dkaCqrrdXSwrP7J1RUHp"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 52.251,
-      "cost_usd": 0.00882,
+      "seconds": 19.209,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/dw8eRukodo7ZCpThY/records/apify-com-7c0cb88185.jpeg?signature=12waRyDfSssCLA2skLRpX"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/ESvvPpob3oL7ZgPKH/records/apify-com-7c0cb88185.jpeg?signature=1cwRcknSAMmXEBUz8g1xW"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 6.607,
-      "cost_usd": 0.00153,
+      "seconds": 18.155,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.979,
-      "cost_usd": 0.00027,
+      "seconds": 3.261,
+      "cost_usd": 0.00023,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,7 +73,7 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.702,
+      "seconds": 2.684,
       "cost_usd": 0.0002,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
@@ -90,8 +90,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 4.103,
-      "cost_usd": 0.00028,
+      "seconds": 2.947,
+      "cost_usd": 0.00021,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -107,14 +107,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 2.929,
-      "cost_usd": 0.00021,
+      "seconds": 3.218,
+      "cost_usd": 0.00023,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Don McLean, Singer-Songwriter of \"American Pie\" and \"Vincent,\" Dies at 81",
-        "url": "https://donmclean.com/don-mclean-singer-songwriter-of-american-pie-and-vincent-dies-at-81/",
-        "published": "2026-12-11T09:42:28+00:00"
+        "title": "The Tragedy of Emmanuel Macron",
+        "url": "https://worksinprogress.co/issue/the-tragedy-of-emmanuel-macron/",
+        "published": "2026-12-11T12:11:22+00:00"
       }
     },
     {
@@ -123,8 +123,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 2.063,
-      "cost_usd": 0.00017,
+      "seconds": 1.847,
+      "cost_usd": 0.00015,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,17 +137,13 @@
       "actor": "rss-feed-reader",
       "case": 3,
       "status": "SUCCEEDED",
-      "items": 4,
+      "items": 0,
       "errors": 0,
-      "seconds": 1.726,
-      "cost_usd": 0.00015,
-      "status_message": "4 itens lidos.",
+      "seconds": 4.417,
+      "cost_usd": 0.0003,
+      "status_message": "0 itens lidos.",
       "errors_detail": [],
-      "sample": {
-        "title": "The Atmosphere",
-        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/the-atmosphere/",
-        "published": "2026-12-11T12:39:31+00:00"
-      }
+      "sample": {}
     }
   ]
 }
