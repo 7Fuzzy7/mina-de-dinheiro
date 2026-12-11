@@ -1,0 +1,9 @@
+# Actors
+
+| Actor | Preço | Status |
+| --- | --- | --- |
+| website-screenshot | US$ 2,00 / 1.000 capturas | pronto, aguardando aprovação de publicação |
+| sitemap-url-extractor | US$ 0,40 / 1.000 URLs | pronto |
+| rss-feed-reader | US$ 1,00 / 1.000 itens | pronto |
+
+Cada push nesta pasta dispara `.github/workflows/ops.yml`: trava de custo, deploy na Apify (só quem passa no portão de qualidade) e métricas.
