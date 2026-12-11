@@ -6,7 +6,7 @@
   ],
   "sitemap-url-extractor": [
     {"startUrls": [{"url": "https://apify.com"}], "maxResults": 20},
-    {"startUrls": [{"url": "https://www.python.org"}], "maxResults": 15, "includePatterns": ["/downloads/"]},
+    {"startUrls": [{"url": "https://pypi.org"}], "maxResults": 15, "includePatterns": ["/project/"]},
     {"startUrls": [{"url": "https://this-domain-does-not-exist-xyz.com"}], "maxResults": 5}
   ],
   "rss-feed-reader": [

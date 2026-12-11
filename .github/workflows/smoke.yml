@@ -16,7 +16,8 @@ concurrency: smoke
 
 jobs:
   smoke:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Só depois de deploy (push/manual): as rodadas agendadas de métricas não disparam testes pagos.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
