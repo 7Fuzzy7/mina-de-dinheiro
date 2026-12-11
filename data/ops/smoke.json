@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-11T17:56:29+00:00",
-  "total_cost_usd": 0.0115,
+  "ran_at": "2026-12-11T23:43:43+00:00",
+  "total_cost_usd": 0.0069,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 18.691,
-      "cost_usd": 0.0042,
+      "seconds": 7.177,
+      "cost_usd": 0.00166,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/ZE8jsrHlKww5Auhhg/records/example-com-327c3fda87.png?signature=SRh9X0Vr1Ss3sJcohfZl"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/bY8CuX5VVDUrGUVN4/records/example-com-327c3fda87.png?signature=JN5D9BPC1pqwWXToOlH9"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 7.708,
-      "cost_usd": 0.00184,
+      "seconds": 8.566,
+      "cost_usd": 0.00198,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/1FAZVhpP8doRV0ESJ/records/apify-com-7c0cb88185.jpeg?signature=bkanTvw0g21ydUMe0jyK"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/JQuMeGky1e1LpkLGb/records/apify-com-7c0cb88185.jpeg?signature=1NamIsV5tvUmQVv8jc5hX"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 17.886,
-      "cost_usd": 0.00403,
+      "seconds": 7.575,
+      "cost_usd": 0.00178,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.482,
-      "cost_usd": 0.00024,
+      "seconds": 3.188,
+      "cost_usd": 0.00023,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -71,17 +71,15 @@
       "actor": "sitemap-url-extractor",
       "case": 2,
       "status": "SUCCEEDED",
-      "items": 1,
-      "errors": 1,
-      "seconds": 2.918,
-      "cost_usd": 0.00021,
-      "status_message": "0 URLs extraídas.",
-      "errors_detail": [
-        "no_sitemap_found"
-      ],
+      "items": 15,
+      "errors": 0,
+      "seconds": 2.991,
+      "cost_usd": 0.00022,
+      "status_message": "15 URLs extraídas.",
+      "errors_detail": [],
       "sample": {
-        "url": null,
-        "error": "no_sitemap_found"
+        "url": "https://pypi.org/project/102203594-topsis/",
+        "lastmod": null
       }
     },
     {
@@ -90,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.749,
-      "cost_usd": 0.0002,
+      "seconds": 3.634,
+      "cost_usd": 0.00025,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -107,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 2.983,
-      "cost_usd": 0.00022,
+      "seconds": 3.312,
+      "cost_usd": 0.00023,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Secret Squares: Why Do Quadratic Forms Rule Physics? – Galileo Unbound",
-        "url": "https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics/",
-        "published": "2026-12-11T17:36:09+00:00"
+        "title": "PostHog got attacked and what we're doing about it",
+        "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+        "published": "2026-12-11T22:46:00+00:00"
       }
     },
     {
@@ -123,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.535,
-      "cost_usd": 0.00025,
+      "seconds": 3.199,
+      "cost_usd": 0.00023,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -139,8 +137,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.931,
-      "cost_usd": 0.00027,
+      "seconds": 4.406,
+      "cost_usd": 0.0003,
       "status_message": "2 itens lidos.",
       "errors_detail": [],
       "sample": {
