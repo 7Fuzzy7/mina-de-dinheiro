@@ -1,6 +1,6 @@
 # RSS & Atom Feed Reader
 
-Turn any RSS or Atom feed into clean, structured rows. Paste feed URLs, or just website addresses and let the Actor find their feeds. Filter by keyword and date, and switch on monitoring mode to receive only items you have not seen before: a simple, schedulable news and content alert feed for people, spreadsheets and AI agents.
+RSS feed reader and news monitor: turn any RSS or Atom feed into clean, structured rows (JSON, CSV, Excel). Paste feed URLs, or just website addresses and let the Actor find their feeds. Filter by keyword and date, and switch on monitoring mode to receive only items you have not seen before: a simple, schedulable news and content alert feed for people, spreadsheets and AI agents.
 
 ## What it does
 
@@ -13,6 +13,12 @@ Turn any RSS or Atom feed into clean, structured rows. Paste feed URLs, or just 
 - **Light and cheap**: no browser, no proxies, no login.
 
 Typical uses: news and competitor monitoring, content curation, feeding new articles to an LLM or RAG pipeline, podcast catalogs, and Slack, Sheets or email alerts through Apify integrations.
+
+## How to use it
+
+1. Add feed URLs or plain website addresses to **startUrls**.
+2. Optionally add `keywords` and a `publishedAfter` date.
+3. Click **Start**. For alerts, turn on `onlyNew` and create a schedule; each run then returns only items you have not received yet.
 
 ## Input
 
@@ -57,6 +63,14 @@ Sources without a feed produce one row with `"error": "no_feed_found"`, which is
 ## Pricing
 
 Pay per result: **$1.00 per 1,000 items** ($0.001 per item). No start fee, no charge for error rows, and `maxResults` caps the cost of every run. You can also set a maximum cost per run in Apify Console.
+
+| Items returned | You pay |
+| --- | --- |
+| 20 (one typical feed) | $0.02 |
+| 100 | $0.10 |
+| 1,000 | $1.00 |
+
+With `onlyNew` on a schedule you pay only for new items, not for the whole feed every time.
 
 ## Data source and legal
 

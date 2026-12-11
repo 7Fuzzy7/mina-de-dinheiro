@@ -1,6 +1,6 @@
 # Website Screenshot
 
-Capture any list of web pages as full-page PNG or JPEG images or printable PDFs, from desktop, laptop, tablet or mobile viewports. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay only for screenshots that succeed.
+Website screenshot API for bulk captures: turn any list of URLs into full-page PNG or JPEG screenshots or printable PDFs, from desktop, laptop, tablet or mobile viewports. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay only for screenshots that succeed.
 
 ## What it does
 
@@ -12,6 +12,12 @@ Capture any list of web pages as full-page PNG or JPEG images or printable PDFs,
 - **Fair billing**: pages that fail to load are recorded with the error and are never charged.
 
 Typical uses: visual monitoring and archiving, website audits and client reports, design and competitor reviews, QA across devices, thumbnails for directories, and giving AI agents a visual snapshot of a page.
+
+## How to use it
+
+1. Paste one or more page URLs into **urls**.
+2. Pick a device and format (desktop PNG is the default), and add `hideSelectors` if the site shows a cookie banner.
+3. Click **Start**. Each dataset row has a `screenshotUrl` you can open, download or pass to another tool.
 
 ## Input
 
@@ -61,7 +67,16 @@ Pages that fail produce a row with `error` and `errorMessage` and are not charge
 
 ## Pricing
 
-Pay per event: **$2.50 per 1,000 screenshots** ($0.0025 each) plus **$0.003 per run** to start the browser. The price is the same for PNG, JPEG and PDF and for every device. Failed pages are never charged. Capturing 100 pages in one run costs about $0.25; `maxResults` and the maximum cost per run you can set in Apify Console both cap what a run can spend.
+Pay per event: **$2.50 per 1,000 screenshots** ($0.0025 each) plus **$0.003 per run** to start the browser. The price is the same for PNG, JPEG and PDF and for every device. Failed pages are never charged. `maxResults` and the maximum cost per run you can set in Apify Console both cap what a run can spend.
+
+| Screenshots in one run | You pay |
+| --- | --- |
+| 1 | $0.0055 |
+| 10 | $0.028 |
+| 100 | $0.253 |
+| 1,000 | $2.503 |
+
+Put many URLs in one run rather than one URL per run: the $0.003 start fee is paid once per run.
 
 ## Data source and legal
 

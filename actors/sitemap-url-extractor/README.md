@@ -1,6 +1,6 @@
 # Sitemap URL Extractor
 
-Get every URL a website publishes in its XML sitemaps, as clean rows you can export to CSV, Excel or JSON, or pull through the API. Give it a home page and it finds the sitemaps for you: it reads `robots.txt`, checks the standard sitemap locations, follows sitemap indexes and unpacks `.xml.gz` files. Turn on monitoring mode and schedule it to get only the pages that are new since the last run.
+Sitemap scraper and URL list extractor: get every URL a website publishes in its XML sitemaps, as clean rows you can export to CSV, Excel or JSON, or pull through the API. Give it a home page and it finds the sitemaps for you: it reads `robots.txt`, checks the standard sitemap locations, follows sitemap indexes and unpacks `.xml.gz` files. Turn on monitoring mode and schedule it to get only the pages that are new since the last run.
 
 ## What it does
 
@@ -10,9 +10,15 @@ Get every URL a website publishes in its XML sitemaps, as clean rows you can exp
 - **Filters** with include and exclude regular expressions and by last-modified date.
 - **Monitoring mode** (`onlyNew`) remembers what it returned before and gives you only new URLs on the next run. Schedule it daily to track new blog posts, products or competitor pages.
 - **Bulk**: put many websites in one run. Each row says which site and which sitemap file it came from.
-- **Safe and light**: no browser, no proxies, no login. A run over a 10,000-URL site usually finishes in seconds.
+- **Safe and light**: plain HTTP requests, no browser, no proxies, no login, so runs are short and cheap.
 
 Typical uses: SEO audits and migrations, building URL lists for crawlers and RAG pipelines, tracking competitors' new content, checking that sitemaps are complete, and feeding AI agents a site's page inventory.
+
+## How to use it
+
+1. Put a website address (for example `https://www.example.com`) or a sitemap URL in **startUrls**.
+2. Optionally add filters such as `/blog/` or a `modifiedAfter` date, and set `maxResults`.
+3. Click **Start** and export the dataset, or schedule the run with `onlyNew` turned on to receive only new pages.
 
 ## Input
 
@@ -59,6 +65,14 @@ If a website has no sitemap, you get one row with `"error": "no_sitemap_found"` 
 ## Pricing
 
 Pay per result: **$0.40 per 1,000 URLs** ($0.0004 per URL). No start fee, no charge for sites without a sitemap, and `maxResults` caps what a run can cost. You can also set a maximum cost per run in Apify Console; the Actor stops cleanly when it is reached.
+
+| URLs returned | You pay |
+| --- | --- |
+| 100 | $0.04 |
+| 1,000 | $0.40 |
+| 10,000 | $4.00 |
+
+In monitoring mode you pay only for the new URLs each run returns, so a daily check of a site that adds a few pages costs a fraction of a cent.
 
 ## Data source and legal
 
