@@ -61,7 +61,7 @@ Pages that fail produce a row with `error` and `errorMessage` and are not charge
 
 ## Pricing
 
-Pay per result: **$2.00 per 1,000 screenshots** ($0.002 each), the same price for PNG, JPEG and PDF and for every device. No start fee and no charge for failed pages. `maxResults` and the maximum cost per run you can set in Apify Console both cap what a run can spend.
+Pay per event: **$2.50 per 1,000 screenshots** ($0.0025 each) plus **$0.003 per run** to start the browser. The price is the same for PNG, JPEG and PDF and for every device. Failed pages are never charged. Capturing 100 pages in one run costs about $0.25; `maxResults` and the maximum cost per run you can set in Apify Console both cap what a run can spend.
 
 ## Data source and legal
 

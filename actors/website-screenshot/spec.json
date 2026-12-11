@@ -16,16 +16,18 @@
   },
   "pricing": {
     "event": "screenshot",
-    "price_usd": 0.002,
+    "price_usd": 0.0025,
+    "start_fee_usd": 0.003,
     "typical_run": {
       "results": 20,
-      "price_per_result": 0.002,
-      "start_fee": 0.0,
+      "price_per_result": 0.0025,
+      "start_fee": 0.003,
       "memory_gb": 1.0,
-      "seconds": 120,
+      "seconds": 90,
       "proxy_gb": 0.0,
       "external_api_usd": 0.0
-    }
+    },
+    "observed": "Testes reais em 11/12/2026: US$ 0,0016 de plataforma por execução de 1 captura simples; US$ 0,0088 numa página pesada com nova tentativa. Taxa de início cobre a abertura do navegador."
   },
   "reviews": {
     "d7": null,

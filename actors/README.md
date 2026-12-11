@@ -2,7 +2,7 @@
 
 | Actor | Preço | Status |
 | --- | --- | --- |
-| website-screenshot | US$ 2,00 / 1.000 capturas | pronto, aguardando aprovação de publicação |
+| website-screenshot | US$ 2,50 / 1.000 capturas + US$ 0,003 por execução | pronto, aguardando aprovação de publicação |
 | sitemap-url-extractor | US$ 0,40 / 1.000 URLs | pronto |
 | rss-feed-reader | US$ 1,00 / 1.000 itens | pronto |
 
