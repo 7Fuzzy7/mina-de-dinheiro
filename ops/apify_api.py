@@ -15,4 +15,7 @@ def call(method, path, body=None, token=None):
                                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
         raw = r.read()
-        return json.loads(raw).get("data") if raw else None
+        if not raw:
+            return None
+        body = json.loads(raw)
+        return body.get("data") if isinstance(body, dict) and "data" in body else body

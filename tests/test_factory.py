@@ -116,3 +116,20 @@ class OpsTest(unittest.TestCase):
                               {"current": {"monthlyUsageUsd": 0.1}, "limits": {"maxMonthlyUsageUsd": 5}})
         self.assertIsNone(s["revenue_usd"])
         self.assertEqual(s["actors"][0]["users_total"], 2)
+
+
+class ApiClientTest(unittest.TestCase):
+    def test_list_and_envelope_responses(self):
+        sys.path.insert(0, str(ROOT / "ops"))
+        import io
+        from unittest import mock
+        import apify_api
+
+        def fake(body):
+            r = mock.MagicMock()
+            r.__enter__.return_value = io.BytesIO(body)
+            return r
+        with mock.patch("urllib.request.urlopen", return_value=fake(b'[{"a":1}]')):
+            self.assertEqual(apify_api.call("GET", "/x", token="t"), [{"a": 1}])
+        with mock.patch("urllib.request.urlopen", return_value=fake(b'{"data":{"b":2}}')):
+            self.assertEqual(apify_api.call("GET", "/x", token="t"), {"b": 2})
