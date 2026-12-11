@@ -7,3 +7,4 @@
 | rss-feed-reader | US$ 1,00 / 1.000 itens | pronto |
 
 Cada push nesta pasta dispara `.github/workflows/ops.yml`: trava de custo, deploy na Apify (só quem passa no portão de qualidade) e métricas.
+

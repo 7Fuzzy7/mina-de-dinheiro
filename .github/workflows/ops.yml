@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Verificar segredo
         run: |
           if [ -z "$APIFY_TOKEN" ]; then echo "Segredo APIFY_TOKEN não configurado"; exit 1; fi
