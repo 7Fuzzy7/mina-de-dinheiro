@@ -38,8 +38,9 @@ def main():
                 "items": len(items), "errors": sum(1 for x in items if x.get("error")),
                 "seconds": (run.get("stats") or {}).get("runTimeSecs"),
                 "cost_usd": round(cost, 5), "status_message": run.get("statusMessage"),
+                "errors_detail": [x.get("errorMessage") or x.get("error") for x in items if x.get("error")][:3],
                 "sample": {k: v for k, v in (items[0] if items else {}).items()
-                           if k in ("url", "title", "screenshotUrl", "error", "lastmod", "published")},
+                           if k in ("url", "title", "screenshotUrl", "error", "errorMessage", "lastmod", "published")},
             })
     out = {"ran_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "total_cost_usd": round(spent, 4), "results": results}

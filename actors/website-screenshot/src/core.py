@@ -76,7 +76,15 @@ async def capture(browser, url: str, params: dict) -> dict:
                                         has_touch=d["mobile"])
     page = await context.new_page()
     try:
-        resp = await page.goto(url, wait_until=params["waitUntil"], timeout=params["pageTimeoutSecs"] * 1000)
+        try:
+            resp = await page.goto(url, wait_until=params["waitUntil"], timeout=params["pageTimeoutSecs"] * 1000)
+        except Exception as exc:
+            msg = str(exc)
+            if "ERR_NAME_NOT_RESOLVED" in msg or params["waitUntil"] == "domcontentloaded":
+                raise
+            # Páginas pesadas às vezes nunca disparam "load"; tenta de novo com o HTML pronto.
+            resp = await page.goto(url, wait_until="domcontentloaded", timeout=params["pageTimeoutSecs"] * 1000)
+            await page.wait_for_timeout(2000)
         if params["hideSelectors"]:
             await page.add_style_tag(content=hide_css(params["hideSelectors"]))
         if params["delayMs"]:

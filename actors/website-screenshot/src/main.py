@@ -38,8 +38,9 @@ async def main() -> None:
                     except Exception as exc:
                         state["failed"] += 1
                         Actor.log.warning(f"Falha em {url}: {type(exc).__name__}")
-                        await Actor.push_data({"url": url, "error": type(exc).__name__,
-                                               "errorMessage": str(exc)[:300]})
+                        first_line = (str(exc).splitlines() or [""])[0]
+                        await Actor.push_data({"url": url, "error": "capture_failed",
+                                               "errorMessage": first_line[:300]})
                         return
                     data = rec.pop("_data")
                     key = store_key(url, params["format"])
