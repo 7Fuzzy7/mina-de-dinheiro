@@ -1,0 +1,56 @@
+"""Testes reais na Apify: roda cada Actor da conta com as entradas de ops/smoke_inputs.json.
+
+Grava data/ops/smoke.json com status, itens, erros e custo de cada execução.
+Entradas pequenas (poucos resultados) para caber nos créditos gratuitos.
+"""
+import datetime as dt
+import json
+import pathlib
+import sys
+
+from apify_api import call
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+MAX_TOTAL_USD = 0.50  # teto de custo de uma rodada de testes
+
+
+def main():
+    inputs = json.loads((ROOT / "ops" / "smoke_inputs.json").read_text())
+    acts = {a["name"]: a for a in (call("GET", "/acts?my=1&limit=100") or {}).get("items", [])}
+    results, spent = [], 0.0
+    for name, cases in inputs.items():
+        act = acts.get(name)
+        if not act:
+            results.append({"actor": name, "status": "NOT_DEPLOYED"})
+            continue
+        for i, case in enumerate(cases, 1):
+            if spent >= MAX_TOTAL_USD:
+                results.append({"actor": name, "case": i, "status": "SKIPPED_BUDGET"})
+                continue
+            run = call("POST", f"/acts/{act['id']}/runs?waitForFinish=240", case) or {}
+            items = call("GET", f"/datasets/{run.get('defaultDatasetId')}/items?clean=1&limit=50") \
+                if run.get("defaultDatasetId") else []
+            items = items if isinstance(items, list) else []
+            cost = run.get("usageTotalUsd") or 0
+            spent += cost
+            results.append({
+                "actor": name, "case": i, "status": run.get("status"),
+                "items": len(items), "errors": sum(1 for x in items if x.get("error")),
+                "seconds": (run.get("stats") or {}).get("runTimeSecs"),
+                "cost_usd": round(cost, 5), "status_message": run.get("statusMessage"),
+                "sample": {k: v for k, v in (items[0] if items else {}).items()
+                           if k in ("url", "title", "screenshotUrl", "error", "lastmod", "published")},
+            })
+    out = {"ran_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+           "total_cost_usd": round(spent, 4), "results": results}
+    path = ROOT / "data" / "ops" / "smoke.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps({"total_cost_usd": out["total_cost_usd"],
+                      "ok": sum(r.get("status") == "SUCCEEDED" for r in results), "runs": len(results)}))
+    bad = [r for r in results if r.get("status") not in ("SUCCEEDED",)]
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

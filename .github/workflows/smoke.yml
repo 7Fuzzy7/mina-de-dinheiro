@@ -1,0 +1,44 @@
+name: Testes reais na Apify
+
+on:
+  push:
+    branches: [main]
+    paths: ["ops/smoke_inputs.json", "ops/smoke_test.py"]
+  workflow_run:
+    workflows: ["Operacao (trava de custo, deploy e metricas)"]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency: smoke
+
+jobs:
+  smoke:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Trava de custo
+        run: python ops/usage_guard.py
+      - name: Testes reais
+        id: smoke
+        continue-on-error: true
+        run: python ops/smoke_test.py
+      - name: Salvar
+        run: |
+          git config user.name "operacao-bot"
+          git config user.email "operacao-bot@users.noreply.github.com"
+          git add data/ops
+          git diff --cached --quiet || git commit -m "Testes reais $(date +%F-%H%M)"
+          git pull --rebase -q origin main && git push
+      - name: Resultado
+        if: steps.smoke.outcome != 'success'
+        run: exit 1

@@ -1,0 +1,17 @@
+{
+  "website-screenshot": [
+    {"urls": [{"url": "https://example.com"}], "format": "png", "device": "desktop", "maxResults": 1},
+    {"urls": [{"url": "https://apify.com"}], "format": "jpeg", "device": "mobile", "fullPage": false, "maxResults": 1},
+    {"urls": [{"url": "https://www.wikipedia.org"}, {"url": "https://this-domain-does-not-exist-xyz.com"}], "format": "pdf", "maxResults": 2}
+  ],
+  "sitemap-url-extractor": [
+    {"startUrls": [{"url": "https://apify.com"}], "maxResults": 20},
+    {"startUrls": [{"url": "https://www.python.org"}], "maxResults": 15, "includePatterns": ["/downloads/"]},
+    {"startUrls": [{"url": "https://this-domain-does-not-exist-xyz.com"}], "maxResults": 5}
+  ],
+  "rss-feed-reader": [
+    {"startUrls": [{"url": "https://hnrss.org/frontpage"}], "maxResults": 10},
+    {"startUrls": [{"url": "https://blog.apify.com"}], "maxResults": 5},
+    {"startUrls": [{"url": "https://www.nasa.gov/feed/"}], "maxResults": 5, "keywords": ["mission", "space"]}
+  ]
+}
