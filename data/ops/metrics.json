@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-11T12:33:24+00:00",
-  "monthly_usage_usd": 0.00618952839139435,
+  "collected_at": "2026-12-11T12:38:49+00:00",
+  "monthly_usage_usd": 0.029686147519243755,
   "monthly_cap_usd": 5,
   "revenue_usd": null,
   "actors": [
@@ -9,24 +9,24 @@
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 0,
-      "last_run": null
+      "runs_total": 6,
+      "last_run": "2026-12-11T12:38:08.986Z"
     },
     {
       "name": "sitemap-url-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 0,
-      "last_run": null
+      "runs_total": 6,
+      "last_run": "2026-12-11T12:37:59.147Z"
     },
     {
       "name": "website-screenshot",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 0,
-      "last_run": null
+      "runs_total": 7,
+      "last_run": "2026-12-11T12:37:49.309Z"
     }
   ]
 }
