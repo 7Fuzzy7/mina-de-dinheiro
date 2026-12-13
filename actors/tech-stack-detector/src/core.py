@@ -32,7 +32,7 @@ def normalize_url(value: str) -> str:
         value = "https://" + value
     parsed = urlparse(value)
     if parsed.scheme not in ("http", "https") or not parsed.netloc or " " in parsed.netloc:
-        raise InputError(f"URL inválida: {value}")
+        raise InputError(f"Invalid URL: {value}")
     return value
 
 
@@ -45,21 +45,21 @@ def validate_input(raw: dict) -> dict:
             seen.add(u)
             urls.append(u)
     if not urls:
-        raise InputError("Informe ao menos um site ou domínio em startUrls.")
+        raise InputError("Add at least one website or domain to startUrls.")
     max_results = int(raw.get("maxResults", 100))
     if not 1 <= max_results <= 100_000:
-        raise InputError("maxResults deve estar entre 1 e 100.000.")
+        raise InputError("maxResults must be between 1 and 100,000.")
     concurrency = int(raw.get("maxConcurrency", 5))
     if not 1 <= concurrency <= 20:
-        raise InputError("maxConcurrency deve estar entre 1 e 20.")
+        raise InputError("maxConcurrency must be between 1 and 20.")
     timeout = int(raw.get("requestTimeoutSecs", 20))
     if not 5 <= timeout <= 120:
-        raise InputError("requestTimeoutSecs deve estar entre 5 e 120.")
+        raise InputError("requestTimeoutSecs must be between 5 and 120.")
     known = {s["category"] for s in SIGNATURES.values()}
     cats = [c for c in (raw.get("categories") or []) if c]
     unknown = [c for c in cats if c not in known]
     if unknown:
-        raise InputError(f"Categorias desconhecidas: {', '.join(unknown)}. Válidas: {', '.join(sorted(known))}.")
+        raise InputError(f"Unknown categories: {', '.join(unknown)}. Valid: {', '.join(sorted(known))}.")
     return {
         "startUrls": urls,
         "maxResults": max_results,
@@ -259,15 +259,15 @@ async def analyze_url(url: str, client: Any, params: dict) -> dict:
     try:
         resp = await asyncio.wait_for(client.get(url, follow_redirects=True), params["requestTimeoutSecs"])
     except asyncio.TimeoutError:
-        return error_record(url, "Tempo esgotado ao baixar a página.")
+        return error_record(url, "Timed out while downloading the page; not charged.")
     except Exception as exc:  # DNS, TLS, conexão recusada
-        return error_record(url, f"Falha de conexão: {type(exc).__name__}: {_short(exc)}")
+        return error_record(url, f"Connection failed ({type(exc).__name__}: {_short(exc)}); not charged.")
     status = resp.status_code
     if status >= 400:
-        return error_record(url, f"O site respondeu HTTP {status}; nada foi cobrado.", status)
+        return error_record(url, f"The site answered HTTP {status}; not charged.", status)
     ctype = resp.headers.get("content-type", "")
     if ctype and "html" not in ctype.lower() and "xml" not in ctype.lower():
-        return error_record(url, f"A URL não é uma página HTML ({ctype}).", status)
+        return error_record(url, f"The URL is not an HTML page ({ctype}); not charged.", status)
     html = resp.content[:MAX_HTML_BYTES].decode(getattr(resp, "encoding", None) or "utf-8", errors="replace")
     headers = {k: v for k, v in resp.headers.items()}
     return build_record(url, str(getattr(resp, "url", url)), status, headers, _set_cookies(resp), html,
@@ -278,7 +278,7 @@ async def fetch_records(params: dict, client: Any, log: Callable = print) -> Asy
     """Analisa os sites em paralelo e devolve um registro por site, na ordem de conclusão."""
     urls = params["startUrls"][: params["maxResults"]]
     if len(params["startUrls"]) > len(urls):
-        log(f"{len(params['startUrls']) - len(urls)} sites além de maxResults foram ignorados.")
+        log(f"{len(params['startUrls']) - len(urls)} sites beyond maxResults were skipped.")
     sem = asyncio.Semaphore(params["maxConcurrency"])
 
     async def one(u):

@@ -201,7 +201,7 @@ def test_fetch_records_success_errors_and_limits():
     assert "PHP" in ok["technologyNames"]
     assert recs["https://gone.com"]["statusCode"] == 404 and "404" in recs["https://gone.com"]["error"]
     assert "HTML" in recs["https://pdf.com"]["error"]
-    assert "conexão" in recs["https://nxdomain.com"]["error"]
+    assert "Connection failed" in recs["https://nxdomain.com"]["error"]
 
 
 def test_fetch_records_timeout_is_error():
@@ -209,7 +209,7 @@ def test_fetch_records_timeout_is_error():
     params = validate_input({"startUrls": ["slow.com"], "requestTimeoutSecs": 5})
     params["requestTimeoutSecs"] = 0.05
     recs = run(params, FakeClient(pages, slow={"https://slow.com"}))
-    assert recs[0]["error"].startswith("Tempo esgotado")
+    assert recs[0]["error"].startswith("Timed out")
 
 
 def test_input_schema_categories_match_signatures():

@@ -38,6 +38,6 @@ async def main() -> None:
                 charged += 1
                 limit_hit = getattr(result, "event_charge_limit_reached", None) or {}
                 if limit_hit.get(CHARGED_EVENT):
-                    Actor.log.info("Limite de gasto definido pelo usuário atingido; encerrando.")
+                    Actor.log.info("Your maximum charge for this run was reached; stopping.")
                     break
-        await Actor.set_status_message(f"{charged} sites analisados, {failed} com erro (não cobrados).")
+        await Actor.set_status_message(f"{charged} sites analyzed, {failed} failed (not charged).")
