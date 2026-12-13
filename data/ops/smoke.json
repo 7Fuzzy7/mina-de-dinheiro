@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-11T23:43:43+00:00",
-  "total_cost_usd": 0.0069,
+  "ran_at": "2026-12-13T10:54:29+00:00",
+  "total_cost_usd": 0.0058,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 7.177,
-      "cost_usd": 0.00166,
+      "seconds": 9.857,
+      "cost_usd": 0.00232,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/bY8CuX5VVDUrGUVN4/records/example-com-327c3fda87.png?signature=JN5D9BPC1pqwWXToOlH9"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/nRcmNifyGgMWZ2oT0/records/example-com-327c3fda87.png?signature=xkCGEDoeUZE8vMu8ukHI"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.566,
-      "cost_usd": 0.00198,
+      "seconds": 8.486,
+      "cost_usd": 0.00201,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/JQuMeGky1e1LpkLGb/records/apify-com-7c0cb88185.jpeg?signature=1NamIsV5tvUmQVv8jc5hX"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/n9HLxFWNz24h5gmRt/records/apify-com-7c0cb88185.jpeg?signature=1BZuRUSTuSwMP2agZ3Vuy"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 7.575,
-      "cost_usd": 0.00178,
+      "seconds": 24.354,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.188,
-      "cost_usd": 0.00023,
+      "seconds": 4.95,
+      "cost_usd": 0.00033,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 2.991,
-      "cost_usd": 0.00022,
+      "seconds": 3.24,
+      "cost_usd": 0.00023,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.634,
-      "cost_usd": 0.00025,
+      "seconds": 1.795,
+      "cost_usd": 0.00015,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 3.312,
-      "cost_usd": 0.00023,
+      "seconds": 4.959,
+      "cost_usd": 0.00033,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "PostHog got attacked and what we're doing about it",
-        "url": "https://posthog.com/blog/posthog-attack-dec-2026",
-        "published": "2026-12-11T22:46:00+00:00"
+        "title": "Ace Music V1 Flash: Local open weight text to song",
+        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+        "published": "2026-12-13T09:30:38+00:00"
       }
     },
     {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.199,
-      "cost_usd": 0.00023,
+      "seconds": 1.639,
+      "cost_usd": 0.00014,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -135,17 +135,21 @@
       "actor": "rss-feed-reader",
       "case": 3,
       "status": "SUCCEEDED",
-      "items": 2,
+      "items": 3,
       "errors": 0,
-      "seconds": 4.406,
-      "cost_usd": 0.0003,
-      "status_message": "2 itens lidos.",
+      "seconds": 2.597,
+      "cost_usd": 0.0002,
+      "status_message": "3 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Airplane Parts and Function",
-        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/airplane-parts-and-function/",
-        "published": "2026-12-11T17:02:03+00:00"
+        "title": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+        "published": "2026-12-13T05:05:00+00:00"
       }
+    },
+    {
+      "actor": "tech-stack-detector",
+      "status": "NOT_DEPLOYED"
     }
   ]
 }
