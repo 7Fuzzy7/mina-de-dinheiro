@@ -1,0 +1,105 @@
+{
+  "title": "Tech Stack Detector input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Websites or domains",
+      "type": "array",
+      "editor": "requestListSources",
+      "description": "Websites to analyze: full URLs (https://example.com/pricing) or bare domains (example.com). Duplicates are removed. Each site is fetched once.",
+      "prefill": [
+        {
+          "url": "https://wordpress.org"
+        },
+        {
+          "url": "https://vercel.com"
+        }
+      ]
+    },
+    "maxResults": {
+      "title": "Max sites",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 100000,
+      "description": "Maximum number of sites to analyze in this run. You are charged only for sites analyzed successfully; sites that fail are listed with the error for free."
+    },
+    "categories": {
+      "title": "Only these categories",
+      "type": "array",
+      "editor": "select",
+      "default": [],
+      "items": {
+        "type": "string",
+        "enum": [
+          "A/B testing",
+          "Advertising",
+          "Analytics",
+          "Blog",
+          "CDN",
+          "CMS",
+          "Cache",
+          "Cookie consent",
+          "Database",
+          "Documentation",
+          "Ecommerce platform",
+          "Email marketing",
+          "Error monitoring",
+          "Font",
+          "Forms",
+          "Headless CMS",
+          "Hosting",
+          "JavaScript framework",
+          "JavaScript library",
+          "Live chat",
+          "Maps",
+          "Marketing automation",
+          "Media",
+          "Newsletter",
+          "Page builder",
+          "Payments",
+          "Programming language",
+          "SEO",
+          "Scheduling",
+          "Search",
+          "Security",
+          "Static site generator",
+          "Tag manager",
+          "Translation",
+          "UI framework",
+          "Video",
+          "Web framework",
+          "Web server",
+          "Website builder"
+        ]
+      },
+      "description": "Return only technologies from these categories (for example CMS, Analytics or Hosting). Leave empty to return everything detected."
+    },
+    "includeEvidence": {
+      "title": "Include evidence",
+      "type": "boolean",
+      "default": true,
+      "description": "Add up to 3 short evidence strings per technology (the header, script URL or HTML snippet that matched), so every detection can be checked."
+    },
+    "maxConcurrency": {
+      "title": "Parallel requests",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "description": "How many sites are fetched at the same time. Keep it low to be gentle with the sites you analyze."
+    },
+    "requestTimeoutSecs": {
+      "title": "Timeout per site (seconds)",
+      "type": "integer",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 120,
+      "description": "Time limit to download each page. Slow sites are reported with a timeout error and not charged."
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

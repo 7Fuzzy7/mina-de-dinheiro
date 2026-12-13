@@ -13,5 +13,10 @@
     {"startUrls": [{"url": "https://hnrss.org/frontpage"}], "maxResults": 10},
     {"startUrls": [{"url": "https://blog.apify.com"}], "maxResults": 5},
     {"startUrls": [{"url": "https://www.nasa.gov/feed/"}], "maxResults": 5, "keywords": ["mission", "space"]}
+  ],
+  "tech-stack-detector": [
+    {"startUrls": [{"url": "https://wordpress.org"}, {"url": "https://vercel.com"}], "maxResults": 2},
+    {"startUrls": [{"url": "pypi.org"}], "categories": ["CDN", "Hosting"], "includeEvidence": false, "maxResults": 1},
+    {"startUrls": [{"url": "https://this-domain-does-not-exist-xyz.com"}], "maxResults": 1}
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "name": "tech-stack-detector",
+  "title": "Tech Stack Detector",
+  "description": "Detect the technologies behind any website: CMS, frameworks, analytics, CDN, hosting, servers and more, with versions and evidence. Bulk domains, pay only per site analyzed.",
+  "status": "pronto para publicar",
+  "conflict_of_interest": false,
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 13/12/2026), Actors de detecção de tecnologia: builtwith/builtwith-official-technology-scraper 149 usuários/30d (US$ 0,002), scrapemint/website-tech-stack-detector 54 (US$ 0,01 por tecnologia), automation-lab/tech-stack-detector 42 (US$ 0,002), apivault_labs/tech-stack-lookup 33 (US$ 0,003), misterkhan 15, oneary 14, benthepythondev 8, lofomachines 4: ~319 usuários em 8 Actors, estável nos 4 dias (1.519–1.543 no recorte amplo); só o líder tem mais de 3 avaliações.",
+  "data_source": {
+    "url": "Página pública inicial de cada site informado pelo usuário (uma requisição HTTP por site)",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "https://www.rfc-editor.org/rfc/rfc9110",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "site-analyzed",
+    "price_usd": 0.0015,
+    "typical_run": {
+      "results": 100,
+      "price_per_result": 0.0015,
+      "start_fee": 0.0,
+      "memory_gb": 0.25,
+      "seconds": 60,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.0
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  },
+  "notes": "Assinaturas escritas à mão (src/signatures.py), sem copiar bases de terceiros com licença restritiva. Sites com 4xx/5xx, timeout ou conteúdo não HTML não são cobrados. Sem proxy e sem navegador: sites que bloqueiam robôs aparecem com o erro."
+}

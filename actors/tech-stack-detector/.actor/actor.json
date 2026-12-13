@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "name": "tech-stack-detector",
+  "title": "Tech Stack Detector",
+  "description": "Detect the technologies behind any website in bulk: CMS, JavaScript frameworks, analytics, ad pixels, CDN, hosting, web servers, payments and more, with versions and evidence. Fast HTTP checks, no browser. Pay only per site analyzed.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "domain",
+              "technologyCount",
+              "technologyNames",
+              "statusCode",
+              "title",
+              "finalUrl",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}
