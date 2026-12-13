@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-12T21:58:26+00:00",
-  "monthly_usage_usd": 0.1052509157801473,
+  "collected_at": "2026-12-13T10:54:20+00:00",
+  "monthly_usage_usd": 0.10670825827514371,
   "monthly_cap_usd": 5,
   "revenue_usd": null,
   "actors": [
@@ -9,24 +9,32 @@
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 18,
-      "last_run": "2026-12-11T23:43:38.876Z"
+      "runs_total": 19,
+      "last_run": "2026-12-13T10:54:18.429Z"
     },
     {
       "name": "sitemap-url-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 18,
-      "last_run": "2026-12-11T23:43:27.369Z"
+      "runs_total": 21,
+      "last_run": "2026-12-13T10:54:16.053Z"
     },
     {
       "name": "website-screenshot",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 19,
-      "last_run": "2026-12-11T23:43:12.405Z"
+      "runs_total": 22,
+      "last_run": "2026-12-13T10:53:41.599Z"
+    },
+    {
+      "name": "tech-stack-detector",
+      "public": false,
+      "users_total": 1,
+      "users_30d": 0,
+      "runs_total": 0,
+      "last_run": null
     }
   ]
 }
