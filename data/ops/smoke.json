@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-13T11:03:13+00:00",
-  "total_cost_usd": 0.0086,
+  "ran_at": "2026-12-13T17:53:50+00:00",
+  "total_cost_usd": 0.0076,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 7.744,
-      "cost_usd": 0.00179,
+      "seconds": 6.802,
+      "cost_usd": 0.00157,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/eEoDhXwQTqfCKy0bY/records/example-com-327c3fda87.png?signature=F1bgfS2rY8jHl28sdjk5"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/VQmgHUgrfqTY117bE/records/example-com-327c3fda87.png?signature=1biXwlgnCN0QI0RAIRADu"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 9.916,
-      "cost_usd": 0.00233,
+      "seconds": 8.731,
+      "cost_usd": 0.00206,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/kwFhQ7d2Q9OHz48JL/records/apify-com-7c0cb88185.jpeg?signature=KbUrcKhfwbHM2wBIoQNW"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/ojbC2mWpzBwKiWYCj/records/apify-com-7c0cb88185.jpeg?signature=1ffjalqm9jtw9UXouvAvM"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 9.06,
-      "cost_usd": 0.00211,
+      "seconds": 7.36,
+      "cost_usd": 0.00173,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 18.925,
-      "cost_usd": 5e-05,
+      "seconds": 3.155,
+      "cost_usd": 0.00023,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 4.505,
-      "cost_usd": 0.0003,
+      "seconds": 2.888,
+      "cost_usd": 0.00021,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.27,
-      "cost_usd": 0.00023,
+      "seconds": 2.925,
+      "cost_usd": 0.00021,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 6.975,
-      "cost_usd": 0.00045,
+      "seconds": 6.002,
+      "cost_usd": 0.00038,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Ace Music V1 Flash: Local open weight text to song",
-        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-        "published": "2026-12-13T09:30:38+00:00"
+        "title": "Lee Majors, Star of 'The Six Million Dollar Man,' Dies at 87",
+        "url": "https://www.nytimes.com/2026/12/13/obituaries/lee-majors-dead.html",
+        "published": "2026-12-13T17:17:10+00:00"
       }
     },
     {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.781,
-      "cost_usd": 0.00026,
+      "seconds": 3.135,
+      "cost_usd": 0.00022,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,14 +137,14 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 2.751,
-      "cost_usd": 0.0002,
+      "seconds": 3.34,
+      "cost_usd": 0.00024,
       "status_message": "3 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
-        "published": "2026-12-13T05:05:00+00:00"
+        "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+        "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+        "published": "2026-12-13T16:59:26+00:00"
       }
     },
     {
@@ -153,13 +153,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 6.248,
-      "cost_usd": 0.0004,
+      "seconds": 3.348,
+      "cost_usd": 0.00024,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://wordpress.org",
-        "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org"
+        "url": "https://vercel.com",
+        "title": "Agentic Infrastructure - Vercel"
       }
     },
     {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.445,
-      "cost_usd": 0.00019,
+      "seconds": 4.265,
+      "cost_usd": 0.00029,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.716,
-      "cost_usd": 0.00026,
+      "seconds": 2.574,
+      "cost_usd": 0.00019,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
