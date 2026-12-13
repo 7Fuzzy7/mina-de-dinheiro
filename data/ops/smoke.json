@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-13T10:54:29+00:00",
-  "total_cost_usd": 0.0058,
+  "ran_at": "2026-12-13T10:58:28+00:00",
+  "total_cost_usd": 0.0062,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 9.857,
-      "cost_usd": 0.00232,
+      "seconds": 5.855,
+      "cost_usd": 0.00136,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/nRcmNifyGgMWZ2oT0/records/example-com-327c3fda87.png?signature=xkCGEDoeUZE8vMu8ukHI"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/LEl3XJLdpduxW5dBy/records/example-com-327c3fda87.png?signature=1SQZqLUSHZ42gUGvFWdOK"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.486,
-      "cost_usd": 0.00201,
+      "seconds": 7.519,
+      "cost_usd": 0.00179,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/n9HLxFWNz24h5gmRt/records/apify-com-7c0cb88185.jpeg?signature=1BZuRUSTuSwMP2agZ3Vuy"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/ElFikO7MihAGMA6Af/records/apify-com-7c0cb88185.jpeg?signature=1OSZJr9jqmooVWoW2cpm2"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 24.354,
-      "cost_usd": 5e-05,
+      "seconds": 3.598,
+      "cost_usd": 0.00086,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 4.95,
-      "cost_usd": 0.00033,
+      "seconds": 3.185,
+      "cost_usd": 0.00023,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,7 +73,7 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.24,
+      "seconds": 3.311,
       "cost_usd": 0.00023,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 1.795,
-      "cost_usd": 0.00015,
+      "seconds": 3.036,
+      "cost_usd": 0.00022,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,8 +105,8 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 4.959,
-      "cost_usd": 0.00033,
+      "seconds": 3.668,
+      "cost_usd": 0.00026,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 1.639,
-      "cost_usd": 0.00014,
+      "seconds": 4.773,
+      "cost_usd": 0.00032,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,8 +137,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 2.597,
-      "cost_usd": 0.0002,
+      "seconds": 4.463,
+      "cost_usd": 0.0003,
       "status_message": "3 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -149,7 +149,50 @@
     },
     {
       "actor": "tech-stack-detector",
-      "status": "NOT_DEPLOYED"
+      "case": 1,
+      "status": "SUCCEEDED",
+      "items": 2,
+      "errors": 0,
+      "seconds": 3.226,
+      "cost_usd": 0.00023,
+      "status_message": "2 sites analisados, 0 com erro (não cobrados).",
+      "errors_detail": [],
+      "sample": {
+        "url": "https://wordpress.org",
+        "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org"
+      }
+    },
+    {
+      "actor": "tech-stack-detector",
+      "case": 2,
+      "status": "SUCCEEDED",
+      "items": 1,
+      "errors": 0,
+      "seconds": 3.161,
+      "cost_usd": 0.00023,
+      "status_message": "1 sites analisados, 0 com erro (não cobrados).",
+      "errors_detail": [],
+      "sample": {
+        "url": "https://pypi.org",
+        "title": "PyPI · The Python Package Index"
+      }
+    },
+    {
+      "actor": "tech-stack-detector",
+      "case": 3,
+      "status": "SUCCEEDED",
+      "items": 1,
+      "errors": 1,
+      "seconds": 2.513,
+      "cost_usd": 0.00019,
+      "status_message": "0 sites analisados, 1 com erro (não cobrados).",
+      "errors_detail": [
+        "Falha de conexão: ConnectError: [Errno -2] Name or service not known"
+      ],
+      "sample": {
+        "url": "https://this-domain-does-not-exist-xyz.com",
+        "error": "Falha de conexão: ConnectError: [Errno -2] Name or service not known"
+      }
     }
   ]
 }
