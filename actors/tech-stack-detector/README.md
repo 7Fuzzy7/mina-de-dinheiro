@@ -7,7 +7,7 @@ Website technology lookup in bulk: paste a list of domains and get the CMS, Java
 - **Detects 150+ technologies in 39 categories**: CMS (WordPress, Drupal, Ghost, Webflow, Wix, Squarespace), JavaScript frameworks (Next.js, Nuxt, React, Vue, Angular, Svelte, Astro), analytics (Google Analytics, Plausible, Matomo, Hotjar, Mixpanel, PostHog), ad pixels (Google Ads, Meta, LinkedIn, TikTok), CDN and hosting (Cloudflare, Fastly, CloudFront, Vercel, Netlify, AWS, Google Cloud), web servers (Nginx, Apache, LiteSpeed, IIS), backends (PHP, ASP.NET, Laravel, Django, Rails, Express), payments (Stripe, PayPal, Paddle), live chat, cookie consent, captcha, fonts, video, maps, search and error monitoring.
 - **Versions** when the site exposes them (for example `WordPress 6.4.2`, `nginx 1.25.3`, `jQuery 3.6.0`).
 - **Evidence you can check**: each technology comes with the header, cookie name, meta tag, script URL or HTML snippet that matched, and a confidence level (`high`, `medium` or `implied`, e.g. Next.js implies React).
-- **Bulk and fast**: thousands of domains per run, five sites in parallel by default, no headless browser, so runs are cheap and quick.
+- **Bulk**: paste a long list of domains; five sites are fetched in parallel by default (up to 20), with no headless browser, so runs stay light and cheap.
 - **Category filter**: ask only for what you need, e.g. just `CMS` and `Hosting`.
 - **Fair billing**: sites that time out, do not resolve, return HTTP 4xx/5xx or are not HTML pages are listed with the error and never charged.
 
@@ -72,13 +72,13 @@ Sites that fail have `url`, `statusCode` (when there was a response) and `error`
 
 ## Pricing
 
-Pay per event: **US$ 1.50 per 1,000 sites analyzed** (US$ 0.0015 per site), with no start fee. Failed sites cost nothing. Platform usage is small because there is no browser and no proxy, and the Actor runs on 256 MB of memory by default.
+Pay per event: **$1.50 per 1,000 sites analyzed** ($0.0015 per site), with no start fee. Failed sites cost nothing. Platform usage is small because there is no browser and no proxy, and the Actor runs on 256 MB of memory by default.
 
 | Sites | Price for results |
 | --- | --- |
-| 100 | US$ 0.15 |
-| 1,000 | US$ 1.50 |
-| 10,000 | US$ 15.00 |
+| 100 | $0.15 |
+| 1,000 | $1.50 |
+| 10,000 | $15.00 |
 
 You can set a maximum charge per run in Apify; the Actor stops cleanly when it is reached.
 
@@ -103,4 +103,4 @@ The Actor makes one ordinary HTTP GET request to the public page you provide, th
 
 **Why was a site not charged?** Because it failed: timeout, DNS error, HTTP 4xx/5xx, or a non-HTML response such as a PDF. The `error` field explains it.
 
-**Can you add a technology?** Open an issue on the Actor page with the technology name and an example site; signatures are added regularly.
+**Can you add a technology?** Open an issue on the Actor page with the technology name and an example site; each request is reviewed and added when the technology leaves a reliable public fingerprint.

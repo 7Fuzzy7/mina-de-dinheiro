@@ -1,6 +1,6 @@
 {
   "name": "website-screenshot",
-  "title": "Website Screenshot",
+  "title": "Website Screenshot API",
   "description": "Take full-page or viewport screenshots of any list of URLs as PNG, JPEG or PDF, with desktop, tablet and mobile presets, delays and element hiding. Pay only per successful screenshot.",
   "status": "pronto para publicar",
   "conflict_of_interest": false,

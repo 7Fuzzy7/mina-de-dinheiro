@@ -1,6 +1,6 @@
 {
   "name": "rss-feed-reader",
-  "title": "RSS & Atom Feed Reader",
+  "title": "RSS Feed Reader & Monitor",
   "description": "Read any RSS or Atom feed, or auto-discover feeds from a website, and get clean items with title, link, date, author, summary and categories. Monitoring mode returns only new items.",
   "status": "pronto para publicar",
   "conflict_of_interest": false,

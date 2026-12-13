@@ -1,5 +1,5 @@
 {
-  "title": "Website Screenshot input",
+  "title": "Website Screenshot API input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {

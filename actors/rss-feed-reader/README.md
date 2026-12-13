@@ -1,4 +1,4 @@
-# RSS & Atom Feed Reader
+# RSS Feed Reader & Monitor
 
 RSS feed reader and news monitor: turn any RSS or Atom feed into clean, structured rows (JSON, CSV, Excel). Paste feed URLs, or just website addresses and let the Actor find their feeds. Filter by keyword and date, and switch on monitoring mode to receive only items you have not seen before: a simple, schedulable news and content alert feed for people, spreadsheets and AI agents.
 
@@ -9,7 +9,7 @@ RSS feed reader and news monitor: turn any RSS or Atom feed into clean, structur
 - **Cleans the content**: HTML stripped from titles and summaries, entities decoded, dates normalized to ISO 8601 UTC.
 - **Filters** by keywords (title, summary or categories) and by publication date.
 - **Monitoring mode** (`onlyNew`) remembers item IDs between runs and returns only new items. Schedule it hourly or daily for alerts.
-- **Bulk**: hundreds of feeds in one run, each row tagged with its source and feed.
+- **Bulk**: many feeds in one run, each row tagged with its source and feed.
 - **Light and cheap**: no browser, no proxies, no login.
 
 Typical uses: news and competitor monitoring, content curation, feeding new articles to an LLM or RAG pipeline, podcast catalogs, and Slack, Sheets or email alerts through Apify integrations.

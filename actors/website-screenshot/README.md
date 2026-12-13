@@ -1,13 +1,13 @@
-# Website Screenshot
+# Website Screenshot API
 
-Website screenshot API for bulk captures: turn any list of URLs into full-page PNG or JPEG screenshots or printable PDFs, from desktop, laptop, tablet or mobile viewports. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay only for screenshots that succeed.
+Website Screenshot API for bulk captures: turn any list of URLs into full-page PNG or JPEG screenshots or printable PDFs, from desktop, laptop, tablet or mobile viewports. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay only for screenshots that succeed.
 
 ## What it does
 
 - **Full-page or viewport** screenshots of any public URL, in **PNG, JPEG or PDF**.
 - **Device presets**: desktop 1440×900, laptop 1280×800, tablet 820×1180 (2× pixels) and mobile 390×844 (3× pixels, touch).
 - **Clean captures**: hide cookie banners, chat widgets or ads with CSS selectors; add an extra delay for animations and lazy-loaded images; choose when a page counts as loaded.
-- **Bulk**: thousands of URLs per run, two pages in parallel, each file stored with a direct public link.
+- **Bulk**: paste a long list of URLs; two pages are captured in parallel and each file is stored with a direct public link.
 - **Metadata** per page: final URL after redirects, HTTP status, page title, file size and timestamp.
 - **Fair billing**: pages that fail to load are recorded with the error and are never charged.
 
