@@ -15,8 +15,8 @@
     {"startUrls": [{"url": "https://www.nasa.gov/feed/"}], "maxResults": 5, "keywords": ["mission", "space"]}
   ],
   "tech-stack-detector": [
-    {"startUrls": [{"url": "https://wordpress.org"}, {"url": "https://vercel.com"}], "maxResults": 2},
-    {"startUrls": [{"url": "pypi.org"}], "categories": ["CDN", "Hosting"], "includeEvidence": false, "maxResults": 1},
-    {"startUrls": [{"url": "https://this-domain-does-not-exist-xyz.com"}], "maxResults": 1}
+    {"startUrls": ["wordpress.org", "https://vercel.com"], "maxResults": 2},
+    {"startUrls": ["pypi.org"], "categories": ["CDN", "Hosting"], "includeEvidence": false, "maxResults": 1},
+    {"startUrls": ["https://this-domain-does-not-exist-xyz.com"], "maxResults": 1}
   ]
 }

@@ -15,7 +15,7 @@ Typical uses: qualifying B2B leads by the software a company runs, sizing the ma
 
 ## How to use it
 
-1. Paste websites or bare domains into **startUrls** (`example.com` works; `https://` is added for you).
+1. Paste websites or bare domains into **startUrls**, one per line (`example.com` works; `https://` is added for you).
 2. Optionally pick **categories** to keep, and turn off **includeEvidence** for a smaller dataset.
 3. Click **Start**. Each dataset row is one site, with `technologyNames` for a quick read and `technologies` for the full detail.
 
@@ -32,7 +32,7 @@ Typical uses: qualifying B2B leads by the software a company runs, sizing the ma
 
 ```json
 {
-  "startUrls": [{ "url": "wordpress.org" }, { "url": "https://vercel.com" }],
+  "startUrls": ["wordpress.org", "https://vercel.com"],
   "categories": [],
   "includeEvidence": true,
   "maxResults": 100

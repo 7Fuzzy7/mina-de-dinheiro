@@ -6,15 +6,11 @@
     "startUrls": {
       "title": "Websites or domains",
       "type": "array",
-      "editor": "requestListSources",
-      "description": "Websites to analyze: full URLs (https://example.com/pricing) or bare domains (example.com). Duplicates are removed. Each site is fetched once.",
+      "editor": "stringList",
+      "description": "Websites to analyze, one per line: full URLs (https://example.com/pricing) or bare domains (example.com). Duplicates are removed. Each site is fetched once.",
       "prefill": [
-        {
-          "url": "https://wordpress.org"
-        },
-        {
-          "url": "https://vercel.com"
-        }
+        "wordpress.org",
+        "https://vercel.com"
       ]
     },
     "maxResults": {

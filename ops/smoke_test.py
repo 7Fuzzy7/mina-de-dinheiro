@@ -7,6 +7,7 @@ import datetime as dt
 import json
 import pathlib
 import sys
+import urllib.error
 
 from apify_api import call
 
@@ -27,7 +28,13 @@ def main():
             if spent >= MAX_TOTAL_USD:
                 results.append({"actor": name, "case": i, "status": "SKIPPED_BUDGET"})
                 continue
-            run = call("POST", f"/acts/{act['id']}/runs?waitForFinish=240", case) or {}
+            try:
+                run = call("POST", f"/acts/{act['id']}/runs?waitForFinish=240", case) or {}
+            except urllib.error.HTTPError as exc:  # entrada recusada etc.: registra e segue
+                detail = exc.read().decode("utf-8", "replace")[:300]
+                results.append({"actor": name, "case": i, "status": f"START_FAILED_{exc.code}",
+                                "status_message": detail})
+                continue
             items = call("GET", f"/datasets/{run.get('defaultDatasetId')}/items?clean=1&limit=50") \
                 if run.get("defaultDatasetId") else []
             items = items if isinstance(items, list) else []
