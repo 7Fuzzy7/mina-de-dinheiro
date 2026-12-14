@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-14T10:54:11+00:00",
-  "total_cost_usd": 0.0118,
+  "ran_at": "2026-12-14T10:57:48+00:00",
+  "total_cost_usd": 0.0076,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.303,
-      "cost_usd": 0.0019,
+      "seconds": 3.743,
+      "cost_usd": 0.0009,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/3M0YWR5U5osPyKrKB/records/example-com-327c3fda87.png?signature=Bj7xeyMqzzrs7XrQLnf9"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/bycdfXvZ43Kj4zFhF/records/example-com-327c3fda87.png?signature=uWBLw3IwYzgJ8HSDyQHl"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.513,
-      "cost_usd": 0.00202,
+      "seconds": 8.794,
+      "cost_usd": 0.00208,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/M4vbM5jYb98ibRDFX/records/apify-com-7c0cb88185.jpeg?signature=1dTrTk0AQfRoHmjiRC8GM"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/istKdJHcr046TIfYm/records/apify-com-7c0cb88185.jpeg?signature=njR0k1yzBSC2jS9my6uW"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 18.87,
-      "cost_usd": 0.00425,
+      "seconds": 5.892,
+      "cost_usd": 0.00137,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 2.249,
-      "cost_usd": 0.00018,
+      "seconds": 2.621,
+      "cost_usd": 0.0002,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 2.178,
-      "cost_usd": 0.00017,
+      "seconds": 2.783,
+      "cost_usd": 0.00021,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 1.564,
-      "cost_usd": 0.00014,
+      "seconds": 2.918,
+      "cost_usd": 0.00021,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,8 +105,8 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 2.191,
-      "cost_usd": 0.00017,
+      "seconds": 4.203,
+      "cost_usd": 0.00028,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 1.866,
-      "cost_usd": 0.00015,
+      "seconds": 3.12,
+      "cost_usd": 0.00022,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,8 +137,8 @@
       "status": "SUCCEEDED",
       "items": 4,
       "errors": 0,
-      "seconds": 2.649,
-      "cost_usd": 0.0002,
+      "seconds": 2.091,
+      "cost_usd": 0.00017,
       "status_message": "4 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -153,13 +153,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.216,
-      "cost_usd": 0.00018,
+      "seconds": 2.555,
+      "cost_usd": 0.00019,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://vercel.com",
-        "title": "Agentic Infrastructure - Vercel"
+        "url": "https://wordpress.org",
+        "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org"
       }
     },
     {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 1.707,
-      "cost_usd": 0.00015,
+      "seconds": 2.9,
+      "cost_usd": 0.00021,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.576,
-      "cost_usd": 0.00019,
+      "seconds": 1.752,
+      "cost_usd": 0.00015,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.505,
-      "cost_usd": 0.00083,
+      "seconds": 2.714,
+      "cost_usd": 0.00065,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,8 +215,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.511,
-      "cost_usd": 0.00061,
+      "seconds": 1.57,
+      "cost_usd": 0.0004,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.955,
-      "cost_usd": 0.00071,
+      "seconds": 1.527,
+      "cost_usd": 0.00039,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
