@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-13T17:53:50+00:00",
-  "total_cost_usd": 0.0076,
+  "ran_at": "2026-12-14T10:52:47+00:00",
+  "total_cost_usd": 0.0072,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 6.802,
-      "cost_usd": 0.00157,
+      "seconds": 7.608,
+      "cost_usd": 0.00176,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/VQmgHUgrfqTY117bE/records/example-com-327c3fda87.png?signature=1biXwlgnCN0QI0RAIRADu"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/QjdGc9c9A0AkaNgc4/records/example-com-327c3fda87.png?signature=1fLtRxDm5lTcZLEoOrhPn"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.731,
-      "cost_usd": 0.00206,
+      "seconds": 8.592,
+      "cost_usd": 0.00204,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/ojbC2mWpzBwKiWYCj/records/apify-com-7c0cb88185.jpeg?signature=1ffjalqm9jtw9UXouvAvM"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/c7wg2zlXOrarvTj7h/records/apify-com-7c0cb88185.jpeg?signature=ghN4R4VzeKUjijwotHeJ"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 7.36,
-      "cost_usd": 0.00173,
+      "seconds": 5.604,
+      "cost_usd": 0.00134,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.155,
-      "cost_usd": 0.00023,
+      "seconds": 4.237,
+      "cost_usd": 0.00029,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 2.888,
-      "cost_usd": 0.00021,
+      "seconds": 3.25,
+      "cost_usd": 0.00023,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,7 +88,7 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.925,
+      "seconds": 2.879,
       "cost_usd": 0.00021,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 6.002,
-      "cost_usd": 0.00038,
+      "seconds": 4.424,
+      "cost_usd": 0.0003,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Lee Majors, Star of 'The Six Million Dollar Man,' Dies at 87",
-        "url": "https://www.nytimes.com/2026/12/13/obituaries/lee-majors-dead.html",
-        "published": "2026-12-13T17:17:10+00:00"
+        "title": "An Update from Woolworths Group",
+        "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+        "published": "2026-12-14T08:18:11+00:00"
       }
     },
     {
@@ -121,30 +121,30 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.135,
-      "cost_usd": 0.00022,
+      "seconds": 3.163,
+      "cost_usd": 0.00023,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "What is Apify Store? A guide to the largest marketplace of tools for AI",
-        "url": "https://blog.apify.com/what-is-apify-store/",
-        "published": "2026-12-11T09:00:00+00:00"
+        "title": "Apify MCP server: 5 checks that keep your Actors agent-ready",
+        "url": "https://blog.apify.com/keep-your-actors-agent-ready/",
+        "published": "2026-12-14T00:00:00+00:00"
       }
     },
     {
       "actor": "rss-feed-reader",
       "case": 3,
       "status": "SUCCEEDED",
-      "items": 3,
+      "items": 4,
       "errors": 0,
-      "seconds": 3.34,
-      "cost_usd": 0.00024,
-      "status_message": "3 itens lidos.",
+      "seconds": 2.582,
+      "cost_usd": 0.00019,
+      "status_message": "4 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
-        "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
-        "published": "2026-12-13T16:59:26+00:00"
+        "title": "APOD: 2026 December 14 – Wings of the Seagull Nebula",
+        "url": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
+        "published": "2026-12-14T05:05:00+00:00"
       }
     },
     {
@@ -153,8 +153,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.348,
-      "cost_usd": 0.00024,
+      "seconds": 3.242,
+      "cost_usd": 0.00023,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.265,
-      "cost_usd": 0.00029,
+      "seconds": 2.421,
+      "cost_usd": 0.00019,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,7 +183,7 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.574,
+      "seconds": 2.548,
       "cost_usd": 0.00019,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
@@ -193,6 +193,10 @@
         "url": "https://this-domain-does-not-exist-xyz.com",
         "error": "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
       }
+    },
+    {
+      "actor": "pdf-text-extractor",
+      "status": "NOT_DEPLOYED"
     }
   ]
 }
