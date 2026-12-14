@@ -12,7 +12,13 @@ RSS feed reader and news monitor: turn any RSS or Atom feed into clean, structur
 - **Bulk**: many feeds in one run, each row tagged with its source and feed.
 - **Light and cheap**: no browser, no proxies, no login.
 
-Typical uses: news and competitor monitoring, content curation, feeding new articles to an LLM or RAG pipeline, podcast catalogs, and Slack, Sheets or email alerts through Apify integrations.
+## Use cases
+
+- **News and competitor monitoring**: run on a schedule in monitoring mode and get only new items.
+- **Content curation**: collect articles from many sources for a digest or newsletter.
+- **AI and RAG pipelines**: send new articles to an LLM for summaries or to a vector database.
+- **Podcast catalogs**: episode titles, dates and audio enclosure links.
+- **Alerts**: push new items to Slack, Google Sheets or email through Apify integrations.
 
 ## How to use it
 

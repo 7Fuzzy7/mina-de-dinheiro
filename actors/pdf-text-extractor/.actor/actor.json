@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "pdf-text-extractor",
-  "title": "PDF Text Extractor",
-  "description": "Extract text from PDF URLs in bulk: clean full text, text per page, page ranges and document metadata (title, dates, producer). Fast, no browser. Pay only per PDF with text; scanned, protected or broken files are free.",
+  "title": "Bulk PDF Text Extractor",
+  "description": "PDF to text in bulk from PDF URLs: clean full text, text per page, page ranges and metadata. No browser, no start fee. $0.002 per PDF with text; scanned, protected or broken files are free.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

@@ -11,7 +11,14 @@ Website technology lookup in bulk: paste a list of domains and get the CMS, Java
 - **Category filter**: ask only for what you need, e.g. just `CMS` and `Hosting`.
 - **Fair billing**: sites that time out, do not resolve, return HTTP 4xx/5xx or are not HTML pages are listed with the error and never charged.
 
-Typical uses: qualifying B2B leads by the software a company runs, sizing the market for a plugin or integration, competitor and agency research, migration planning ("which of our clients still run AngularJS?"), security and hygiene audits (outdated jQuery, missing HSTS), and giving AI agents a quick fingerprint of a site.
+## Use cases
+
+- **B2B lead qualification**: segment companies by the CMS, e-commerce or analytics software they run.
+- **Market sizing**: count how many sites in a list use a platform before building a plugin or integration.
+- **Competitor and agency research**: see what stack a site is built on.
+- **Migration planning**: find which sites still run an old framework, e.g. AngularJS.
+- **Security and hygiene audits**: spot outdated libraries such as old jQuery versions, or a missing HSTS header.
+- **AI agents**: a quick technical fingerprint of a site.
 
 ## How to use it
 

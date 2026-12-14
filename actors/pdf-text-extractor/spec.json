@@ -1,7 +1,7 @@
 {
   "name": "pdf-text-extractor",
-  "title": "PDF Text Extractor",
-  "description": "Extract text from PDF URLs in bulk: clean full text, text per page, page ranges and document metadata (title, dates, producer). Fast, no browser. Pay only per PDF with text; scanned, protected or broken files are free.",
+  "title": "Bulk PDF Text Extractor",
+  "description": "PDF to text in bulk from PDF URLs: clean full text, text per page, page ranges and metadata. No browser, no start fee. $0.002 per PDF with text; scanned, protected or broken files are free.",
   "status": "pronto para publicar",
   "conflict_of_interest": false,
   "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 14/12/2026), extratores de texto de PDF: automation-lab/pdf-text-extractor 169 usuários/30d (US$ 0,003 por PDF), memo23/pdf-text-extractor 125 (US$ 0,005, 2 avaliações), gochujang/pdf-text-extractor 30 (US$ 0,005): ~324 usuários em 3 Actors diretos, mais ~240 em OCR de imagem/PDF (zenomastro 179, getascraper 57); recorte 'pdf' estável de 742 a 803 usuários nos 5 dias. Só 1 concorrente direto tem avaliações.",

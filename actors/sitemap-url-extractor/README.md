@@ -12,7 +12,13 @@ Sitemap scraper and URL list extractor: get every URL a website publishes in its
 - **Bulk**: put many websites in one run. Each row says which site and which sitemap file it came from.
 - **Safe and light**: plain HTTP requests, no browser, no proxies, no login, so runs are short and cheap.
 
-Typical uses: SEO audits and migrations, building URL lists for crawlers and RAG pipelines, tracking competitors' new content, checking that sitemaps are complete, and feeding AI agents a site's page inventory.
+## Use cases
+
+- **SEO audits and migrations**: the full list of pages a site declares, with `lastmod`, for redirect maps and coverage checks.
+- **Crawler and RAG seeds**: start a crawl or an AI knowledge base from a known URL list.
+- **Competitor content tracking**: monitoring mode returns only URLs that are new since the last run.
+- **Sitemap health**: check that sitemaps are complete and up to date.
+- **AI agents**: give an agent a site's page inventory in one call.
 
 ## How to use it
 

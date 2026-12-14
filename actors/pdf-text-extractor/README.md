@@ -1,4 +1,4 @@
-# PDF Text Extractor
+# Bulk PDF Text Extractor
 
 PDF to text in bulk: paste a list of PDF URLs and get clean, searchable text for each document, the text of every page separately, and the document metadata (title, subject, producer, creation and modification dates). It downloads each file once with a plain HTTP request, with no browser, and you pay only for PDFs where text was actually extracted. Scanned, password-protected, broken or oversized files are listed with the reason and cost nothing.
 
@@ -11,7 +11,13 @@ PDF to text in bulk: paste a list of PDF URLs and get clean, searchable text for
 - **File facts**: final URL after redirects, file name (from the `Content-Disposition` header or the URL), size in bytes, page count, word count and a SHA-256 hash, so you can detect when a document changes or remove duplicates.
 - **Fair billing**: links that are not PDFs, password-protected files, scanned PDFs with no text layer, files above your size limit, HTTP errors and timeouts are listed with an `error` message and never charged.
 
-Typical uses: feeding reports, papers, manuals and filings into an AI assistant or vector database, building a searchable archive of public documents, checking which PDFs in a list contain a term, extracting the first pages of many research papers, and monitoring public documents for changes with the hash.
+## Use cases
+
+- **AI and RAG pipelines**: feed reports, papers, manuals and filings into an AI assistant or vector database, with page numbers kept for citations.
+- **Searchable archives**: build a full-text archive of public documents.
+- **Term checks**: find which PDFs in a list mention a term.
+- **Research**: extract the first pages (abstract, summary) of many papers with `pageRange`.
+- **Change monitoring**: schedule the same URLs and compare the `sha256` hash between runs.
 
 ## How to use it
 
@@ -83,7 +89,7 @@ A failed PDF keeps `url`, `finalUrl` when there was a response, and `error`, for
 
 ## Pricing
 
-Pay per event: **$2.00 per 1,000 PDFs with extracted text** ($0.002 per PDF), with no start fee and no charge per page. Failed PDFs cost nothing. Platform usage is small because there is no browser, no proxy and no OCR engine; the Actor runs on 512 MB of memory by default.
+Pay per event: **$2.00 per 1,000 PDFs with extracted text** ($0.002 per PDF), with no start fee and no charge per page, so a run of 10 PDFs costs $0.02 in results. Failed PDFs cost nothing. Platform usage is small because there is no browser, no proxy and no OCR engine; the Actor runs on 512 MB of memory by default.
 
 | PDFs extracted | Price for results |
 | --- | --- |

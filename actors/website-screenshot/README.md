@@ -11,7 +11,14 @@ Website Screenshot API for bulk captures: turn any list of URLs into full-page P
 - **Metadata** per page: final URL after redirects, HTTP status, page title, file size and timestamp.
 - **Fair billing**: pages that fail to load are recorded with the error and are never charged.
 
-Typical uses: visual monitoring and archiving, website audits and client reports, design and competitor reviews, QA across devices, thumbnails for directories, and giving AI agents a visual snapshot of a page.
+## Use cases
+
+- **Visual monitoring and archiving**: capture pages on a schedule and keep a dated record.
+- **Website audits and client reports**: full-page captures of every page in a list.
+- **Design and competitor reviews**: compare landing pages side by side.
+- **QA across devices**: desktop, laptop, tablet and mobile presets (one preset per run).
+- **Directory thumbnails**: previews for link lists and catalogs.
+- **AI agents**: a visual snapshot of a page for multimodal models.
 
 ## How to use it
 
