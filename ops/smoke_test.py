@@ -56,8 +56,14 @@ def main():
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({"total_cost_usd": out["total_cost_usd"],
                       "ok": sum(r.get("status") == "SUCCEEDED" for r in results), "runs": len(results)}))
-    bad = [r for r in results if r.get("status") not in ("SUCCEEDED",)]
-    sys.exit(1 if bad else 0)
+    sys.exit(1 if failed(results) else 0)
+
+
+def failed(results):
+    """Falhas reais. NOT_DEPLOYED não conta: acontece quando a rodada do push roda antes
+    do deploy criar um Actor novo (a rodada pós-deploy o testa) ou quando o Actor não
+    passou no portão de qualidade e por isso não foi implantado."""
+    return [r for r in results if r.get("status") not in ("SUCCEEDED", "NOT_DEPLOYED")]
 
 
 if __name__ == "__main__":

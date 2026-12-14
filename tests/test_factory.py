@@ -133,3 +133,13 @@ class ApiClientTest(unittest.TestCase):
             self.assertEqual(apify_api.call("GET", "/x", token="t"), [{"a": 1}])
         with mock.patch("urllib.request.urlopen", return_value=fake(b'{"data":{"b":2}}')):
             self.assertEqual(apify_api.call("GET", "/x", token="t"), {"b": 2})
+
+
+def test_smoke_not_deployed_is_not_a_failure():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("smoke_test", ROOT / "ops" / "smoke_test.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.failed([{"status": "SUCCEEDED"}, {"actor": "novo", "status": "NOT_DEPLOYED"}]) == []
+    assert len(mod.failed([{"status": "FAILED"}, {"status": "START_FAILED_400"},
+                           {"status": "SKIPPED_BUDGET"}])) == 3
