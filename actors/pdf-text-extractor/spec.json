@@ -1,0 +1,37 @@
+{
+  "name": "pdf-text-extractor",
+  "title": "PDF Text Extractor",
+  "description": "Extract text from PDF URLs in bulk: clean full text, text per page, page ranges and document metadata (title, dates, producer). Fast, no browser. Pay only per PDF with text; scanned, protected or broken files are free.",
+  "status": "pronto para publicar",
+  "conflict_of_interest": false,
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 14/12/2026), extratores de texto de PDF: automation-lab/pdf-text-extractor 169 usuários/30d (US$ 0,003 por PDF), memo23/pdf-text-extractor 125 (US$ 0,005, 2 avaliações), gochujang/pdf-text-extractor 30 (US$ 0,005): ~324 usuários em 3 Actors diretos, mais ~240 em OCR de imagem/PDF (zenomastro 179, getascraper 57); recorte 'pdf' estável de 742 a 803 usuários nos 5 dias. Só 1 concorrente direto tem avaliações.",
+  "data_source": {
+    "url": "Arquivo PDF público em cada URL informada pelo usuário (uma requisição HTTP GET por arquivo)",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "https://www.rfc-editor.org/rfc/rfc9110",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "pdf-extracted",
+    "price_usd": 0.002,
+    "typical_run": {
+      "results": 100,
+      "price_per_result": 0.002,
+      "start_fee": 0.0,
+      "memory_gb": 0.5,
+      "seconds": 120,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.0
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  },
+  "notes": "Reconstruído em 14/12/2026 (a versão de 10/12 ficou fora do repositório e se perdeu). Extração com pypdf (licença BSD), sem navegador, sem proxy e sem OCR. O campo Author do PDF não é devolvido, para não carregar nome de pessoa. Falhas (não-PDF, senha, escaneado sem texto, acima do limite de tamanho, erro de rede) não são cobradas."
+}

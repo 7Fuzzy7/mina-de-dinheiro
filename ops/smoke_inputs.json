@@ -18,5 +18,10 @@
     {"startUrls": ["wordpress.org", "https://vercel.com"], "maxResults": 2},
     {"startUrls": ["pypi.org"], "categories": ["CDN", "Hosting"], "includeEvidence": false, "maxResults": 1},
     {"startUrls": ["https://this-domain-does-not-exist-xyz.com"], "maxResults": 1}
+  ],
+  "pdf-text-extractor": [
+    {"startUrls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf"], "maxResults": 1},
+    {"startUrls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/GeoBase_NHNC1_Data_Model_UML_EN.pdf"], "pageRange": "1-2", "includeText": false, "maxResults": 1},
+    {"startUrls": ["https://this-domain-does-not-exist-xyz.com/file.pdf"], "maxResults": 1}
   ]
 }

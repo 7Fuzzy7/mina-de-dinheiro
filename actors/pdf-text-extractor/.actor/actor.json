@@ -1,0 +1,41 @@
+{
+  "actorSpecification": 1,
+  "name": "pdf-text-extractor",
+  "title": "PDF Text Extractor",
+  "description": "Extract text from PDF URLs in bulk: clean full text, text per page, page ranges and document metadata (title, dates, producer). Fast, no browser. Pay only per PDF with text; scanned, protected or broken files are free.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "fileName",
+              "pageCount",
+              "pagesExtracted",
+              "wordCount",
+              "charCount",
+              "truncated",
+              "url",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 512,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096
+}
