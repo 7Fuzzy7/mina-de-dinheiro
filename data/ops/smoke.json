@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-14T10:57:48+00:00",
-  "total_cost_usd": 0.0076,
+  "ran_at": "2026-12-14T17:54:32+00:00",
+  "total_cost_usd": 0.0093,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.743,
-      "cost_usd": 0.0009,
+      "seconds": 7.504,
+      "cost_usd": 0.00174,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/bycdfXvZ43Kj4zFhF/records/example-com-327c3fda87.png?signature=uWBLw3IwYzgJ8HSDyQHl"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/da8YupecASnJbxd7y/records/example-com-327c3fda87.png?signature=1DUWKdeWbNY31BvVaTGYA"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.794,
-      "cost_usd": 0.00208,
+      "seconds": 8.871,
+      "cost_usd": 0.00205,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/istKdJHcr046TIfYm/records/apify-com-7c0cb88185.jpeg?signature=njR0k1yzBSC2jS9my6uW"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/5k7jaFooeDMhJpymE/records/apify-com-7c0cb88185.jpeg?signature=gIgoxMPZAXKkyTC161FE"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 5.892,
-      "cost_usd": 0.00137,
+      "seconds": 7.001,
+      "cost_usd": 0.00161,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 2.621,
-      "cost_usd": 0.0002,
+      "seconds": 3.174,
+      "cost_usd": 0.00023,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 2.783,
-      "cost_usd": 0.00021,
+      "seconds": 3.055,
+      "cost_usd": 0.00022,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.918,
-      "cost_usd": 0.00021,
+      "seconds": 2.365,
+      "cost_usd": 0.00018,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 4.203,
+      "seconds": 4.119,
       "cost_usd": 0.00028,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "TortillaGit: TortoiseGit for Everyone!",
-        "url": "https://tortillagit.org",
-        "published": "2026-12-14T05:10:43+00:00"
+        "title": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+        "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+        "published": "2026-12-14T17:30:31+00:00"
       }
     },
     {
@@ -121,13 +121,13 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.12,
+      "seconds": 2.957,
       "cost_usd": 0.00022,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Apify MCP server: 5 checks that keep your Actors agent-ready",
-        "url": "https://blog.apify.com/keep-your-actors-agent-ready/",
+        "title": "Report on the Apify security incident of November 2026",
+        "url": "https://blog.apify.com/apify-security-incident-november-2026/",
         "published": "2026-12-14T00:00:00+00:00"
       }
     },
@@ -135,16 +135,16 @@
       "actor": "rss-feed-reader",
       "case": 3,
       "status": "SUCCEEDED",
-      "items": 4,
+      "items": 5,
       "errors": 0,
-      "seconds": 2.091,
-      "cost_usd": 0.00017,
-      "status_message": "4 itens lidos.",
+      "seconds": 3.463,
+      "cost_usd": 0.00024,
+      "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "APOD: 2026 December 14 – Wings of the Seagull Nebula",
-        "url": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
-        "published": "2026-12-14T05:05:00+00:00"
+        "title": "NASA Data to Discovery Challenge",
+        "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+        "published": "2026-12-14T14:44:48+00:00"
       }
     },
     {
@@ -153,8 +153,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.555,
-      "cost_usd": 0.00019,
+      "seconds": 3.126,
+      "cost_usd": 0.00022,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.9,
-      "cost_usd": 0.00021,
+      "seconds": 2.637,
+      "cost_usd": 0.0002,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 1.752,
-      "cost_usd": 0.00015,
+      "seconds": 2.882,
+      "cost_usd": 0.00021,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.714,
-      "cost_usd": 0.00065,
+      "seconds": 2.604,
+      "cost_usd": 0.00063,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,8 +215,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 1.57,
-      "cost_usd": 0.0004,
+      "seconds": 2.788,
+      "cost_usd": 0.00067,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 1.527,
-      "cost_usd": 0.00039,
+      "seconds": 2.664,
+      "cost_usd": 0.00064,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
