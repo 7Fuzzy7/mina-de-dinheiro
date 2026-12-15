@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-15T10:56:18+00:00",
-  "total_cost_usd": 0.0099,
+  "ran_at": "2026-12-15T17:54:28+00:00",
+  "total_cost_usd": 0.0145,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.306,
-      "cost_usd": 0.0019,
+      "seconds": 17.301,
+      "cost_usd": 0.00391,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/d5sCj3ndWZ0JiTgwu/records/example-com-327c3fda87.png?signature=P5hrYuopPh98WbacninC"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/aIz4CgPlB2AP7ZHgF/records/example-com-327c3fda87.png?signature=1abGkdnmhRd3qWJjHjH50"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.244,
-      "cost_usd": 0.00191,
+      "seconds": 10.139,
+      "cost_usd": 0.00233,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/ExI1sO66fSfwoS75y/records/apify-com-7c0cb88185.jpeg?signature=ffBRLolKCau13Ttk7Fc1"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/RRktJv5fKoXX5F4Hn/records/apify-com-7c0cb88185.jpeg?signature=1DfAZ5NX1ymtsR2wefkgA"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 7.24,
-      "cost_usd": 0.00171,
+      "seconds": 8.598,
+      "cost_usd": 0.002,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 2.361,
-      "cost_usd": 0.00019,
+      "seconds": 3.42,
+      "cost_usd": 0.00024,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.035,
-      "cost_usd": 0.00022,
+      "seconds": 3.385,
+      "cost_usd": 0.00024,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.646,
-      "cost_usd": 0.0002,
+      "seconds": 6.525,
+      "cost_usd": 0.00042,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 5.083,
-      "cost_usd": 0.00033,
+      "seconds": 9.97,
+      "cost_usd": 0.00061,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Beal's Conjecture Solved [pdf]",
-        "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
-        "published": "2026-12-15T08:37:12+00:00"
+        "title": "Fibmalloc, the new fastest general-purpose memory allocator",
+        "url": "https://github.com/rfgplk/fibmalloc",
+        "published": "2026-12-15T17:26:23+00:00"
       }
     },
     {
@@ -121,14 +121,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 1.79,
-      "cost_usd": 0.00015,
+      "seconds": 3.834,
+      "cost_usd": 0.00026,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Report on the Apify security incident of November 2026",
-        "url": "https://blog.apify.com/apify-security-incident-november-2026/",
-        "published": "2026-12-14T00:00:00+00:00"
+        "title": "Public data in the public interest: Canary and Apify Doing Good at Run by Apify 2026",
+        "url": "https://blog.apify.com/public-data-in-the-public-interest/",
+        "published": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -137,14 +137,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 1.718,
-      "cost_usd": 0.00015,
+      "seconds": 3.069,
+      "cost_usd": 0.00022,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "APOD: 2026 December 15 – Filaments on the Rotating Sun",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
-        "published": "2026-12-15T05:05:00+00:00"
+        "title": "Great Egret at NASA Kennedy",
+        "url": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+        "published": "2026-12-15T16:32:13+00:00"
       }
     },
     {
@@ -153,8 +153,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.432,
-      "cost_usd": 0.00019,
+      "seconds": 3.571,
+      "cost_usd": 0.00025,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 1.784,
-      "cost_usd": 0.00015,
+      "seconds": 2.909,
+      "cost_usd": 0.00021,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 1.648,
-      "cost_usd": 0.00014,
+      "seconds": 3.221,
+      "cost_usd": 0.00023,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.476,
-      "cost_usd": 0.0006,
+      "seconds": 4.156,
+      "cost_usd": 0.00098,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,8 +215,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.465,
-      "cost_usd": 0.0006,
+      "seconds": 3.913,
+      "cost_usd": 0.00092,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.229,
-      "cost_usd": 0.00077,
+      "seconds": 2.345,
+      "cost_usd": 0.00057,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -247,13 +247,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.467,
-      "cost_usd": 0.00024,
+      "seconds": 4.484,
+      "cost_usd": 0.0003,
       "status_message": "2 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://www.python.org/",
-        "title": "Welcome to Python.org"
+        "url": "https://pypi.org/",
+        "title": "PyPI · The Python Package Index"
       }
     },
     {
@@ -262,8 +262,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 2.648,
-      "cost_usd": 0.0002,
+      "seconds": 7.339,
+      "cost_usd": 0.00046,
       "status_message": "3 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -277,8 +277,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.046,
-      "cost_usd": 0.00022,
+      "seconds": 5.335,
+      "cost_usd": 0.00035,
       "status_message": "0 pages audited, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
