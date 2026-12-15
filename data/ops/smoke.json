@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-14T17:54:32+00:00",
-  "total_cost_usd": 0.0093,
+  "ran_at": "2026-12-15T10:54:51+00:00",
+  "total_cost_usd": 0.0131,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 7.504,
-      "cost_usd": 0.00174,
+      "seconds": 8.918,
+      "cost_usd": 0.00205,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/da8YupecASnJbxd7y/records/example-com-327c3fda87.png?signature=1DUWKdeWbNY31BvVaTGYA"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/akMhGqTsTkNTxicXr/records/example-com-327c3fda87.png?signature=10XagGZLXAymFWyc42do"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.871,
-      "cost_usd": 0.00205,
+      "seconds": 8.729,
+      "cost_usd": 0.00207,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/5k7jaFooeDMhJpymE/records/apify-com-7c0cb88185.jpeg?signature=gIgoxMPZAXKkyTC161FE"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/gZnKnSr6tZ9Om4d4a/records/apify-com-7c0cb88185.jpeg?signature=15WbAQ85nih1MHGM4ItLZ"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 7.001,
-      "cost_usd": 0.00161,
+      "seconds": 17.158,
+      "cost_usd": 0.00391,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.174,
-      "cost_usd": 0.00023,
+      "seconds": 8.777,
+      "cost_usd": 0.00054,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,7 +73,7 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.055,
+      "seconds": 3.032,
       "cost_usd": 0.00022,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.365,
-      "cost_usd": 0.00018,
+      "seconds": 2.708,
+      "cost_usd": 0.0002,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 4.119,
-      "cost_usd": 0.00028,
+      "seconds": 3.208,
+      "cost_usd": 0.00023,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
-        "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
-        "published": "2026-12-14T17:30:31+00:00"
+        "title": "Beal's Conjecture Solved [pdf]",
+        "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+        "published": "2026-12-15T08:37:12+00:00"
       }
     },
     {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 2.957,
-      "cost_usd": 0.00022,
+      "seconds": 3.409,
+      "cost_usd": 0.00024,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,14 +137,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.463,
-      "cost_usd": 0.00024,
+      "seconds": 2.655,
+      "cost_usd": 0.0002,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "NASA Data to Discovery Challenge",
-        "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
-        "published": "2026-12-14T14:44:48+00:00"
+        "title": "APOD: 2026 December 15 – Filaments on the Rotating Sun",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
+        "published": "2026-12-15T05:05:00+00:00"
       }
     },
     {
@@ -153,13 +153,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.126,
-      "cost_usd": 0.00022,
+      "seconds": 4.541,
+      "cost_usd": 0.0003,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://wordpress.org",
-        "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org"
+        "url": "https://vercel.com",
+        "title": "Agentic Infrastructure - Vercel"
       }
     },
     {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.637,
-      "cost_usd": 0.0002,
+      "seconds": 3.162,
+      "cost_usd": 0.00023,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.882,
-      "cost_usd": 0.00021,
+      "seconds": 3.706,
+      "cost_usd": 0.00026,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.604,
-      "cost_usd": 0.00063,
+      "seconds": 4.599,
+      "cost_usd": 0.00107,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,7 +215,7 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.788,
+      "seconds": 2.791,
       "cost_usd": 0.00067,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.664,
-      "cost_usd": 0.00064,
+      "seconds": 3.812,
+      "cost_usd": 0.0009,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -240,6 +240,10 @@
         "url": "https://this-domain-does-not-exist-xyz.com/file.pdf",
         "error": "Download failed: ConnectError."
       }
+    },
+    {
+      "actor": "on-page-seo-audit",
+      "status": "NOT_DEPLOYED"
     }
   ]
 }
