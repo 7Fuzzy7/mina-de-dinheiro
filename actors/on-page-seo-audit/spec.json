@@ -1,0 +1,37 @@
+{
+  "name": "on-page-seo-audit",
+  "title": "On-Page SEO Audit",
+  "description": "Bulk on-page SEO checker: titles, meta descriptions, headings, canonicals, noindex, robots.txt, Open Graph, schema.org, image alt text and links, with a 0-100 score and fix hints per page. No browser, pay per page.",
+  "status": "pronto para publicar",
+  "conflict_of_interest": false,
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 15/12/2026), Actors de auditoria de SEO on-page por URL: smart-digital/complete-seo-audit-tool 71 usuários/30d (US$ 0,04 por página, 4 avaliações 5,0, navegador real), logiover/website-seo-audit-crawler 33 (US$ 0,01 por página, sem navegador), louisdeconinck/seo-checker 4 (US$ 0,002): ~108 usuários em 3 Actors, estável a levemente em queda (115 em 10/12). Adjacente: auditorias PageSpeed/Lighthouse com ~287 usuários (josh99smith 227, crescendo; constant_quadruped 54), que este Actor não substitui. Diferencial: preço 5 a 20 vezes menor que os 2 líderes, falhas grátis, indexabilidade com robots.txt e dica de correção por problema.",
+  "data_source": {
+    "url": "HTML público, cabeçalhos e robots.txt das páginas informadas pelo usuário (uma requisição HTTP por página, mais um robots.txt por site)",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "https://www.rfc-editor.org/rfc/rfc9309",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "page-audited",
+    "price_usd": 0.002,
+    "typical_run": {
+      "results": 100,
+      "price_per_result": 0.002,
+      "start_fee": 0.0,
+      "memory_gb": 0.25,
+      "seconds": 90,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.0
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  },
+  "notes": "Sem navegador e sem proxy. Rastreamento opcional só no mesmo domínio, respeitando robots.txt por padrão (RFC 9309). Páginas com 4xx/5xx, timeout ou não HTML não são cobradas. Não lê nem guarda e-mails, telefones ou dados pessoais; só contagens de links e imagens."
+}

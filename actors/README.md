@@ -7,6 +7,7 @@
 | rss-feed-reader | US$ 1,00 / 1.000 itens | pronto |
 | tech-stack-detector | US$ 1,50 / 1.000 sites analisados | pronto (13/12), aguardando aprovação de publicação |
 | pdf-text-extractor | US$ 2,00 / 1.000 PDFs com texto (falhas grátis) | pronto (14/12), aguardando aprovação de publicação |
+| on-page-seo-audit | US$ 2,00 / 1.000 páginas auditadas (falhas grátis) | pronto (15/12), aguardando aprovação de publicação |
 
 Cada push nesta pasta dispara `.github/workflows/ops.yml`: trava de custo, deploy na Apify (só quem passa no portão de qualidade) e métricas.
 

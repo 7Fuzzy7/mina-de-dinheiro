@@ -1,0 +1,43 @@
+{
+  "actorSpecification": 1,
+  "name": "on-page-seo-audit",
+  "title": "On-Page SEO Audit",
+  "description": "Bulk on-page SEO checker: titles, meta descriptions, H1, canonicals, noindex, robots.txt, Open Graph, schema.org, image alt text and links, with a 0-100 score and fix hints per page. Optional same-site crawl. No browser. Pay only per page audited.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "url",
+              "score",
+              "indexable",
+              "errorCount",
+              "warningCount",
+              "noticeCount",
+              "issueCodes",
+              "title",
+              "statusCode",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

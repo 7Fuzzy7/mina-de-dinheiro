@@ -23,5 +23,10 @@
     {"startUrls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf"], "maxResults": 1},
     {"startUrls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/GeoBase_NHNC1_Data_Model_UML_EN.pdf"], "pageRange": "1-2", "includeText": false, "maxResults": 1},
     {"startUrls": ["https://this-domain-does-not-exist-xyz.com/file.pdf"], "maxResults": 1}
+  ],
+  "on-page-seo-audit": [
+    {"startUrls": ["https://www.python.org", "https://pypi.org"], "maxResults": 2},
+    {"startUrls": ["https://docs.apify.com"], "crawl": true, "maxPagesPerSite": 3, "maxResults": 3},
+    {"startUrls": ["https://this-domain-does-not-exist-xyz.com"], "maxResults": 1}
   ]
 }

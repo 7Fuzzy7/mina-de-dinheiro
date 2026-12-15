@@ -1,0 +1,64 @@
+{
+  "title": "On-Page SEO Audit input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Pages or websites",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Pages to audit, one per line: full URLs (https://example.com/pricing) or bare domains (example.com, audited at the home page). Duplicates are removed. With crawling on, each line is also the starting point of a same-site crawl.",
+      "prefill": [
+        "https://www.python.org",
+        "pypi.org"
+      ]
+    },
+    "maxResults": {
+      "title": "Max pages",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 100000,
+      "description": "Maximum number of pages to audit in this run, across all sites. You are charged only for pages audited successfully; pages that fail are listed with the error for free."
+    },
+    "crawl": {
+      "title": "Crawl internal links",
+      "type": "boolean",
+      "default": false,
+      "description": "Off: audit only the URLs you listed. On: also follow links to other pages of the same website (same domain, www included) found on each audited page, breadth-first."
+    },
+    "maxPagesPerSite": {
+      "title": "Max pages per site (crawl)",
+      "type": "integer",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 10000,
+      "description": "Only used when crawling: maximum pages to audit per starting website, including the start page."
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt when crawling",
+      "type": "boolean",
+      "default": true,
+      "description": "Only used when crawling: skip internal links that the site's robots.txt disallows for this crawler. The URLs you list yourself are always audited, and every result reports whether robots.txt allows Googlebot."
+    },
+    "maxConcurrency": {
+      "title": "Parallel requests",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "description": "How many pages are downloaded at the same time. Lower it for small sites you do not want to load."
+    },
+    "requestTimeoutSecs": {
+      "title": "Timeout per page (seconds)",
+      "type": "integer",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 120,
+      "description": "Pages that take longer than this to download are reported as failed and not charged."
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}
