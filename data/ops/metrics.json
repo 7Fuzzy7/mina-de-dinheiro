@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-15T01:22:58+00:00",
-  "monthly_usage_usd": 0.23296430582160363,
+  "collected_at": "2026-12-15T10:54:38+00:00",
+  "monthly_usage_usd": 0.23478225507084663,
   "monthly_cap_usd": 5,
   "revenue_usd": null,
   "actors": [
@@ -9,32 +9,32 @@
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 48,
-      "last_run": "2026-12-14T17:54:06.793Z"
+      "runs_total": 51,
+      "last_run": "2026-12-15T10:54:24.129Z"
     },
     {
       "name": "sitemap-url-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 48,
-      "last_run": "2026-12-14T17:53:55.131Z"
+      "runs_total": 51,
+      "last_run": "2026-12-15T10:54:13.223Z"
     },
     {
       "name": "website-screenshot",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 49,
-      "last_run": "2026-12-14T17:53:39.655Z"
+      "runs_total": 52,
+      "last_run": "2026-12-15T10:53:42.437Z"
     },
     {
       "name": "tech-stack-detector",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 25,
-      "last_run": "2026-12-14T17:54:18.284Z"
+      "runs_total": 28,
+      "last_run": "2026-12-15T10:54:35.558Z"
     },
     {
       "name": "pdf-text-extractor",
@@ -43,6 +43,14 @@
       "users_30d": 0,
       "runs_total": 9,
       "last_run": "2026-12-14T17:54:29.104Z"
+    },
+    {
+      "name": "on-page-seo-audit",
+      "public": false,
+      "users_total": 1,
+      "users_30d": 0,
+      "runs_total": 0,
+      "last_run": null
     }
   ]
 }
