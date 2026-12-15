@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-15T10:54:51+00:00",
-  "total_cost_usd": 0.0131,
+  "ran_at": "2026-12-15T10:56:18+00:00",
+  "total_cost_usd": 0.0099,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.918,
-      "cost_usd": 0.00205,
+      "seconds": 8.306,
+      "cost_usd": 0.0019,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/akMhGqTsTkNTxicXr/records/example-com-327c3fda87.png?signature=10XagGZLXAymFWyc42do"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/d5sCj3ndWZ0JiTgwu/records/example-com-327c3fda87.png?signature=P5hrYuopPh98WbacninC"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 8.729,
-      "cost_usd": 0.00207,
+      "seconds": 8.244,
+      "cost_usd": 0.00191,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/gZnKnSr6tZ9Om4d4a/records/apify-com-7c0cb88185.jpeg?signature=15WbAQ85nih1MHGM4ItLZ"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/ExI1sO66fSfwoS75y/records/apify-com-7c0cb88185.jpeg?signature=ffBRLolKCau13Ttk7Fc1"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 17.158,
-      "cost_usd": 0.00391,
+      "seconds": 7.24,
+      "cost_usd": 0.00171,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 8.777,
-      "cost_usd": 0.00054,
+      "seconds": 2.361,
+      "cost_usd": 0.00019,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,7 +73,7 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.032,
+      "seconds": 3.035,
       "cost_usd": 0.00022,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
@@ -88,7 +88,7 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.708,
+      "seconds": 2.646,
       "cost_usd": 0.0002,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
@@ -105,8 +105,8 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 3.208,
-      "cost_usd": 0.00023,
+      "seconds": 5.083,
+      "cost_usd": 0.00033,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.409,
-      "cost_usd": 0.00024,
+      "seconds": 1.79,
+      "cost_usd": 0.00015,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,8 +137,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 2.655,
-      "cost_usd": 0.0002,
+      "seconds": 1.718,
+      "cost_usd": 0.00015,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -153,8 +153,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.541,
-      "cost_usd": 0.0003,
+      "seconds": 2.432,
+      "cost_usd": 0.00019,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.162,
-      "cost_usd": 0.00023,
+      "seconds": 1.784,
+      "cost_usd": 0.00015,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.706,
-      "cost_usd": 0.00026,
+      "seconds": 1.648,
+      "cost_usd": 0.00014,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.599,
-      "cost_usd": 0.00107,
+      "seconds": 2.476,
+      "cost_usd": 0.0006,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,8 +215,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.791,
-      "cost_usd": 0.00067,
+      "seconds": 2.465,
+      "cost_usd": 0.0006,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.812,
-      "cost_usd": 0.0009,
+      "seconds": 3.229,
+      "cost_usd": 0.00077,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -243,7 +243,50 @@
     },
     {
       "actor": "on-page-seo-audit",
-      "status": "NOT_DEPLOYED"
+      "case": 1,
+      "status": "SUCCEEDED",
+      "items": 2,
+      "errors": 0,
+      "seconds": 3.467,
+      "cost_usd": 0.00024,
+      "status_message": "2 pages audited, 0 failed (not charged).",
+      "errors_detail": [],
+      "sample": {
+        "url": "https://www.python.org/",
+        "title": "Welcome to Python.org"
+      }
+    },
+    {
+      "actor": "on-page-seo-audit",
+      "case": 2,
+      "status": "SUCCEEDED",
+      "items": 3,
+      "errors": 0,
+      "seconds": 2.648,
+      "cost_usd": 0.0002,
+      "status_message": "3 pages audited, 0 failed (not charged).",
+      "errors_detail": [],
+      "sample": {
+        "url": "https://docs.apify.com/",
+        "title": "Apify Documentation"
+      }
+    },
+    {
+      "actor": "on-page-seo-audit",
+      "case": 3,
+      "status": "SUCCEEDED",
+      "items": 1,
+      "errors": 1,
+      "seconds": 3.046,
+      "cost_usd": 0.00022,
+      "status_message": "0 pages audited, 1 failed (not charged).",
+      "errors_detail": [
+        "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
+      ],
+      "sample": {
+        "url": "https://this-domain-does-not-exist-xyz.com/",
+        "error": "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
+      }
     }
   ]
 }
