@@ -1,7 +1,7 @@
 {
   "name": "on-page-seo-audit",
-  "title": "On-Page SEO Audit",
-  "description": "Bulk on-page SEO checker: titles, meta descriptions, headings, canonicals, noindex, robots.txt, Open Graph, schema.org, image alt text and links, with a 0-100 score and fix hints per page. No browser, pay per page.",
+  "title": "On-Page SEO Audit - Bulk SEO Checker",
+  "description": "On-page SEO audit for any list of URLs or a small same-site crawl: titles, meta descriptions, H1, canonicals, noindex, robots.txt, Open Graph, schema.org, image alt and links, with a 0-100 score and fix hints. No browser, no API key. $0.002 per page; failed pages are free.",
   "status": "pronto para publicar",
   "conflict_of_interest": false,
   "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 15/12/2026), Actors de auditoria de SEO on-page por URL: smart-digital/complete-seo-audit-tool 71 usuários/30d (US$ 0,04 por página, 4 avaliações 5,0, navegador real), logiover/website-seo-audit-crawler 33 (US$ 0,01 por página, sem navegador), louisdeconinck/seo-checker 4 (US$ 0,002): ~108 usuários em 3 Actors, estável a levemente em queda (115 em 10/12). Adjacente: auditorias PageSpeed/Lighthouse com ~287 usuários (josh99smith 227, crescendo; constant_quadruped 54), que este Actor não substitui. Diferencial: preço 5 a 20 vezes menor que os 2 líderes, falhas grátis, indexabilidade com robots.txt e dica de correção por problema.",

@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "on-page-seo-audit",
-  "title": "On-Page SEO Audit",
-  "description": "Bulk on-page SEO checker: titles, meta descriptions, H1, canonicals, noindex, robots.txt, Open Graph, schema.org, image alt text and links, with a 0-100 score and fix hints per page. Optional same-site crawl. No browser. Pay only per page audited.",
+  "title": "On-Page SEO Audit - Bulk SEO Checker",
+  "description": "On-page SEO audit for any list of URLs or a small same-site crawl: titles, meta descriptions, H1, canonicals, noindex, robots.txt, Open Graph, schema.org, image alt and links, with a 0-100 score and fix hints. No browser, no API key. $0.002 per page; failed pages are free.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

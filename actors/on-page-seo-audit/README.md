@@ -1,6 +1,6 @@
-# On-Page SEO Audit
+# On-Page SEO Audit - Bulk SEO Checker
 
-Bulk on-page SEO checker for any list of URLs, or for a small same-site crawl. Every page gets a 0-100 score, an indexability verdict and a list of issues with a severity and a plain-English fix hint. Fast HTTP checks with no browser, so it costs **US$ 2.00 per 1,000 pages audited**, and pages that fail are free.
+On-page SEO audit and SEO checker in bulk: give it a list of URLs (or let it crawl a few pages of the same site) and every page comes back with a 0-100 score, an indexability verdict and a list of issues, each with a severity and a plain-English fix hint. It uses fast HTTP checks with no browser and no API key, so it costs **US$ 2.00 per 1,000 pages audited**, with no start fee, and pages that fail are free.
 
 ## What it does
 
@@ -25,6 +25,8 @@ For each page it downloads the HTML once and checks:
 - Find pages accidentally set to `noindex` or blocked by `robots.txt`.
 - Audit titles and meta descriptions across a blog or documentation site.
 - Feed SEO checks into a spreadsheet, a dashboard or a scheduled monitoring run.
+- Compare the on-page basics of your pages with a competitor's pages, side by side.
+- Re-run the same list after a fix and sort by `score` to confirm what changed.
 
 ## Input
 
@@ -91,6 +93,8 @@ The score starts at 100 and loses 15 points per error, 5 per warning and 1 per n
 ## Pricing
 
 Pay per event: **US$ 0.002 per page audited** (US$ 2.00 per 1,000). No start fee. Pages that time out, do not resolve, answer HTTP 4xx/5xx or are not HTML are listed with the error and **not charged**. Set a maximum charge per run in Apify and the run stops when it is reached.
+
+Cost examples at this price: 100 pages cost US$ 0.20; crawling 4 sites with `maxPagesPerSite` 25 costs at most US$ 0.20; 1,000 pages cost US$ 2.00. Pages that fail are not counted.
 
 ## Data source and legal
 
