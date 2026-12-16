@@ -1,0 +1,96 @@
+{
+  "title": "Bulk OCR input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Image or PDF URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Direct links to images (PNG, JPEG, WebP, GIF, BMP, TIFF) or scanned PDFs, one per line. Links that redirect to the file work too. Duplicates are removed. Each file is downloaded once.",
+      "prefill": [
+        "https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"
+      ]
+    },
+    "languages": {
+      "title": "Languages",
+      "type": "array",
+      "editor": "stringList",
+      "default": ["eng"],
+      "description": "Languages of the text, up to 4. Use codes like eng, por, spa, fra, deu, ita, nld, pol, tur, rus, ukr, ind, vie, ara, hin, chi_sim, chi_tra, jpn, kor, tha. Common forms also work: en, pt, es, English, zh-CN, eng+spa."
+    },
+    "maxResults": {
+      "title": "Max pages with text",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 100000,
+      "description": "The run stops after this many pages with recognized text. One image counts as one page. You are charged only for pages where text was recognized; failures and blank pages are listed for free."
+    },
+    "outputDetail": {
+      "title": "Layout detail",
+      "type": "string",
+      "editor": "select",
+      "default": "text",
+      "enum": ["text", "lines", "words"],
+      "enumTitles": ["Text only", "Text + lines with boxes", "Text + lines + words with boxes"],
+      "description": "Text only is smallest. Lines and words add the confidence (0-100) and a pixel box (left, top, width, height) for each item, useful for forms, receipts and highlighting."
+    },
+    "segmentation": {
+      "title": "Page layout",
+      "type": "string",
+      "editor": "select",
+      "default": "auto",
+      "enum": ["auto", "single_column", "single_block", "sparse_text", "single_line"],
+      "enumTitles": ["Automatic (documents, screenshots)", "Single column of text", "Single block (receipts, labels)", "Sparse text (signs, photos, diagrams)", "Single line"],
+      "description": "How the OCR engine reads the page layout. Automatic fits most documents. Use Sparse text for photos and screenshots with scattered words, and Single block for receipts."
+    },
+    "preprocess": {
+      "title": "Clean up images before OCR",
+      "type": "boolean",
+      "default": true,
+      "description": "Fix camera rotation (EXIF), convert to grayscale, stretch the contrast and enlarge small images. Turn off only if your images are already clean, high-contrast scans."
+    },
+    "maxPagesPerFile": {
+      "title": "Max pages per file",
+      "type": "integer",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 500,
+      "description": "For PDFs and multi-page TIFFs: read at most this many pages from each file. The 'truncated' field tells you when a file had more pages."
+    },
+    "pdfDpi": {
+      "title": "PDF resolution (DPI)",
+      "type": "integer",
+      "default": 200,
+      "minimum": 72,
+      "maximum": 400,
+      "description": "Resolution used to turn PDF pages into images. 200 suits most scans; use 300 for very small print. Higher values are slower."
+    },
+    "maxFileSizeMb": {
+      "title": "Max file size (MB)",
+      "type": "integer",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Larger files are skipped with an error and not charged."
+    },
+    "maxConcurrency": {
+      "title": "Files in parallel",
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 8,
+      "description": "How many files are downloaded and read at the same time. OCR uses CPU: raise the run memory (and so the CPU share) if you raise this."
+    },
+    "requestTimeoutSecs": {
+      "title": "Download timeout (seconds)",
+      "type": "integer",
+      "default": 60,
+      "minimum": 5,
+      "maximum": 300,
+      "description": "Time limit for each download. Slow servers are reported with a timeout error and not charged."
+    }
+  },
+  "required": ["startUrls"]
+}

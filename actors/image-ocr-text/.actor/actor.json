@@ -1,0 +1,41 @@
+{
+  "actorSpecification": 1,
+  "name": "image-ocr-text",
+  "title": "Bulk OCR - Image & Scanned PDF to Text",
+  "description": "OCR in bulk from image and scanned PDF URLs: text, confidence and line boxes in 20 languages. No browser, no API key. Pages without text are free.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "fileName",
+              "page",
+              "pageCount",
+              "wordCount",
+              "meanConfidence",
+              "text",
+              "url",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 1024,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 8192
+}

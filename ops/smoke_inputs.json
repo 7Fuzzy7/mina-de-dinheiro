@@ -28,5 +28,10 @@
     {"startUrls": ["https://www.python.org", "https://pypi.org"], "maxResults": 2},
     {"startUrls": ["https://docs.apify.com"], "crawl": true, "maxPagesPerSite": 3, "maxResults": 3},
     {"startUrls": ["https://this-domain-does-not-exist-xyz.com"], "maxResults": 1}
+  ],
+  "image-ocr-text": [
+    {"startUrls": ["https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"], "maxResults": 1},
+    {"startUrls": ["https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/eurotext.tif", "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf"], "languages": ["eng", "deu", "fra"], "outputDetail": "lines", "maxResults": 2},
+    {"startUrls": ["https://this-domain-does-not-exist-xyz.com/scan.png"], "maxResults": 1}
   ]
 }

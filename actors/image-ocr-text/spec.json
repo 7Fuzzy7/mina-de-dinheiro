@@ -1,0 +1,37 @@
+{
+  "name": "image-ocr-text",
+  "title": "Bulk OCR - Image & Scanned PDF to Text",
+  "description": "OCR in bulk from image and scanned PDF URLs: text, confidence and line boxes in 20 languages. No browser, no API key. Pages without text are free.",
+  "status": "pronto para publicar",
+  "conflict_of_interest": false,
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 16/12/2026). OCR próprio de imagem/PDF escaneado: zenomastro/image-ocr-text-extractor subiu de 167 para 184 usuários/30d em 6 dias (US$ 0,005 por imagem, 0 avaliações, Tesseract). OCR via Google Lens (raspagem, fora do nosso perfil): zen-studio 56, getascraper 53, s-r 22, ~131 usuários a US$ 0,004-0,006. Extratores de PDF com OCR: memo23 123 (US$ 0,005), gochujang 29. Recorte de OCR somado: ~2.140 usuários/30d, mas a maior parte é de redes sociais.",
+  "data_source": {
+    "url": "Arquivo de imagem ou PDF público em cada URL informada pelo usuário (uma requisição HTTP GET por arquivo); OCR local com Tesseract (Apache 2.0)",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "https://www.rfc-editor.org/rfc/rfc9110",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "page-ocr",
+    "price_usd": 0.003,
+    "typical_run": {
+      "results": 100,
+      "price_per_result": 0.003,
+      "start_fee": 0.0,
+      "memory_gb": 1.0,
+      "seconds": 600,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.0
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  },
+  "notes": "Criado em 16/12/2026. Tesseract 5 com modelos rápidos de 20 idiomas (pacotes Debian), Pillow e pypdfium2 (Apache/BSD), sem navegador, sem proxy e sem API externa. Uma página = uma imagem ou uma página de PDF/TIFF. Cobra só página com texto reconhecido; falhas, páginas em branco, formatos não suportados e arquivos grandes demais são grátis. Teste local: phototest.tif (96%), eurotext.tif em eng+deu+fra (93%) e crazyones.pdf (96%), 3 arquivos em 1,3 s com 2 núcleos. O texto devolvido é o que está no arquivo enviado pelo usuário; o Actor não busca dados de pessoas."
+}
