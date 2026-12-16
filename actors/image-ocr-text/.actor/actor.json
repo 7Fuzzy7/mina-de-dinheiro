@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "image-ocr-text",
-  "title": "Bulk OCR - Image & Scanned PDF to Text",
-  "description": "OCR in bulk from image and scanned PDF URLs: text, confidence and line boxes in 20 languages. No browser, no API key. Pages without text are free.",
+  "title": "Bulk OCR - Image to Text & Scanned PDF OCR",
+  "description": "Image to text OCR in bulk from image and scanned PDF URLs: text, confidence and line boxes in 20 languages. $0.003 per page, no start fee; blank pages and failures are free.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

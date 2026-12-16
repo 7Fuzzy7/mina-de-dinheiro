@@ -1,10 +1,10 @@
 {
   "name": "image-ocr-text",
-  "title": "Bulk OCR - Image & Scanned PDF to Text",
-  "description": "OCR in bulk from image and scanned PDF URLs: text, confidence and line boxes in 20 languages. No browser, no API key. Pages without text are free.",
+  "title": "Bulk OCR - Image to Text & Scanned PDF OCR",
+  "description": "Image to text OCR in bulk from image and scanned PDF URLs: text, confidence and line boxes in 20 languages. $0.003 per page, no start fee; blank pages and failures are free.",
   "status": "pronto para publicar",
   "conflict_of_interest": false,
-  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 16/12/2026). OCR próprio de imagem/PDF escaneado: zenomastro/image-ocr-text-extractor subiu de 167 para 184 usuários/30d em 6 dias (US$ 0,005 por imagem, 0 avaliações, Tesseract). OCR via Google Lens (raspagem, fora do nosso perfil): zen-studio 56, getascraper 53, s-r 22, ~131 usuários a US$ 0,004-0,006. Extratores de PDF com OCR: memo23 123 (US$ 0,005), gochujang 29. Recorte de OCR somado: ~2.140 usuários/30d, mas a maior parte é de redes sociais.",
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 16/12/2026). OCR próprio de imagem/PDF escaneado: zenomastro/image-ocr-text-extractor subiu de 167 para 184 usuários/30d em 6 dias (US$ 0,005 por imagem, 0 avaliações, Tesseract). OCR via Google Lens (raspagem, fora do nosso perfil): zen-studio 56, getascraper 53, s-r 22, ~131 usuários a US$ 0,004-0,006. Extratores de PDF com OCR: memo23 123 (US$ 0,005), gochujang 29. Recorte de OCR somado: ~2.140 usuários/30d, mas a maior parte é de redes sociais. Busca ao vivo na Store em 16/12 ('OCR', 'image to text'), fora do recorte de data/raw: steadydata/image-ocr-text 266 usuários/30d (US$ 0,001 por imagem lida + US$ 0,0055 por imagem verificada) e gochujang/image-ocr-extractor 70 (US$ 0,003 + US$ 0,001 de início); OCR próprio somado ~524 usuários/30d.",
   "data_source": {
     "url": "Arquivo de imagem ou PDF público em cada URL informada pelo usuário (uma requisição HTTP GET por arquivo); OCR local com Tesseract (Apache 2.0)",
     "official_or_open": true,

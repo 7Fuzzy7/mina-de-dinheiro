@@ -1,6 +1,6 @@
-# Bulk OCR - Image & Scanned PDF to Text
+# Bulk OCR - Image to Text & Scanned PDF OCR
 
-Image to text OCR in bulk: paste a list of image or scanned PDF URLs and get the recognized text of every page, with a confidence score and, if you want, every line and word with its position on the page. It works with PNG, JPEG, WebP, GIF, BMP, multi-page TIFF and scanned PDFs, in 20 languages, with no browser and no API key. You pay only for pages where text was recognized; blank pages, broken links and unsupported files are listed with the reason and cost nothing.
+Image to text and screenshot to text OCR in bulk: paste a list of image or scanned PDF URLs and get the recognized text of every page, with a confidence score and, if you want, every line and word with its position on the page. It works with PNG, JPEG, WebP, GIF, BMP, multi-page TIFF and scanned PDFs, in 20 languages, with no browser and no API key. You pay only for pages where text was recognized; blank pages, broken links and unsupported files are listed with the reason and cost nothing.
 
 ## What it does
 
@@ -113,6 +113,8 @@ The Actor downloads only the files at the URLs you provide, with one ordinary HT
 ## FAQ
 
 **Do I need a Google, AWS or OpenAI key?** No. The OCR engine runs inside the Actor, so there is nothing to sign up for and no extra API cost.
+
+**What exactly am I charged for?** Only one event: a page where text was recognized, $0.003 each. There is no start fee and no separate charge for downloading or checking an image, so a blank or unreadable page costs nothing at all.
 
 **Why was a page not charged?** Because no text was delivered: the page was blank or unreadable, the file was not an image or PDF, was protected, too large, or the download failed. The `error` field explains which.
 
