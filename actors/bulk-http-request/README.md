@@ -1,6 +1,6 @@
 # Bulk HTTP Request & API Caller
 
-Send HTTP requests to any REST API in bulk: GET, POST, PUT, PATCH, DELETE, HEAD or OPTIONS, each with its own headers, query parameters and JSON, form or text body. Every request comes back as one row with the status code, response headers and the answer, with JSON already parsed. One run can send one request or thousands, so you do not need one run per API call. It costs **US$ 2.00 per 1,000 requests answered**, with no start fee, and requests that never got an answer (DNS errors, timeouts, refused connections) are free.
+Send HTTP requests to any REST API in bulk, or one API call at a time from Clay, n8n, Make or Zapier: GET, POST, PUT, PATCH, DELETE, HEAD or OPTIONS, each with its own headers, query parameters and JSON, form or text body. Every request comes back as one row with the status code, response headers and the answer, with JSON already parsed. One run can send one request or thousands, so you do not need one run per API call. It costs **US$ 2.00 per 1,000 requests answered**, with no start fee, and requests that never got an answer (DNS errors, timeouts, refused connections) are free.
 
 ## What it does
 
@@ -43,49 +43,53 @@ Send HTTP requests to any REST API in bulk: GET, POST, PUT, PATCH, DELETE, HEAD 
 | `maxResponseKb` | 1024 | Answers above this size are cut and flagged. |
 | `includeResponseHeaders` | true | Return the response headers. |
 
-Example:
+Example (the exact input of our test run on Apify, 17 Dec 2026):
 
 ```json
 {
   "requests": [
-    {"url": "https://jsonplaceholder.typicode.com/todos/1", "label": "row-1"},
+    {"url": "https://jsonplaceholder.typicode.com/todos/1", "label": "read-one"},
     {"url": "https://jsonplaceholder.typicode.com/posts", "method": "POST",
-     "json": {"title": "Hello", "userId": 1}, "label": "row-2"}
+     "json": {"title": "Hello", "userId": 1}, "label": "create-one"}
   ],
-  "headers": {"Accept": "application/json"},
-  "maxConcurrency": 2,
-  "maxRetries": 2
+  "maxResults": 2
 }
 ```
 
 ## Output
 
-One dataset item per request, in input order. Shortened example:
+One dataset item per request, in input order. This is the second item of the run above, copied from the real dataset; only the response headers were shortened (the real item has 23 of them):
 
 ```json
 {
   "index": 1,
-  "label": "row-2",
+  "label": "create-one",
   "method": "POST",
   "url": "https://jsonplaceholder.typicode.com/posts",
   "finalUrl": "https://jsonplaceholder.typicode.com/posts",
   "statusCode": 201,
   "ok": true,
   "contentType": "application/json; charset=utf-8",
-  "elapsedMs": 182,
+  "elapsedMs": 65,
   "attempts": 1,
   "redirects": [],
-  "bodyBytes": 47,
+  "bodyBytes": 50,
   "bodyTruncated": false,
   "json": {"title": "Hello", "userId": 1, "id": 101},
   "body": null,
   "bodyBase64": null,
-  "responseHeaders": {"content-type": "application/json; charset=utf-8", "x-ratelimit-remaining": "999"},
-  "sentHeaderNames": ["Accept", "User-Agent"],
+  "responseHeaders": {
+    "content-type": "application/json; charset=utf-8",
+    "location": "https://jsonplaceholder.typicode.com/posts/101",
+    "x-ratelimit-remaining": "3599999"
+  },
+  "sentHeaderNames": ["User-Agent"],
   "error": null,
-  "requestedAt": "2026-12-17T11:00:00+00:00"
+  "requestedAt": "2026-12-17T10:58:32+00:00"
 }
 ```
+
+The whole run (2 requests, both answered) took 2.7 seconds. At the listed price those 2 answered requests cost US$ 0.004.
 
 `ok` is true for 2xx answers. A 404 or 500 answer is still a real answer: it has `statusCode` and the error body from the API, and `error` stays empty. Requests that got no answer have `statusCode: null` and a readable `error`. Header values you sent are never returned, only their names. Export as JSON, CSV or Excel, or read the dataset through the Apify API.
 
