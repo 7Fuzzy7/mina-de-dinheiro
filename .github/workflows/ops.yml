@@ -54,4 +54,5 @@ jobs:
           git config user.email "operacao-bot@users.noreply.github.com"
           git add data/ops || true
           git diff --cached --quiet || git commit -m "Métricas $(date +%F-%H%M)"
-          git pull --rebase -q origin main && git push
+          # rodada agendada logo após a do push grava o mesmo metrics.json: a mais recente prevalece
+          git pull --rebase -X theirs -q origin main && git push
