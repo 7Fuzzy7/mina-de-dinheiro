@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-17T10:58:45+00:00",
-  "total_cost_usd": 0.0125,
+  "ran_at": "2026-12-17T17:55:58+00:00",
+  "total_cost_usd": 0.0131,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 19.908,
+      "seconds": 15.673,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/gjLa0gTqRdfZX0QJ5/records/example-com-327c3fda87.png?signature=1zQvl29rlkutGoIT8vgph"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/gIqGQL3wIE5IsJuMU/records/example-com-327c3fda87.png?signature=nJUKROzOK2uzkdeIB4H2"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 18.174,
-      "cost_usd": 5e-05,
+      "seconds": 18.529,
+      "cost_usd": 0.00419,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/bne3erPpufIHGws0D/records/apify-com-7c0cb88185.jpeg?signature=1h54TenVbFi8YQ1JgVq6Q"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/iS24me6ksa6d3Jl8Q/records/apify-com-7c0cb88185.jpeg?signature=JCFMxL0ASD54wSjAaOkX"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 17.079,
-      "cost_usd": 0.00385,
+      "seconds": 18.998,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.399,
-      "cost_usd": 0.00024,
+      "seconds": 3.613,
+      "cost_usd": 0.00026,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,7 +73,7 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 2.909,
+      "seconds": 2.92,
       "cost_usd": 0.00021,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.808,
-      "cost_usd": 0.00026,
+      "seconds": 1.431,
+      "cost_usd": 0.00013,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 3.211,
+      "seconds": 3.246,
       "cost_usd": 0.00023,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Ask HN: Anyone nervous we'll see an explosion in cyber attacks over Christmas?",
-        "url": "https://news.ycombinator.com/item?id=50933620",
-        "published": "2026-12-17T10:19:50+00:00"
+        "title": "Go 1.28 Release Candidate is released",
+        "url": "https://go.dev/doc/go1.28",
+        "published": "2026-12-17T17:08:18+00:00"
       }
     },
     {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 2.039,
-      "cost_usd": 0.00016,
+      "seconds": 2.854,
+      "cost_usd": 0.00021,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,14 +137,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 1.826,
-      "cost_usd": 0.00015,
+      "seconds": 3.623,
+      "cost_usd": 0.00025,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
-        "published": "2026-12-17T05:05:00+00:00"
+        "title": "Northern Coalsack Nebula",
+        "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
+        "published": "2026-12-17T17:13:58+00:00"
       }
     },
     {
@@ -153,13 +153,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.306,
-      "cost_usd": 0.00018,
+      "seconds": 3.976,
+      "cost_usd": 0.00027,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://wordpress.org",
-        "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org"
+        "url": "https://vercel.com",
+        "title": "Agentic Infrastructure - Vercel"
       }
     },
     {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 1.473,
-      "cost_usd": 0.00013,
+      "seconds": 2.549,
+      "cost_usd": 0.00019,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 1.61,
-      "cost_usd": 0.00014,
+      "seconds": 2.604,
+      "cost_usd": 0.0002,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.631,
-      "cost_usd": 0.00064,
+      "seconds": 3.058,
+      "cost_usd": 0.00073,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,8 +215,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.452,
-      "cost_usd": 0.00104,
+      "seconds": 1.62,
+      "cost_usd": 0.00041,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.575,
-      "cost_usd": 0.00062,
+      "seconds": 3.062,
+      "cost_usd": 0.00073,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -247,8 +247,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 1.473,
-      "cost_usd": 0.00013,
+      "seconds": 3.111,
+      "cost_usd": 0.00022,
       "status_message": "2 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -262,8 +262,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 2.098,
-      "cost_usd": 0.00017,
+      "seconds": 2.802,
+      "cost_usd": 0.00021,
       "status_message": "3 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -277,8 +277,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 1.345,
-      "cost_usd": 0.00013,
+      "seconds": 2.842,
+      "cost_usd": 0.00021,
       "status_message": "0 pages audited, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -294,8 +294,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.096,
-      "cost_usd": 0.00096,
+      "seconds": 5.08,
+      "cost_usd": 0.00118,
       "status_message": "1 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -309,8 +309,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.951,
-      "cost_usd": 0.00093,
+      "seconds": 5.238,
+      "cost_usd": 0.00122,
       "status_message": "2 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -324,8 +324,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 1.733,
-      "cost_usd": 0.00044,
+      "seconds": 3.629,
+      "cost_usd": 0.00086,
       "status_message": "0 pages with text, 1 without text or failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -341,8 +341,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.687,
-      "cost_usd": 0.00035,
+      "seconds": 3.003,
+      "cost_usd": 0.00038,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -356,8 +356,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.205,
-      "cost_usd": 0.00041,
+      "seconds": 2.607,
+      "cost_usd": 0.00034,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -371,8 +371,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 2,
-      "seconds": 8.64,
-      "cost_usd": 0.00101,
+      "seconds": 2.695,
+      "cost_usd": 0.00035,
       "status_message": "0 requests answered (0 with a non-2xx status), 2 not sent or not answered (not charged).",
       "errors_detail": [
         "Connection failed (ConnectionError: DNS lookup failed for this-domain-does-not-exist-xyz.com (Name or service not known)); not charged.",
