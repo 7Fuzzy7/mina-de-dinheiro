@@ -33,5 +33,10 @@
     {"startUrls": ["https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"], "maxResults": 1},
     {"startUrls": ["https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/eurotext.tif", "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf"], "languages": ["eng", "deu", "fra"], "outputDetail": "lines", "maxResults": 2},
     {"startUrls": ["https://this-domain-does-not-exist-xyz.com/scan.png"], "maxResults": 1}
+  ],
+  "bulk-http-request": [
+    {"requests": [{"url": "https://jsonplaceholder.typicode.com/todos/1", "label": "read-one"}, {"url": "https://jsonplaceholder.typicode.com/posts", "method": "POST", "json": {"title": "Hello", "userId": 1}, "label": "create-one"}], "maxResults": 2},
+    {"urls": ["https://pypi.org/pypi/httpx/json", "https://registry.npmjs.org/left-pad/latest"], "headers": {"Accept": "application/json"}, "includeResponseHeaders": false, "maxResponseKb": 64, "maxResults": 2},
+    {"urls": ["https://this-domain-does-not-exist-xyz.com/api", "http://127.0.0.1/admin"], "maxRetries": 0, "maxResults": 2}
   ]
 }

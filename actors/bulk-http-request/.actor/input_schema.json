@@ -1,0 +1,148 @@
+{
+  "title": "Bulk HTTP Request & API Caller input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "requests": {
+      "title": "Requests",
+      "type": "array",
+      "editor": "json",
+      "sectionCaption": "What to send",
+      "description": "List of requests. Each one is an object with a url and, optionally, method (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS), headers, params (query string), one body (json, body as text, or form fields) and a label that is copied to the output so you can match results to your rows. Values you leave out come from the defaults below.",
+      "prefill": [
+        {
+          "url": "https://jsonplaceholder.typicode.com/todos/1",
+          "label": "read-one"
+        },
+        {
+          "url": "https://jsonplaceholder.typicode.com/posts",
+          "method": "POST",
+          "json": {
+            "title": "Hello",
+            "userId": 1
+          },
+          "label": "create-one"
+        }
+      ]
+    },
+    "urls": {
+      "title": "Simple URL list",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional shortcut: one URL per line, each sent with the default method, headers, query params and JSON body below. Added after the requests above."
+    },
+    "method": {
+      "title": "Default method",
+      "type": "string",
+      "editor": "select",
+      "sectionCaption": "Defaults for every request",
+      "enum": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "default": "GET",
+      "description": "Method used when a request does not set its own."
+    },
+    "headers": {
+      "title": "Default headers",
+      "type": "object",
+      "editor": "json",
+      "default": {},
+      "description": "Headers added to every request, for example {\"Accept\": \"application/json\"}. A header set on a request wins over the same header here. Put API keys in the secret Authorization field instead, so they stay encrypted."
+    },
+    "authorization": {
+      "title": "Authorization header (secret)",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true,
+      "description": "Optional value for the Authorization header of every request, for example 'Bearer sk_live_...'. Stored encrypted by Apify, never written to the output, and dropped automatically if a redirect leads to a different host."
+    },
+    "queryParams": {
+      "title": "Default query parameters",
+      "type": "object",
+      "editor": "json",
+      "default": {},
+      "description": "Query string parameters added to every request, for example {\"api_version\": \"2\"}. Lists become repeated parameters."
+    },
+    "jsonBody": {
+      "title": "Default JSON body",
+      "type": "object",
+      "editor": "json",
+      "default": {},
+      "description": "JSON body sent with POST, PUT, PATCH and DELETE requests that do not set their own json, body or form. Leave {} for no body."
+    },
+    "maxResults": {
+      "title": "Max requests",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 100000,
+      "sectionCaption": "Limits and behavior",
+      "description": "Maximum number of requests to send in this run. You are charged only for requests that got an HTTP answer; network errors are listed for free."
+    },
+    "maxConcurrency": {
+      "title": "Parallel requests",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 50,
+      "description": "How many requests are in flight at the same time. Respect the rate limits of the API you call."
+    },
+    "delayBetweenRequestsMs": {
+      "title": "Pause after each request (ms)",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 60000,
+      "description": "Wait this long after each request in every parallel slot. With 1 parallel request and 1000 ms you send at most one request per second."
+    },
+    "maxRetries": {
+      "title": "Retries",
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Extra attempts after a network error or an HTTP 429, 502, 503 or 504 answer. Waits 1, 2, 4... seconds, or what the Retry-After header says (up to 30 s). Each request is charged at most once."
+    },
+    "requestTimeoutSecs": {
+      "title": "Timeout per request (seconds)",
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 300,
+      "description": "Time limit for each attempt, including redirects and downloading the answer. Timeouts are not charged."
+    },
+    "followRedirects": {
+      "title": "Follow redirects",
+      "type": "boolean",
+      "default": true,
+      "description": "Follow up to 10 redirects. When off, the 3xx answer itself is returned."
+    },
+    "parseJson": {
+      "title": "Parse JSON answers",
+      "type": "boolean",
+      "default": true,
+      "description": "Put JSON answers in the json field as real objects. When off, every text answer goes to the body field as a string."
+    },
+    "maxResponseKb": {
+      "title": "Max answer size (KB)",
+      "type": "integer",
+      "default": 1024,
+      "minimum": 1,
+      "maximum": 8192,
+      "description": "Answers longer than this are cut and marked with bodyTruncated: true (a cut JSON answer is returned as text). Binary answers such as images come back as base64."
+    },
+    "includeResponseHeaders": {
+      "title": "Include response headers",
+      "type": "boolean",
+      "default": true,
+      "description": "Add the headers the server sent back (rate-limit counters, pagination links, ETags)."
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,30 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-http-request",
+  "title": "Bulk HTTP Request & API Caller",
+  "description": "Send GET, POST, PUT, PATCH or DELETE requests to any API in bulk with headers, query params and JSON or form bodies; get status, headers and parsed JSON back. $0.002 per request answered; network errors are free.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": ["index", "label", "method", "url", "statusCode", "ok", "elapsedMs", "contentType", "json", "body", "error"]
+          },
+          "display": {"component": "table"}
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 2048
+}

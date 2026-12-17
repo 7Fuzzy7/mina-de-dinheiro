@@ -1,0 +1,37 @@
+{
+  "name": "bulk-http-request",
+  "title": "Bulk HTTP Request & API Caller",
+  "description": "Send GET, POST, PUT, PATCH or DELETE requests to any API in bulk with headers, query params and JSON or form bodies; get status, headers and parsed JSON back. $0.002 per request answered; network errors are free.",
+  "status": "pronto para publicar",
+  "conflict_of_interest": false,
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 17/12/2026), Actors de requisição HTTP em lote: memo23/http-request subiu de 118 para 218 usuários/30d em 7 dias (137 só nos últimos 7 dias; 394 em 90 dias; execuções totais de 77.187 em 16/12 para 79.889 em 17/12, ~2.700 por dia), US$ 0,005 por requisição, 1 avaliação 5,0; riceman/send-http-requests 51 (US$ 0,005, 2 avaliações; 276.157 execuções, perto de 1 requisição por execução, uso típico via Clay/n8n). ~269 usuários em 2 Actors, crescendo. Diferencial: US$ 0,002 por requisição respondida (60% abaixo dos dois), falhas de rede grátis, campo secreto para a chave de API, ordem e rótulo preservados, retentativas com Retry-After, bloqueio de endereços internos.",
+  "data_source": {
+    "url": "APIs e URLs públicas informadas pelo próprio usuário (uma requisição HTTP por linha de entrada, com as retentativas que ele configurar)",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "https://www.rfc-editor.org/rfc/rfc9110",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "request-answered",
+    "price_usd": 0.002,
+    "typical_run": {
+      "results": 1,
+      "price_per_result": 0.002,
+      "start_fee": 0.0,
+      "memory_gb": 0.25,
+      "seconds": 12,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.0
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  },
+  "notes": "Perfil típico pessimista: 1 requisição por execução (uso via Clay/n8n), 12 s de execução com 256 MB: margem de 71%; em lote de 100 requisições, 79%. Sem proxy e sem navegador. Cobra só requisição que recebeu resposta HTTP (inclusive 4xx/5xx), uma vez mesmo com retentativas. Bloqueia loopback, redes privadas, link-local e metadados de nuvem, também após redirecionamento. Nunca devolve valores de cabeçalhos enviados; o Authorization vem de campo secreto e é retirado se o redirecionamento muda de host. O usuário é responsável pelos termos das APIs que chama e pelos dados que envia."
+}
