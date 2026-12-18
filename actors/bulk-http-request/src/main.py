@@ -35,8 +35,8 @@ async def main() -> None:
                     charged += 1
                     if not rec.get("ok"):
                         non2xx += 1
-                    limit_hit = getattr(result, "event_charge_limit_reached", None) or {}
-                    if limit_hit.get(CHARGED_EVENT):
+                    limit_hit = getattr(result, "event_charge_limit_reached", False)
+                    if limit_hit is True or (isinstance(limit_hit, dict) and limit_hit.get(CHARGED_EVENT)):
                         Actor.log.info("Your maximum charge for this run was reached; stopping.")
                         break
             finally:

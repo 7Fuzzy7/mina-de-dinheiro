@@ -38,5 +38,10 @@
     {"requests": [{"url": "https://jsonplaceholder.typicode.com/todos/1", "label": "read-one"}, {"url": "https://jsonplaceholder.typicode.com/posts", "method": "POST", "json": {"title": "Hello", "userId": 1}, "label": "create-one"}], "maxResults": 2},
     {"urls": ["https://pypi.org/pypi/httpx/json", "https://registry.npmjs.org/left-pad/latest"], "headers": {"Accept": "application/json"}, "includeResponseHeaders": false, "maxResponseKb": 64, "maxResults": 2},
     {"urls": ["https://this-domain-does-not-exist-xyz.com/api", "http://127.0.0.1/admin"], "maxRetries": 0, "maxResults": 2}
+  ],
+  "bulk-file-downloader": [
+    {"urls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf", "https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"], "createZip": true, "maxResults": 2},
+    {"urls": ["https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/eng.traineddata"], "maxResults": 1},
+    {"urls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf", "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf", "https://www.python.org/", "https://this-domain-does-not-exist-xyz.com/a.png", "http://127.0.0.1/secret.zip"], "fileTypes": ["image"], "maxRetries": 0, "maxResults": 5}
   ]
 }

@@ -49,8 +49,8 @@ async def main() -> None:
                     rec["screenshotUrl"] = await store.get_public_url(key)
                     result = await Actor.push_data(rec, charged_event_name=CHARGED_EVENT)
                     state["ok"] += 1
-                    limit_hit = getattr(result, "event_charge_limit_reached", None) or {}
-                    if limit_hit.get(CHARGED_EVENT):
+                    limit_hit = getattr(result, "event_charge_limit_reached", False)
+                    if limit_hit is True or (isinstance(limit_hit, dict) and limit_hit.get(CHARGED_EVENT)):
                         state["stop"] = True
                         Actor.log.info("Limite de gasto definido pelo usuário atingido; encerrando.")
 

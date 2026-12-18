@@ -143,3 +143,16 @@ def test_smoke_not_deployed_is_not_a_failure():
     assert mod.failed([{"status": "SUCCEEDED"}, {"actor": "novo", "status": "NOT_DEPLOYED"}]) == []
     assert len(mod.failed([{"status": "FAILED"}, {"status": "START_FAILED_400"},
                            {"status": "SKIPPED_BUDGET"}])) == 3
+
+
+def test_charge_limit_check_accepts_bool():
+    """No SDK apify 4.x, ChargeResult.event_charge_limit_reached é bool; .get() nele quebraria a execução
+    justamente quando o usuário atinge o teto de gasto."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parent.parent
+    files = list(root.glob("actors/*/src/main.py")) + [root / "factory/templates/python-actor/src/main.py"]
+    bad = [str(f) for f in files
+           if re.search(r'event_charge_limit_reached"[^\n]*\)\s*(or \{\})?\s*\.get\(|limit_hit\s*=\s*getattr\([^\n]*or \{\}',
+                        f.read_text(encoding="utf-8"))]
+    assert not bad, bad

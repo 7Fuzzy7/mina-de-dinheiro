@@ -36,8 +36,8 @@ async def main() -> None:
                     continue
                 result = await Actor.push_data(rec, charged_event_name=CHARGED_EVENT)
                 charged += 1
-                limit_hit = getattr(result, "event_charge_limit_reached", None) or {}
-                if limit_hit.get(CHARGED_EVENT):
+                limit_hit = getattr(result, "event_charge_limit_reached", False)
+                if limit_hit is True or (isinstance(limit_hit, dict) and limit_hit.get(CHARGED_EVENT)):
                     Actor.log.info("Your maximum charge for this run was reached; stopping.")
                     break
         await Actor.set_status_message(f"{charged} sites analyzed, {failed} failed (not charged).")

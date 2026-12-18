@@ -1,0 +1,156 @@
+{
+  "title": "Bulk File & Image Downloader input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "File URLs",
+      "type": "array",
+      "editor": "stringList",
+      "sectionCaption": "What to download",
+      "description": "Direct links to files: images, PDFs, documents, spreadsheets, audio, video, archives. One per line. Via API you can also send objects like {\"url\": \"https://...\", \"fileName\": \"sku-123-front\"} to choose the file name.",
+      "prefill": [
+        "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf",
+        "https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"
+      ]
+    },
+    "datasetId": {
+      "title": "Source dataset (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "ID of a dataset from another Actor run, for example the output of a product, real estate or news scraper. Every URL found in the fields below is downloaded. Added after the URLs above."
+    },
+    "urlFields": {
+      "title": "URL fields in the dataset",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Where the file URLs are in each dataset row. Use dots for nested fields and [*] for every element of a list: url, image, images, images[*].url, media[*].src. A field that holds a list of URLs is expanded automatically. Default: url.",
+      "prefill": [
+        "url"
+      ]
+    },
+    "fileNameField": {
+      "title": "File name field in the dataset",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional dataset field used as the file name, such as sku or id. Rows with several files get _1, _2... The extension is added from the file type."
+    },
+    "maxDatasetItems": {
+      "title": "Max dataset rows",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 100000,
+      "description": "Read at most this many rows from the source dataset."
+    },
+    "fileTypes": {
+      "title": "Only these file types",
+      "type": "array",
+      "editor": "select",
+      "sectionCaption": "Filters",
+      "items": {
+        "type": "string",
+        "enum": [
+          "image",
+          "pdf",
+          "document",
+          "spreadsheet",
+          "presentation",
+          "text",
+          "audio",
+          "video",
+          "archive",
+          "other"
+        ],
+        "enumTitles": [
+          "Images",
+          "PDF",
+          "Documents (Word, ODT, RTF, EPUB)",
+          "Spreadsheets (Excel, ODS, CSV)",
+          "Presentations",
+          "Text (TXT, JSON, XML)",
+          "Audio",
+          "Video",
+          "Archives (ZIP, GZ, 7z, RAR)",
+          "Anything else"
+        ]
+      },
+      "description": "Keep only files of these types, detected from the Content-Type and the file extension. Other files are listed as 'filtered' and not charged. Leave empty to keep every type."
+    },
+    "maxFileSizeMb": {
+      "title": "Max file size (MB)",
+      "type": "integer",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Larger files are skipped and not charged."
+    },
+    "allowHtml": {
+      "title": "Save web pages as .html",
+      "type": "boolean",
+      "default": false,
+      "description": "Off: a URL that returns a web page instead of a file is skipped for free, which protects you from login walls and error pages. On: the page is saved as an .html file and charged like any file."
+    },
+    "dedupe": {
+      "title": "Skip repeated URLs",
+      "type": "boolean",
+      "default": true,
+      "description": "Download each URL only once per run. Repeats are listed as 'duplicate' and not charged."
+    },
+    "createZip": {
+      "title": "Also create one ZIP",
+      "type": "boolean",
+      "default": false,
+      "sectionCaption": "Output",
+      "description": "Also pack the files into files.zip in the key-value store, with a manifest.json. The ZIP is free."
+    },
+    "zipMaxMb": {
+      "title": "Max ZIP size (MB)",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 500,
+      "description": "Files that would make the ZIP larger than this are still stored separately but left out of the ZIP. Raise the run memory above the ZIP size for large archives."
+    },
+    "keyPrefix": {
+      "title": "Key prefix",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional prefix for the storage keys, such as catalog-2026. Letters, digits and ! - _ . ' ( ) only."
+    },
+    "maxResults": {
+      "title": "Max files",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 100000,
+      "sectionCaption": "Limits",
+      "description": "Maximum number of URLs to process in this run. You pay only for files actually downloaded and stored."
+    },
+    "maxConcurrency": {
+      "title": "Parallel downloads",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "description": "How many files are downloaded at the same time. Lower it for small servers; memory use grows with this times the file size."
+    },
+    "requestTimeoutSecs": {
+      "title": "Timeout per file (seconds)",
+      "type": "integer",
+      "default": 120,
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Time limit for each attempt, including redirects. Timeouts are not charged."
+    },
+    "maxRetries": {
+      "title": "Retries",
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Extra attempts after network errors and HTTP 408, 425, 429 and 5xx answers, waiting 1, 2, 4... seconds or what Retry-After says. Each file is charged at most once."
+    }
+  },
+  "required": []
+}

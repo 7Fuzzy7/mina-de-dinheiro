@@ -19,7 +19,8 @@ async def main() -> None:
             async for record in fetch_records(params, client):
                 result = await Actor.push_data(record, charged_event_name=CHARGED_EVENT)
                 sent += 1
-                if getattr(result, "event_charge_limit_reached", {}).get(CHARGED_EVENT):
+                limit_hit = getattr(result, "event_charge_limit_reached", False)
+                if limit_hit is True or (isinstance(limit_hit, dict) and limit_hit.get(CHARGED_EVENT)):
                     Actor.log.info("Limite de gasto definido pelo usuário atingido; encerrando.")
                     break
                 if sent >= params["maxResults"]:

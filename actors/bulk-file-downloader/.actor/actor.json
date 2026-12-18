@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-file-downloader",
+  "title": "Bulk File & Image Downloader - URLs or Dataset to ZIP",
+  "description": "Download images, PDFs and any files from a URL list or another Actor's dataset into storage, with public links, SHA-256 and an optional ZIP. $0.0015 per file; failed downloads free.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Files",
+          "transformation": {
+            "fields": ["index", "status", "fileName", "fileUrl", "fileType", "contentType", "sizeBytes", "sha256", "url", "sourceItem", "error"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "fileUrl": {"label": "Download link", "format": "link"},
+              "sizeBytes": {"label": "Size (bytes)", "format": "number"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 512,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096
+}
