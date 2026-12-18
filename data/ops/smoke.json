@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-18T11:01:40+00:00",
-  "total_cost_usd": 0.0185,
+  "ran_at": "2026-12-18T17:56:14+00:00",
+  "total_cost_usd": 0.0139,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 18.146,
-      "cost_usd": 0.0041,
+      "seconds": 18.75,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/8coGkbbVnl5zZUYO8/records/example-com-327c3fda87.png?signature=14XjSIuSItBHCIasfCLA9"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/0dYH8gKoberNA7LeW/records/example-com-327c3fda87.png?signature=WB8RQaEfgEJ3nBFxTJ0I"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 17.469,
-      "cost_usd": 5e-05,
+      "seconds": 7.026,
+      "cost_usd": 0.00163,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/p9oB3GFcys2bVhgfL/records/apify-com-7c0cb88185.jpeg?signature=5KFEeeBiw3aaJ166sbIt"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/lTv5pbbXtUcuWuJD9/records/apify-com-7c0cb88185.jpeg?signature=17VyDVKhu7up8tyD0Uthy"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 17.481,
-      "cost_usd": 5e-05,
+      "seconds": 7.16,
+      "cost_usd": 0.00165,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.392,
-      "cost_usd": 0.00024,
+      "seconds": 3.151,
+      "cost_usd": 0.00023,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.367,
-      "cost_usd": 0.00024,
+      "seconds": 2.995,
+      "cost_usd": 0.00022,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.774,
-      "cost_usd": 0.0002,
+      "seconds": 3.165,
+      "cost_usd": 0.00023,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 4.243,
-      "cost_usd": 0.00029,
+      "seconds": 5.316,
+      "cost_usd": 0.00035,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Show HN: Interactive map of who's funding whom in AI boom. Rabbit hole goes deep",
-        "url": "https://valuationvertigo.com/map",
-        "published": "2026-12-18T10:33:35+00:00"
+        "title": "An attack with explosive drones in Colombia on Tuesday left more than 50 injured",
+        "url": "https://www.razon.com.mx/mundo/2026/12/15/ataque-con-drones-explosivos-hoy-martes-en-colombia-deja-mas-de-50-heridos/",
+        "published": "2026-12-18T17:14:45+00:00"
       }
     },
     {
@@ -121,14 +121,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.467,
-      "cost_usd": 0.00025,
+      "seconds": 3.762,
+      "cost_usd": 0.00026,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Best web data tools for AI agents in 2027",
-        "url": "https://blog.apify.com/best-web-data-tools-for-ai-agents/",
-        "published": "2026-12-16T00:00:00+00:00"
+        "title": "How to build an index and serve it as a Server Actor",
+        "url": "https://blog.apify.com/build-index-server-actor/",
+        "published": "2026-12-18T00:00:00+00:00"
       }
     },
     {
@@ -137,14 +137,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.592,
-      "cost_usd": 0.00025,
+      "seconds": 6.635,
+      "cost_usd": 0.00042,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "APOD: 2026 December 18 – Candidate GRB Lens Pair",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/",
-        "published": "2026-12-18T05:05:00+00:00"
+        "title": "Space Station Festivities",
+        "url": "https://www.nasa.gov/image-article/space-station-festivities/",
+        "published": "2026-12-18T17:10:13+00:00"
       }
     },
     {
@@ -153,13 +153,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 10.095,
-      "cost_usd": 0.00061,
+      "seconds": 4.152,
+      "cost_usd": 0.00028,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://wordpress.org",
-        "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org"
+        "url": "https://vercel.com",
+        "title": "Agentic Infrastructure - Vercel"
       }
     },
     {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.646,
-      "cost_usd": 0.00025,
+      "seconds": 2.575,
+      "cost_usd": 5e-05,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 4.122,
-      "cost_usd": 0.00028,
+      "seconds": 2.348,
+      "cost_usd": 0.00018,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 6.365,
-      "cost_usd": 0.00147,
+      "seconds": 2.852,
+      "cost_usd": 0.00069,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,8 +215,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 5.995,
-      "cost_usd": 0.00138,
+      "seconds": 2.98,
+      "cost_usd": 0.00071,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.633,
-      "cost_usd": 0.00086,
+      "seconds": 2.582,
+      "cost_usd": 0.00062,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -247,7 +247,7 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.739,
+      "seconds": 2.748,
       "cost_usd": 0.0002,
       "status_message": "2 pages audited, 0 failed (not charged).",
       "errors_detail": [],
@@ -262,8 +262,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 4.527,
-      "cost_usd": 0.0003,
+      "seconds": 2.995,
+      "cost_usd": 0.00022,
       "status_message": "3 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -277,8 +277,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.767,
-      "cost_usd": 0.0002,
+      "seconds": 1.71,
+      "cost_usd": 0.00015,
       "status_message": "0 pages audited, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -294,8 +294,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 5.392,
-      "cost_usd": 0.00125,
+      "seconds": 3.866,
+      "cost_usd": 0.00091,
       "status_message": "1 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -309,8 +309,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 6.313,
-      "cost_usd": 0.00146,
+      "seconds": 3.903,
+      "cost_usd": 0.00092,
       "status_message": "2 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -324,8 +324,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.862,
-      "cost_usd": 0.00091,
+      "seconds": 3.431,
+      "cost_usd": 0.00081,
       "status_message": "0 pages with text, 1 without text or failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -341,8 +341,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.882,
-      "cost_usd": 0.00037,
+      "seconds": 3.056,
+      "cost_usd": 0.00039,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -356,8 +356,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.577,
-      "cost_usd": 0.00034,
+      "seconds": 2.658,
+      "cost_usd": 0.00035,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -371,8 +371,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 2,
-      "seconds": 1.93,
-      "cost_usd": 0.00027,
+      "seconds": 2.432,
+      "cost_usd": 0.00032,
       "status_message": "0 requests answered (0 with a non-2xx status), 2 not sent or not answered (not charged).",
       "errors_detail": [
         "Connection failed (ConnectionError: DNS lookup failed for this-domain-does-not-exist-xyz.com (Name or service not known)); not charged.",
@@ -389,12 +389,12 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.129,
-      "cost_usd": 0.00097,
+      "seconds": 3.01,
+      "cost_usd": 0.00072,
       "status_message": "2 files stored (0.0 MB), 0 skipped or failed (not charged). ZIP with 2 files: key files.zip.",
       "errors_detail": [],
       "sample": {
-        "url": "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf",
+        "url": "https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif",
         "error": null
       }
     },
@@ -404,7 +404,7 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.084,
+      "seconds": 3.091,
       "cost_usd": 0.00074,
       "status_message": "1 files stored (3.9 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
@@ -419,8 +419,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 5,
-      "seconds": 3.877,
-      "cost_usd": 0.00091,
+      "seconds": 2.7,
+      "cost_usd": 0.00065,
       "status_message": "0 files stored (0.0 MB), 5 skipped or failed (not charged).",
       "errors_detail": [
         "Same URL already downloaded in this run; not charged.",
