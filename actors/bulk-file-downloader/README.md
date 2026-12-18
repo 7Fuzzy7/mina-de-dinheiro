@@ -1,6 +1,6 @@
-# Bulk File & Image Downloader - URLs or Dataset to ZIP
+# Bulk Image & File Downloader - Dataset or URLs to ZIP
 
-Bulk file downloader and bulk image downloader for Apify: paste a list of file URLs, or point it at the dataset of another Actor (a product, real estate or news scraper), and every image, PDF, document, spreadsheet, audio, video or archive is saved to Apify storage with a public download link, its size, type and SHA-256 hash, plus an optional ZIP of everything. It costs **US$ 1.50 per 1,000 files** (the first 5 MB of each file included), with no start fee, and broken links, repeated URLs, web pages and filtered or oversized files are free.
+Bulk image downloader and bulk file downloader for Apify: point it at the dataset of another Actor (a product, real estate or news scraper) or paste a list of file URLs, and every image, PDF, document, spreadsheet, audio, video or archive is saved to Apify storage with a public download link, its size, type and SHA-256 hash, plus an optional ZIP of everything. It costs **US$ 1.50 per 1,000 files** (the first 5 MB of each file included), with no start fee, and broken links, repeated URLs, web pages and filtered or oversized files are free.
 
 ## What it does
 
