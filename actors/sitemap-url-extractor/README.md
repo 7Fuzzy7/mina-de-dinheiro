@@ -6,6 +6,7 @@ Sitemap scraper and URL list extractor: get every URL a website publishes in its
 
 - **Auto-discovers sitemaps** from `robots.txt` and the usual paths (`/sitemap.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`), or reads the sitemap URLs you provide.
 - **Follows sitemap indexes** of any depth and decompresses gzip sitemaps.
+- **Handles real-world sitemaps**: plain-text sitemaps (one URL per line), relative `<loc>` paths, byte-order marks, `lastmod` dates with time zones, and HTML "not found" pages served in place of a sitemap.
 - **Returns metadata** for each URL: `lastmod`, `changefreq`, `priority`, hreflang alternates and the number of images listed.
 - **Filters** with include and exclude regular expressions and by last-modified date.
 - **Monitoring mode** (`onlyNew`) remembers what it returned before and gives you only new URLs on the next run. Schedule it daily to track new blog posts, products or competitor pages.

@@ -115,3 +115,90 @@ def test_hreflang_and_images():
 def test_invalid_input(raw):
     with pytest.raises(InputError):
         validate_input(raw)
+
+
+# --- Robustez portada da versão do Cofre (19/12/2026) ---------------------
+
+from src.core import _parse_date, decode_body, looks_like_sitemap  # noqa: E402
+import datetime as dt  # noqa: E402
+
+
+def test_text_sitemap_one_url_per_line():
+    _, entries = parse_sitemap(b"https://x.org/1\nhttps://x.org/2\n\nnot a url\n")
+    assert [e["url"] for e in entries] == ["https://x.org/1", "https://x.org/2"]
+
+
+def test_text_sitemap_end_to_end():
+    pages = {"https://ex.com/urls.txt": b"https://ex.com/a\nhttps://ex.com/b\n"}
+    out = run(validate_input({"startUrls": ["https://ex.com/urls.txt"]}), pages)
+    assert [r["url"] for r in out] == ["https://ex.com/a", "https://ex.com/b"]
+
+
+def test_bom_and_leading_whitespace():
+    _, entries = parse_sitemap(b"\xef\xbb\xbf\n  " + urlset("https://x.org/1"))
+    assert len(entries) == 1
+
+
+def test_relative_loc_resolved_against_sitemap_url():
+    _, entries = parse_sitemap(b"<urlset><url><loc>/page</loc></url></urlset>", "https://x.org/sitemap.xml")
+    assert entries[0]["url"] == "https://x.org/page"
+    children, _ = parse_sitemap(b"<sitemapindex><sitemap><loc>/s2.xml</loc></sitemap></sitemapindex>",
+                                "https://x.org/sitemap.xml")
+    assert children == ["https://x.org/s2.xml"]
+
+
+def test_priority_out_of_range_dropped():
+    _, entries = parse_sitemap(b"<urlset><url><loc>https://x.org/</loc><priority>7</priority></url></urlset>")
+    assert entries[0]["priority"] is None
+
+
+@pytest.mark.parametrize("body", [b"", b"<html><body>hi</body></html>", b"<rss></rss>", b"hello world", b"<urlset><url>"])
+def test_bad_bodies_raise(body):
+    with pytest.raises(Exception):
+        parse_sitemap(body)
+
+
+def test_truncated_gzip_raises():
+    with pytest.raises(ValueError):
+        decode_body(gzip.compress(urlset("https://x.org/1"))[:20], "https://x.org/s.xml.gz")
+
+
+def test_gz_url_already_decompressed_by_server():
+    body = urlset("https://x.org/1")
+    assert decode_body(body, "https://x.org/s.xml.gz") == body
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("2026-12-01", dt.date(2026, 12, 1)),
+    ("2026-12-01T23:30:00Z", dt.date(2026, 12, 1)),
+    ("2026-12-01T23:30:00-05:00", dt.date(2026, 12, 2)),
+    ("2026-12", dt.date(2026, 12, 1)),
+    ("2026", dt.date(2026, 1, 1)),
+    ("garbage", None),
+    (None, None),
+])
+def test_parse_lastmod_formats(raw, expected):
+    assert _parse_date(raw) == expected
+
+
+def test_robots_duplicates_removed():
+    robots = "Sitemap: https://ex.com/a.xml\nSitemap: https://ex.com/a.xml\n"
+    assert sitemaps_from_robots(robots, "https://ex.com") == ["https://ex.com/a.xml"]
+
+
+@pytest.mark.parametrize("url,expected", [
+    ("https://ex.com/urls.txt", True),
+    ("https://ex.com/robots.txt", False),
+    ("https://ex.com/blog/", False),
+])
+def test_looks_like_sitemap_txt(url, expected):
+    assert looks_like_sitemap(url) is expected
+
+
+def test_soft_404_html_on_default_path_is_skipped():
+    pages = {
+        "https://ex.com/sitemap.xml": b"<!doctype html><html><body>Not found</body></html>",
+        "https://ex.com/sitemap_index.xml": urlset("https://ex.com/ok"),
+    }
+    out = run(validate_input({"startUrls": ["https://ex.com"]}), pages)
+    assert [r["url"] for r in out] == ["https://ex.com/ok"]
