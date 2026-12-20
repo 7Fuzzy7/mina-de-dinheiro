@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-19T17:56:00+00:00",
-  "total_cost_usd": 0.0165,
+  "ran_at": "2026-12-20T17:55:51+00:00",
+  "total_cost_usd": 0.0126,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 18.2,
-      "cost_usd": 0.0041,
+      "seconds": 18.356,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/FKLq39R1oUDiZ6heE/records/example-com-327c3fda87.png?signature=18c4YfrTHrOtXDCo9eYgG"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/ASgwpAShpwJCZWxKn/records/example-com-327c3fda87.png?signature=v5f0vfV8DdwUAJVaFMbS"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 17.871,
+      "seconds": 18.518,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/mepEUQRhYKK4DxDe0/records/apify-com-7c0cb88185.jpeg?signature=3O5jMlZvnLJ8eh2Am8jl"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/KK1b0dkwzPtvoQ3f5/records/apify-com-7c0cb88185.jpeg?signature=9a3UHmzdJw2TtvuCfFYP"
       }
     },
     {
@@ -40,7 +40,7 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 24.617,
+      "seconds": 18.075,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 4.729,
-      "cost_usd": 0.00031,
+      "seconds": 3.53,
+      "cost_usd": 0.00025,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.298,
-      "cost_usd": 0.00024,
+      "seconds": 3.795,
+      "cost_usd": 0.00026,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.434,
-      "cost_usd": 0.00024,
+      "seconds": 2.666,
+      "cost_usd": 0.0002,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 3.399,
-      "cost_usd": 0.00024,
+      "seconds": 5.146,
+      "cost_usd": 0.00034,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Google releases an open-source tool that reduces coding agent token usage",
-        "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-        "published": "2026-12-19T16:58:16+00:00"
+        "title": "It's already too late",
+        "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+        "published": "2026-12-20T16:41:00+00:00"
       }
     },
     {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.301,
-      "cost_usd": 0.00023,
+      "seconds": 3.324,
+      "cost_usd": 0.00024,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,14 +137,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 1.798,
-      "cost_usd": 0.00015,
+      "seconds": 3.006,
+      "cost_usd": 0.00022,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
-        "published": "2026-12-19T05:05:00+00:00"
+        "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+        "published": "2026-12-20T05:05:00+00:00"
       }
     },
     {
@@ -153,13 +153,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.185,
-      "cost_usd": 0.00028,
+      "seconds": 3.316,
+      "cost_usd": 0.00024,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://wordpress.org",
-        "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org"
+        "url": "https://vercel.com",
+        "title": "Agentic Infrastructure - Vercel"
       }
     },
     {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.529,
-      "cost_usd": 0.0003,
+      "seconds": 2.564,
+      "cost_usd": 0.00019,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.587,
-      "cost_usd": 0.00019,
+      "seconds": 3.287,
+      "cost_usd": 0.00023,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.812,
-      "cost_usd": 0.00068,
+      "seconds": 2.763,
+      "cost_usd": 0.00066,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,8 +215,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.938,
-      "cost_usd": 0.0007,
+      "seconds": 3.243,
+      "cost_usd": 0.00077,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.621,
-      "cost_usd": 0.00086,
+      "seconds": 2.787,
+      "cost_usd": 0.00067,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -247,13 +247,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.058,
-      "cost_usd": 0.00022,
+      "seconds": 2.616,
+      "cost_usd": 0.0002,
       "status_message": "2 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://pypi.org/",
-        "title": "PyPI · The Python Package Index"
+        "url": "https://www.python.org/",
+        "title": "Welcome to Python.org"
       }
     },
     {
@@ -262,8 +262,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 3.253,
-      "cost_usd": 0.00023,
+      "seconds": 4.591,
+      "cost_usd": 0.00031,
       "status_message": "3 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -277,8 +277,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.847,
-      "cost_usd": 0.00021,
+      "seconds": 3.448,
+      "cost_usd": 0.00024,
       "status_message": "0 pages audited, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -294,8 +294,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.432,
-      "cost_usd": 0.00104,
+      "seconds": 7.538,
+      "cost_usd": 0.00173,
       "status_message": "1 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -309,8 +309,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.004,
-      "cost_usd": 0.00094,
+      "seconds": 4.628,
+      "cost_usd": 0.00109,
       "status_message": "2 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -324,8 +324,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 4.09,
-      "cost_usd": 0.00096,
+      "seconds": 3.362,
+      "cost_usd": 0.0008,
       "status_message": "0 pages with text, 1 without text or failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -341,8 +341,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.603,
-      "cost_usd": 0.00034,
+      "seconds": 2.889,
+      "cost_usd": 0.00037,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -356,8 +356,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.691,
-      "cost_usd": 0.00035,
+      "seconds": 2.76,
+      "cost_usd": 0.00036,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -371,8 +371,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 2,
-      "seconds": 3.056,
-      "cost_usd": 5e-05,
+      "seconds": 2.047,
+      "cost_usd": 0.00028,
       "status_message": "0 requests answered (0 with a non-2xx status), 2 not sent or not answered (not charged).",
       "errors_detail": [
         "Connection failed (ConnectionError: DNS lookup failed for this-domain-does-not-exist-xyz.com (Name or service not known)); not charged.",
@@ -389,8 +389,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.177,
-      "cost_usd": 0.00076,
+      "seconds": 3.229,
+      "cost_usd": 0.00077,
       "status_message": "2 files stored (0.0 MB), 0 skipped or failed (not charged). ZIP with 2 files: key files.zip.",
       "errors_detail": [],
       "sample": {
@@ -404,8 +404,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 7.352,
-      "cost_usd": 0.00202,
+      "seconds": 3.757,
+      "cost_usd": 0.00124,
       "status_message": "1 files stored (3.9 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -419,8 +419,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 5,
-      "seconds": 2.979,
-      "cost_usd": 0.00071,
+      "seconds": 3.294,
+      "cost_usd": 0.00079,
       "status_message": "0 files stored (0.0 MB), 5 skipped or failed (not charged).",
       "errors_detail": [
         "Same URL already downloaded in this run; not charged.",
