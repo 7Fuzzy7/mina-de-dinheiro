@@ -5,7 +5,11 @@ on:
     branches: [main]
     paths: ["intel/**"]
   schedule:
-    - cron: "17 9 * * *"   # 06:17 em Brasília
+    # O agendador do GitHub atrasou de 6 a 10 h entre 16 e 20/12; o horário
+    # da madrugada dá folga para o relatório sair antes do ciclo das 07:47.
+    # A segunda entrada é reserva: refaz a coleta do mesmo dia, sem custo.
+    - cron: "41 2 * * *"   # 23:41 em Brasília (dia anterior)
+    - cron: "17 9 * * *"   # 06:17 em Brasília (reserva)
   workflow_dispatch: {}
 
 permissions:
