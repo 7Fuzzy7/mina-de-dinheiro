@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "tech-stack-detector",
   "title": "Tech Stack Detector",
-  "description": "Detect the technologies behind any website in bulk: CMS, JavaScript frameworks, analytics, ad pixels, CDN, hosting, web servers, payments and more, with versions and evidence. Fast HTTP checks, no browser. Pay only per site analyzed.",
+  "description": "Detect the technologies behind any website in bulk: CMS, JavaScript frameworks, analytics, ad pixels, CDN, hosting, web servers, payments and more, with versions and evidence. Fast HTTP checks, no browser. $0.0015 per site analyzed; failed sites are free.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

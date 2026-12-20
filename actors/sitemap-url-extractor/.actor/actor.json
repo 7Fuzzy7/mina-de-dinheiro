@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "sitemap-url-extractor",
   "title": "Sitemap URL Extractor",
-  "description": "Extract every URL from any website's XML sitemaps. Auto-discovers sitemaps via robots.txt, follows indexes and .gz files, returns lastmod, priority and hreflang, with regex/date filters and a monitoring mode for new URLs only.",
+  "description": "Extract every URL from any website's XML sitemaps. Auto-discovers sitemaps via robots.txt, follows indexes and .gz files, returns lastmod, priority and hreflang, with regex/date filters and new-URL monitoring. $0.0004 per URL, no start fee.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

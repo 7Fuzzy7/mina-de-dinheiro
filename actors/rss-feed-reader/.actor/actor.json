@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "rss-feed-reader",
   "title": "RSS Feed Reader & Monitor",
-  "description": "Read any RSS or Atom feed, or auto-discover feeds from a website. Clean items with title, link, date, author, summary and categories; keyword and date filters; monitoring mode for new items only.",
+  "description": "Read any RSS or Atom feed, or auto-discover feeds from a website. Clean items with title, link, date, author, summary and categories; keyword and date filters; monitoring mode for new items only. $0.001 per item, no start fee.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",
