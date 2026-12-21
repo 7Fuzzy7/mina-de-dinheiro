@@ -17,6 +17,7 @@ DEVICES = {
 FORMATS = {"png": "image/png", "jpeg": "image/jpeg", "pdf": "application/pdf"}
 WAIT_UNTIL = ("load", "domcontentloaded", "networkidle")
 MAX_FULL_PAGE_HEIGHT = 20000  # px, evita imagens gigantes
+SCROLL_STEP_WAIT_MS = 250  # espera entre passos da rolagem, para imagens "lazy" carregarem
 
 
 class InputError(ValueError):
@@ -54,14 +55,48 @@ def validate_input(raw: dict) -> dict:
     if not 1 <= max_results <= 10000:
         raise InputError("maxResults deve estar entre 1 e 10000")
     hide = [s for s in (raw.get("hideSelectors") or []) if s.strip()]
+    width = raw.get("viewportWidth")
+    if width in (None, "", 0):
+        width = None
+    else:
+        width = int(width)
+        if not 320 <= width <= 3840:
+            raise InputError("viewportWidth deve estar entre 320 e 3840")
     return {"urls": list(dict.fromkeys(urls)), "device": device, "format": fmt, "fullPage": bool(raw.get("fullPage", True)),
             "waitUntil": wait_until, "delayMs": delay, "jpegQuality": quality, "pageTimeoutSecs": timeout,
-            "maxResults": max_results, "hideSelectors": hide}
+            "maxResults": max_results, "hideSelectors": hide, "viewportWidth": width,
+            "scrollToBottom": bool(raw.get("scrollToBottom", False))}
 
 
 def store_key(url: str, fmt: str) -> str:
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", urlparse(url).netloc + urlparse(url).path).strip("-")[:60] or "page"
     return f"{slug}-{hashlib.sha1(url.encode()).hexdigest()[:10]}.{fmt}"
+
+
+SCROLL_JS = """async ([maxHeight, waitMs]) => {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const step = Math.max(200, Math.floor(window.innerHeight * 0.9));
+  let y = 0, steps = 0;
+  while (steps < 200) {
+    const height = document.documentElement.scrollHeight;
+    if (y >= height || y >= maxHeight) break;
+    y += step; steps += 1;
+    window.scrollTo(0, y);
+    await sleep(waitMs);
+  }
+  window.scrollTo(0, 0);
+  return steps;
+}"""
+
+
+async def scroll_to_bottom(page, max_height: int = MAX_FULL_PAGE_HEIGHT, wait_ms: int = SCROLL_STEP_WAIT_MS) -> int:
+    """Rola a página até o fim em passos (no máximo max_height px) e volta ao topo.
+
+    Faz as imagens e seções carregadas sob demanda aparecerem na captura de página inteira.
+    """
+    steps = await page.evaluate(SCROLL_JS, [max_height, wait_ms])
+    await page.wait_for_timeout(300)
+    return int(steps or 0)
 
 
 def hide_css(selectors) -> str:
@@ -71,7 +106,8 @@ def hide_css(selectors) -> str:
 async def capture(browser, url: str, params: dict) -> dict:
     """Abre a página, espera, captura. Devolve metadados e os bytes do arquivo."""
     d = DEVICES[params["device"]]
-    context = await browser.new_context(viewport={"width": d["width"], "height": d["height"]},
+    width = params.get("viewportWidth") or d["width"]
+    context = await browser.new_context(viewport={"width": width, "height": d["height"]},
                                         device_scale_factor=d["scale"], is_mobile=d["mobile"],
                                         has_touch=d["mobile"])
     page = await context.new_page()
@@ -87,6 +123,8 @@ async def capture(browser, url: str, params: dict) -> dict:
             await page.wait_for_timeout(2000)
         if params["hideSelectors"]:
             await page.add_style_tag(content=hide_css(params["hideSelectors"]))
+        if params.get("scrollToBottom"):
+            await scroll_to_bottom(page)
         if params["delayMs"]:
             await page.wait_for_timeout(params["delayMs"])
         title = await page.title()
@@ -107,6 +145,7 @@ async def capture(browser, url: str, params: dict) -> dict:
             "httpStatus": resp.status if resp else None,
             "title": title,
             "device": params["device"],
+            "viewportWidth": width,
             "format": params["format"],
             "fullPage": params["fullPage"],
             "bytes": len(data),

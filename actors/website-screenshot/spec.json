@@ -4,7 +4,7 @@
   "description": "Bulk website screenshots of any list of URLs as full-page or viewport PNG, JPEG or PDF, with desktop, laptop, tablet and mobile presets. $0.0025 per successful screenshot plus $0.003 per run; failed pages are free.",
   "status": "pronto para publicar",
   "conflict_of_interest": false,
-  "demand_evidence": "Coleta real de 10/12/2026 (5.000 Actors mais populares): apify/screenshot-url 2.554 usuários em 30 dias, nota 3,88 (20 avaliações), cobra só computação; cheapapi/website-screenshot-api 387 a US$ 0,00089; moonweil/url-screenshot-api 157 a US$ 0,004; i-scraper/website-screenshot 58 a US$ 0,006. Nicho com ~3.700 usuários/mês e líder mal avaliado.",
+  "demand_evidence": "Coleta real de 10/12/2026 (5.000 Actors mais populares): apify/screenshot-url 2.554 usuários em 30 dias, nota 3,88 (20 avaliações), cobra só computação; cheapapi/website-screenshot-api 387 a US$ 0,00089; moonweil/url-screenshot-api 157 a US$ 0,004; i-scraper/website-screenshot 58 a US$ 0,006. Nicho com ~3.700 usuários/mês e líder mal avaliado. Coleta de 21/12/2026: apify/screenshot-url 4.304 usuários em 30 dias (2.202 nos últimos 7), +69% desde 10/12; cheapapi 412. O líder oficial oferece rolagem até o fim e largura livre de viewport, que este Actor ganhou em 21/12 (scrollToBottom, viewportWidth).",
   "data_source": {
     "url": "Páginas públicas indicadas pelo próprio usuário, abertas em navegador padrão",
     "official_or_open": true,

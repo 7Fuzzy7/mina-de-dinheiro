@@ -73,3 +73,69 @@ def test_capture_real_browser(server, fmt, device):
     assert rec["title"] == "Hello" and rec["httpStatus"] == 200
     magic = {"png": b"\x89PNG", "jpeg": b"\xff\xd8", "pdf": b"%PDF"}[fmt]
     assert data.startswith(magic) and len(data) > 1000
+
+
+def test_viewport_width_and_scroll_options():
+    p = validate_input({"urls": ["a.com"]})
+    assert p["viewportWidth"] is None and p["scrollToBottom"] is False
+    p = validate_input({"urls": ["a.com"], "viewportWidth": 1920, "scrollToBottom": True})
+    assert p["viewportWidth"] == 1920 and p["scrollToBottom"] is True
+
+
+@pytest.mark.parametrize("width", [100, 319, 3841])
+def test_viewport_width_out_of_range(width):
+    with pytest.raises(InputError):
+        validate_input({"urls": ["a.com"], "viewportWidth": width})
+
+
+LAZY_PAGE = """<html><head><title>Lazy</title></head><body style='margin:0'>
+<div style='height:4000px'>top</div><div id='lazy' style='height:50px'></div>
+<script>
+new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) {
+  window.__loaded = true; document.getElementById('lazy').textContent = 'LOADED'; } }))
+  .observe(document.getElementById('lazy'));
+</script></body></html>"""
+
+
+@pytest.mark.skipif(not CHROME, reason="sem Chromium local")
+def test_scroll_to_bottom_triggers_lazy_content_and_returns_to_top():
+    from playwright.async_api import async_playwright
+
+    from src.core import scroll_to_bottom
+
+    async def go():
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch(executable_path=CHROME, headless=True)
+            try:
+                page = await browser.new_page(viewport={"width": 800, "height": 600})
+                await page.set_content(LAZY_PAGE)
+                before = await page.evaluate("window.__loaded === true")
+                steps = await scroll_to_bottom(page, wait_ms=50)
+                after = await page.evaluate("window.__loaded === true")
+                y = await page.evaluate("window.scrollY")
+                return before, steps, after, y
+            finally:
+                await browser.close()
+
+    before, steps, after, y = asyncio.run(go())
+    assert before is False and after is True and steps >= 5 and y == 0
+
+
+@pytest.mark.skipif(not CHROME, reason="sem Chromium local")
+def test_custom_viewport_width_sets_image_width(server):
+    import struct
+
+    from playwright.async_api import async_playwright
+
+    async def go():
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch(executable_path=CHROME, headless=True)
+            try:
+                return await capture(browser, server, validate_input(
+                    {"urls": [server], "viewportWidth": 1000, "fullPage": False, "scrollToBottom": True}))
+            finally:
+                await browser.close()
+
+    rec = asyncio.run(go())
+    width = struct.unpack(">I", rec["_data"][16:20])[0]  # largura no cabeçalho IHDR do PNG
+    assert rec["viewportWidth"] == 1000 and width == 1000

@@ -18,6 +18,13 @@
       "enum": ["desktop", "laptop", "tablet", "mobile"],
       "default": "desktop"
     },
+    "viewportWidth": {
+      "title": "Custom viewport width (px)",
+      "type": "integer",
+      "description": "Optional. Overrides the device preset width, from 320 to 3840 px (e.g. 1920 for Full HD). The preset height and pixel density are kept.",
+      "minimum": 320,
+      "maximum": 3840
+    },
     "format": {
       "title": "Format",
       "type": "string",
@@ -31,6 +38,12 @@
       "type": "boolean",
       "description": "Capture the whole scrollable page instead of only the visible viewport (pages taller than 20,000 px fall back to the viewport).",
       "default": true
+    },
+    "scrollToBottom": {
+      "title": "Scroll to bottom first",
+      "type": "boolean",
+      "description": "Scroll through the page before capturing so lazy-loaded images and sections appear in full-page screenshots, then scroll back to the top. Adds a few seconds on long pages.",
+      "default": false
     },
     "waitUntil": {
       "title": "Wait until",

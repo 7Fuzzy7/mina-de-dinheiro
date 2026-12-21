@@ -5,8 +5,8 @@ Website Screenshot API for bulk captures: turn any list of URLs into full-page P
 ## What it does
 
 - **Full-page or viewport** screenshots of any public URL, in **PNG, JPEG or PDF**.
-- **Device presets**: desktop 1440×900, laptop 1280×800, tablet 820×1180 (2× pixels) and mobile 390×844 (3× pixels, touch).
-- **Clean captures**: hide cookie banners, chat widgets or ads with CSS selectors; add an extra delay for animations and lazy-loaded images; choose when a page counts as loaded.
+- **Device presets**: desktop 1440×900, laptop 1280×800, tablet 820×1180 (2× pixels) and mobile 390×844 (3× pixels, touch), or any custom width from 320 to 3840 px (e.g. 1920 for Full HD).
+- **Clean captures**: hide cookie banners, chat widgets or ads with CSS selectors; scroll through the page first so lazy-loaded images and sections appear in full-page captures; add an extra delay for animations; choose when a page counts as loaded.
 - **Bulk**: paste a long list of URLs; two pages are captured in parallel and each file is stored with a direct public link.
 - **Metadata** per page: final URL after redirects, HTTP status, page title, file size and timestamp.
 - **Fair billing**: pages that fail to load are recorded with the error and are never charged.
@@ -32,8 +32,10 @@ Website Screenshot API for bulk captures: turn any list of URLs into full-page P
 | --- | --- |
 | `urls` | Pages to capture. Required. |
 | `device` | `desktop` (default), `laptop`, `tablet` or `mobile`. |
+| `viewportWidth` | Optional custom width in px (320–3840); keeps the preset's height and pixel density. |
 | `format` | `png` (default), `jpeg` or `pdf`. |
 | `fullPage` | Whole scrollable page (default) or only the visible viewport. |
+| `scrollToBottom` | Scroll to the end before capturing (default off) so lazy-loaded content is rendered. |
 | `waitUntil` | `load` (default), `domcontentloaded` or `networkidle`. |
 | `delayMs` | Extra wait after loading, up to 30 seconds. |
 | `hideSelectors` | CSS selectors to hide, e.g. `#onetrust-banner-sdk`. |
@@ -100,8 +102,10 @@ The Actor opens the public URLs you provide in a standard headless Chromium brow
 
 **Can I remove cookie banners?** Yes. Add their CSS selectors to `hideSelectors`. Common ones are `#onetrust-banner-sdk`, `#CybotCookiebotDialog` and `.cc-window`.
 
-**Why is my screenshot blank or missing images?** Try `waitUntil: networkidle` or add `delayMs` of 2,000–5,000 for sites that load content late.
+**Why is my screenshot blank or missing images?** If images further down the page are empty, turn on `scrollToBottom`: the page is scrolled to the end and back before capturing, so lazy-loaded content is rendered. For sites that load content late, also try `waitUntil: networkidle` or a `delayMs` of 2,000–5,000.
 
 **Can an AI agent use it?** Yes, through the Apify API or MCP server; each row includes a direct image link.
+
+**Need another screen width?** Set `viewportWidth`, e.g. 1920 for Full HD or 375 for a small phone layout.
 
 **Need another device size or format?** Open an issue on the Actor's Issues tab.
