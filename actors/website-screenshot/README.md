@@ -1,6 +1,6 @@
 # Website Screenshot API - Bulk URLs to PNG, JPEG & PDF
 
-Website Screenshot API for bulk captures: turn any list of URLs into full-page PNG or JPEG screenshots or printable PDFs, from desktop, laptop, tablet or mobile viewports. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay $0.0025 per successful screenshot plus $0.003 per run; pages that fail are free.
+Website Screenshot API for bulk captures: turn any list of URLs into full-page PNG or JPEG screenshots or printable PDFs, from desktop, laptop, tablet or mobile viewports or any custom width. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay $0.0025 per successful screenshot plus $0.003 per run; pages that fail are free.
 
 ## What it does
 
@@ -63,6 +63,7 @@ Each screenshot is saved in the run's key-value store, and one dataset row descr
   "httpStatus": 200,
   "title": "Example Domain",
   "device": "mobile",
+  "viewportWidth": 390,
   "format": "jpeg",
   "fullPage": true,
   "bytes": 184233,
