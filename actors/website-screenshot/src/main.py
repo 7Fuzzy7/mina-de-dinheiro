@@ -39,10 +39,14 @@ async def main() -> None:
                         state["failed"] += 1
                         Actor.log.warning(f"Falha em {url}: {type(exc).__name__}")
                         first_line = (str(exc).splitlines() or [""])[0]
-                        await Actor.push_data({"url": url, "error": "capture_failed",
-                                               "errorMessage": first_line[:300]})
+                        item = {"url": url, "error": "capture_failed", "errorMessage": first_line[:300]}
+                        if url in params["userData"]:
+                            item["userData"] = params["userData"][url]
+                        await Actor.push_data(item)
                         return
                     data = rec.pop("_data")
+                    if url in params["userData"]:
+                        rec["userData"] = params["userData"][url]
                     key = store_key(url, params["format"])
                     await store.set_value(key, data, content_type=FORMATS[params["format"]])
                     rec["screenshotKey"] = key

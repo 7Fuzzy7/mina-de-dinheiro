@@ -18,6 +18,7 @@ FORMATS = {"png": "image/png", "jpeg": "image/jpeg", "pdf": "application/pdf"}
 WAIT_UNTIL = ("load", "domcontentloaded", "networkidle")
 MAX_FULL_PAGE_HEIGHT = 20000  # px, evita imagens gigantes
 SCROLL_STEP_WAIT_MS = 250  # espera entre passos da rolagem, para imagens "lazy" carregarem
+SCROLL_SETTLE_MS = 3000  # teto da espera por rede ociosa depois da rolagem
 
 
 class InputError(ValueError):
@@ -25,11 +26,19 @@ class InputError(ValueError):
 
 
 def validate_input(raw: dict) -> dict:
-    urls = [u.get("url") if isinstance(u, dict) else u for u in (raw.get("urls") or raw.get("startUrls") or [])]
-    urls = [u.strip() for u in urls if u and str(u).strip()]
+    urls, user_data = [], {}
+    for item in (raw.get("urls") or raw.get("startUrls") or []):
+        u = item.get("url") if isinstance(item, dict) else item
+        if not u or not str(u).strip():
+            continue
+        u = str(u).strip()
+        u = u if "://" in u else "https://" + u
+        urls.append(u)
+        ud = item.get("userData") if isinstance(item, dict) else None
+        if isinstance(ud, dict) and ud and u not in user_data:
+            user_data[u] = ud
     if not urls:
         raise InputError("Informe ao menos uma URL em urls.")
-    urls = [u if "://" in u else "https://" + u for u in urls]
     for u in urls:
         if urlparse(u).scheme not in ("http", "https") or not urlparse(u).netloc:
             raise InputError(f"URL inválida: {u}")
@@ -62,7 +71,10 @@ def validate_input(raw: dict) -> dict:
         width = int(width)
         if not 320 <= width <= 3840:
             raise InputError("viewportWidth deve estar entre 320 e 3840")
-    return {"urls": list(dict.fromkeys(urls)), "device": device, "format": fmt, "fullPage": bool(raw.get("fullPage", True)),
+    selector = (raw.get("waitForSelector") or "").strip() or None
+    if selector and len(selector) > 500:
+        raise InputError("waitForSelector deve ter no máximo 500 caracteres")
+    return {"urls": list(dict.fromkeys(urls)), "userData": user_data, "waitForSelector": selector, "device": device, "format": fmt, "fullPage": bool(raw.get("fullPage", True)),
             "waitUntil": wait_until, "delayMs": delay, "jpegQuality": quality, "pageTimeoutSecs": timeout,
             "maxResults": max_results, "hideSelectors": hide, "viewportWidth": width,
             "scrollToBottom": bool(raw.get("scrollToBottom", False))}
@@ -95,6 +107,11 @@ async def scroll_to_bottom(page, max_height: int = MAX_FULL_PAGE_HEIGHT, wait_ms
     Faz as imagens e seções carregadas sob demanda aparecerem na captura de página inteira.
     """
     steps = await page.evaluate(SCROLL_JS, [max_height, wait_ms])
+    try:
+        # As imagens que a rolagem disparou terminam de baixar; nunca espera mais que o teto.
+        await page.wait_for_load_state("networkidle", timeout=SCROLL_SETTLE_MS)
+    except Exception:
+        pass
     await page.wait_for_timeout(300)
     return int(steps or 0)
 
@@ -121,6 +138,10 @@ async def capture(browser, url: str, params: dict) -> dict:
             # Páginas pesadas às vezes nunca disparam "load"; tenta de novo com o HTML pronto.
             resp = await page.goto(url, wait_until="domcontentloaded", timeout=params["pageTimeoutSecs"] * 1000)
             await page.wait_for_timeout(2000)
+        if params.get("waitForSelector"):
+            # Se o elemento não aparecer no prazo, a página conta como falha (não cobrada).
+            await page.wait_for_selector(params["waitForSelector"], state="visible",
+                                         timeout=params["pageTimeoutSecs"] * 1000)
         if params["hideSelectors"]:
             await page.add_style_tag(content=hide_css(params["hideSelectors"]))
         if params.get("scrollToBottom"):

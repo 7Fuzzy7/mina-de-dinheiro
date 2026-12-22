@@ -30,13 +30,14 @@ Website Screenshot API for bulk captures: turn any list of URLs into full-page P
 
 | Field | What it does |
 | --- | --- |
-| `urls` | Pages to capture. Required. |
+| `urls` | Pages to capture. Required. Each item can carry a `userData` object, copied unchanged to its result row. |
 | `device` | `desktop` (default), `laptop`, `tablet` or `mobile`. |
 | `viewportWidth` | Optional custom width in px (320–3840); keeps the preset's height and pixel density. |
 | `format` | `png` (default), `jpeg` or `pdf`. |
 | `fullPage` | Whole scrollable page (default) or only the visible viewport. |
 | `scrollToBottom` | Scroll to the end before capturing (default off) so lazy-loaded content is rendered. |
 | `waitUntil` | `load` (default), `domcontentloaded` or `networkidle`. |
+| `waitForSelector` | Optional CSS selector to wait for (visible) before capturing, e.g. `#main`; if it never appears the page fails and is not charged. |
 | `delayMs` | Extra wait after loading, up to 30 seconds. |
 | `hideSelectors` | CSS selectors to hide, e.g. `#onetrust-banner-sdk`. |
 | `jpegQuality` | 1–100 when the format is JPEG. |
@@ -45,7 +46,10 @@ Website Screenshot API for bulk captures: turn any list of URLs into full-page P
 
 ```json
 {
-  "urls": [{ "url": "https://www.example.com" }, { "url": "https://www.example.org/pricing" }],
+  "urls": [
+    { "url": "https://www.example.com", "userData": { "rowId": 42 } },
+    { "url": "https://www.example.org/pricing" }
+  ],
   "device": "mobile",
   "format": "jpeg",
   "hideSelectors": ["#cookie-banner"]
@@ -69,11 +73,12 @@ Each screenshot is saved in the run's key-value store, and one dataset row descr
   "bytes": 184233,
   "takenAt": "2026-12-10T17:31:08+00:00",
   "screenshotKey": "www-example-com-1b2df4ff0f.jpeg",
-  "screenshotUrl": "https://api.apify.com/v2/key-value-stores/.../records/www-example-com-1b2df4ff0f.jpeg"
+  "screenshotUrl": "https://api.apify.com/v2/key-value-stores/.../records/www-example-com-1b2df4ff0f.jpeg",
+  "userData": { "rowId": 42 }
 }
 ```
 
-Pages that fail produce a row with `error` and `errorMessage` and are not charged.
+Pages that fail produce a row with `error` and `errorMessage` (and the URL's `userData`, if any) and are not charged. `userData` appears only for URLs that had it.
 
 ## Pricing
 
@@ -103,9 +108,11 @@ The Actor opens the public URLs you provide in a standard headless Chromium brow
 
 **Can I remove cookie banners?** Yes. Add their CSS selectors to `hideSelectors`. Common ones are `#onetrust-banner-sdk`, `#CybotCookiebotDialog` and `.cc-window`.
 
-**Why is my screenshot blank or missing images?** If images further down the page are empty, turn on `scrollToBottom`: the page is scrolled to the end and back before capturing, so lazy-loaded content is rendered. For sites that load content late, also try `waitUntil: networkidle` or a `delayMs` of 2,000–5,000.
+**Why is my screenshot blank or missing images?** If images further down the page are empty, turn on `scrollToBottom`: the page is scrolled to the end and back before capturing, so lazy-loaded content is rendered. For single-page apps and dashboards that render after load, set `waitForSelector` to an element that appears when the content is ready (e.g. `#main`); otherwise try `waitUntil: networkidle` or a `delayMs` of 2,000–5,000.
 
 **Can an AI agent use it?** Yes, through the Apify API or MCP server; each row includes a direct image link.
+
+**How do I match screenshots to my spreadsheet or Clay rows?** Give each URL a `userData` object, such as `{"rowId": 42}`. It comes back unchanged in that URL's result row, also when the page fails.
 
 **Need another screen width?** Set `viewportWidth`, e.g. 1920 for Full HD or 375 for a small phone layout.
 

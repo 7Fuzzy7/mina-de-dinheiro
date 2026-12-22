@@ -6,7 +6,7 @@
     "urls": {
       "title": "URLs",
       "type": "array",
-      "description": "Pages to capture. Each URL produces one screenshot (or PDF).",
+      "description": "Pages to capture. Each URL produces one screenshot (or PDF). Add a userData object to any URL (e.g. {\"url\": \"https://example.com\", \"userData\": {\"rowId\": 42}}) and it is copied unchanged to that URL's result, so you can match screenshots back to rows in Clay, n8n, Make or a spreadsheet.",
       "editor": "requestListSources",
       "prefill": [{"url": "https://apify.com"}]
     },
@@ -52,6 +52,12 @@
       "editor": "select",
       "enum": ["load", "domcontentloaded", "networkidle"],
       "default": "load"
+    },
+    "waitForSelector": {
+      "title": "Wait for element (CSS selector)",
+      "type": "string",
+      "description": "Optional. Wait until this element is visible before capturing, e.g. #main or .product-grid, for single-page apps and dashboards that render after load. If it does not appear within the page timeout, the page counts as failed and is not charged.",
+      "editor": "textfield"
     },
     "delayMs": {
       "title": "Extra delay (ms)",

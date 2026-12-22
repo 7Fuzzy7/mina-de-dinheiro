@@ -139,3 +139,63 @@ def test_custom_viewport_width_sets_image_width(server):
     rec = asyncio.run(go())
     width = struct.unpack(">I", rec["_data"][16:20])[0]  # largura no cabeçalho IHDR do PNG
     assert rec["viewportWidth"] == 1000 and width == 1000
+
+
+def test_user_data_is_kept_per_url():
+    p = validate_input({"urls": [{"url": "a.com", "userData": {"rowId": 7}}, "b.com",
+                                 {"url": "https://a.com", "userData": {"rowId": 8}}]})
+    assert p["urls"] == ["https://a.com", "https://b.com"]
+    assert p["userData"] == {"https://a.com": {"rowId": 7}}  # o primeiro vence, como na deduplicação
+
+
+def test_wait_for_selector_option():
+    assert validate_input({"urls": ["a.com"]})["waitForSelector"] is None
+    assert validate_input({"urls": ["a.com"], "waitForSelector": "  #main "})["waitForSelector"] == "#main"
+    with pytest.raises(InputError):
+        validate_input({"urls": ["a.com"], "waitForSelector": "x" * 501})
+
+
+@pytest.fixture(scope="module")
+def spa_server():
+    class H(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self):
+            body = b"<html><head><title>SPA</title></head><body><div id='root'></div><script>" \
+                   b"setTimeout(() => { const d = document.createElement('div'); d.id = 'ready';" \
+                   b" d.textContent = 'READY'; document.body.appendChild(d); }, 600);</script></body></html>"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}/"
+    srv.shutdown()
+
+
+@pytest.mark.skipif(not CHROME, reason="sem Chromium local")
+def test_wait_for_selector_waits_for_late_element_and_fails_when_missing(spa_server):
+    from playwright.async_api import async_playwright
+
+    async def go():
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch(executable_path=CHROME, headless=True)
+            try:
+                ok = await capture(browser, spa_server, validate_input(
+                    {"urls": [spa_server], "waitForSelector": "#ready", "fullPage": False}))
+                try:
+                    await capture(browser, spa_server, validate_input(
+                        {"urls": [spa_server], "waitForSelector": "#never", "pageTimeoutSecs": 5}))
+                    missing = "captured"
+                except Exception as exc:
+                    missing = type(exc).__name__
+                return ok, missing
+            finally:
+                await browser.close()
+
+    ok, missing = asyncio.run(go())
+    assert ok["title"] == "SPA" and ok["_data"].startswith(b"\x89PNG")
+    assert missing == "TimeoutError"
