@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-23T10:55:39+00:00",
-  "monthly_usage_usd": 0.7691376004670404,
+  "collected_at": "2026-12-23T10:57:36+00:00",
+  "monthly_usage_usd": 0.7956648384811991,
   "monthly_cap_usd": 5,
   "revenue_usd": null,
   "actors": [
@@ -25,56 +25,56 @@
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 112,
-      "last_run": "2026-12-23T10:54:50.143Z"
+      "runs_total": 113,
+      "last_run": "2026-12-23T10:57:23.029Z"
     },
     {
       "name": "tech-stack-detector",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 86,
-      "last_run": "2026-12-23T10:55:36.672Z"
+      "runs_total": 88,
+      "last_run": "2026-12-23T10:55:43.916Z"
     },
     {
       "name": "pdf-text-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 69,
-      "last_run": "2026-12-22T17:56:29.898Z"
+      "runs_total": 72,
+      "last_run": "2026-12-23T10:55:55.726Z"
     },
     {
       "name": "on-page-seo-audit",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 57,
-      "last_run": "2026-12-22T17:56:41.030Z"
+      "runs_total": 60,
+      "last_run": "2026-12-23T10:56:06.837Z"
     },
     {
       "name": "image-ocr-text",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 48,
-      "last_run": "2026-12-22T17:56:54.456Z"
+      "runs_total": 51,
+      "last_run": "2026-12-23T10:56:23.711Z"
     },
     {
       "name": "bulk-http-request",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 39,
-      "last_run": "2026-12-22T17:57:08.014Z"
+      "runs_total": 42,
+      "last_run": "2026-12-23T10:56:34.193Z"
     },
     {
       "name": "bulk-file-downloader",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 30,
-      "last_run": "2026-12-22T17:57:19.071Z"
+      "runs_total": 34,
+      "last_run": "2026-12-23T10:56:51.029Z"
     }
   ]
 }
