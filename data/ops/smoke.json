@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-22T17:57:22+00:00",
-  "total_cost_usd": 0.0174,
+  "ran_at": "2026-12-23T10:56:54+00:00",
+  "total_cost_usd": 0.0229,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 22.318,
+      "seconds": 20.908,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/jWyPYYdEBAPUD5lOs/records/example-com-327c3fda87.png?signature=OJ2a1OCTyy02Urq6Jamc"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/cQLsBs5ykoyBomSMi/records/example-com-327c3fda87.png?signature=G1LHDMOANko1jKcznu01"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 19.588,
-      "cost_usd": 0.00448,
+      "seconds": 19.14,
+      "cost_usd": 0.00442,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/TNkgNYccfuYx2BQfX/records/apify-com-7c0cb88185.jpeg?signature=8HrIP9Pp6cnGX4GFUUSb"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/hL7UiJxzUqJ95FuHK/records/apify-com-7c0cb88185.jpeg?signature=1FSytRKFrzfdH3KuJXtbu"
       }
     },
     {
@@ -40,8 +40,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 7.456,
-      "cost_usd": 0.00175,
+      "seconds": 22.36,
+      "cost_usd": 0.00502,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -58,8 +58,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.575,
-      "cost_usd": 0.00025,
+      "seconds": 3.218,
+      "cost_usd": 0.00023,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -73,8 +73,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.264,
-      "cost_usd": 0.00023,
+      "seconds": 4.33,
+      "cost_usd": 0.00029,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -88,8 +88,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.905,
-      "cost_usd": 0.00021,
+      "seconds": 2.664,
+      "cost_usd": 0.0002,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -105,14 +105,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 3.784,
-      "cost_usd": 0.00026,
+      "seconds": 3.191,
+      "cost_usd": 0.00023,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Claude Opus 5.6 requires data retention by default",
-        "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-        "published": "2026-12-22T17:21:32+00:00"
+        "title": "The PhD System in Mathematics",
+        "url": "https://xenaproject.wordpress.com/2026/12/22/the-langlands-lab/",
+        "published": "2026-12-23T09:36:47+00:00"
       }
     },
     {
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.131,
-      "cost_usd": 0.00022,
+      "seconds": 3.73,
+      "cost_usd": 0.00026,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,14 +137,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.096,
-      "cost_usd": 0.00022,
+      "seconds": 3.154,
+      "cost_usd": 0.00023,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Space Out in the Large Magellanic Cloud",
-        "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
-        "published": "2026-12-22T15:57:10+00:00"
+        "title": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+        "published": "2026-12-23T05:05:00+00:00"
       }
     },
     {
@@ -153,13 +153,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.02,
-      "cost_usd": 0.00028,
+      "seconds": 3.317,
+      "cost_usd": 0.00024,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://vercel.com",
-        "title": "Agentic Infrastructure - Vercel"
+        "url": "https://wordpress.org",
+        "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org"
       }
     },
     {
@@ -168,8 +168,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.572,
-      "cost_usd": 0.00019,
+      "seconds": 2.764,
+      "cost_usd": 0.0002,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -183,8 +183,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.831,
-      "cost_usd": 0.00021,
+      "seconds": 3.369,
+      "cost_usd": 0.00024,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -200,8 +200,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.9,
-      "cost_usd": 0.0007,
+      "seconds": 3.203,
+      "cost_usd": 0.00076,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -215,8 +215,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.778,
-      "cost_usd": 0.00067,
+      "seconds": 3.483,
+      "cost_usd": 0.00082,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -230,8 +230,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.625,
-      "cost_usd": 0.00063,
+      "seconds": 3.134,
+      "cost_usd": 0.00075,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -247,8 +247,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.405,
-      "cost_usd": 0.00024,
+      "seconds": 2.729,
+      "cost_usd": 0.0002,
       "status_message": "2 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -262,8 +262,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 2.79,
-      "cost_usd": 0.00021,
+      "seconds": 3.699,
+      "cost_usd": 0.00026,
       "status_message": "3 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -277,7 +277,7 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.657,
+      "seconds": 2.669,
       "cost_usd": 0.0002,
       "status_message": "0 pages audited, 1 failed (not charged).",
       "errors_detail": [
@@ -294,8 +294,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.894,
-      "cost_usd": 0.00092,
+      "seconds": 7.167,
+      "cost_usd": 0.00164,
       "status_message": "1 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -309,8 +309,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.685,
-      "cost_usd": 0.00109,
+      "seconds": 4.287,
+      "cost_usd": 0.00101,
       "status_message": "2 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -324,8 +324,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 4.247,
-      "cost_usd": 0.00099,
+      "seconds": 3.38,
+      "cost_usd": 0.0008,
       "status_message": "0 pages with text, 1 without text or failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -341,8 +341,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.779,
-      "cost_usd": 0.00036,
+      "seconds": 2.572,
+      "cost_usd": 0.00034,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -356,8 +356,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.065,
-      "cost_usd": 0.0005,
+      "seconds": 2.888,
+      "cost_usd": 0.00037,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -371,8 +371,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 2,
-      "seconds": 2.451,
-      "cost_usd": 0.00032,
+      "seconds": 3.068,
+      "cost_usd": 0.00039,
       "status_message": "0 requests answered (0 with a non-2xx status), 2 not sent or not answered (not charged).",
       "errors_detail": [
         "Connection failed (ConnectionError: DNS lookup failed for this-domain-does-not-exist-xyz.com (Name or service not known)); not charged.",
@@ -389,8 +389,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.358,
-      "cost_usd": 0.0008,
+      "seconds": 4.674,
+      "cost_usd": 0.00109,
       "status_message": "2 files stored (0.0 MB), 0 skipped or failed (not charged). ZIP with 2 files: key files.zip.",
       "errors_detail": [],
       "sample": {
@@ -404,8 +404,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.053,
-      "cost_usd": 0.00073,
+      "seconds": 3.653,
+      "cost_usd": 0.0012,
       "status_message": "1 files stored (3.9 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -419,8 +419,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 5,
-      "seconds": 2.755,
-      "cost_usd": 0.00066,
+      "seconds": 3.13,
+      "cost_usd": 0.00075,
       "status_message": "0 files stored (0.0 MB), 5 skipped or failed (not charged).",
       "errors_detail": [
         "Same URL already downloaded in this run; not charged.",
@@ -430,6 +430,21 @@
       "sample": {
         "url": "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf",
         "error": "Same URL already downloaded in this run; not charged."
+      }
+    },
+    {
+      "actor": "bulk-file-downloader",
+      "case": 4,
+      "status": "SUCCEEDED",
+      "items": 4,
+      "errors": 0,
+      "seconds": 2.983,
+      "cost_usd": 0.00072,
+      "status_message": "4 files stored (0.1 MB), 0 skipped or failed (not charged).",
+      "errors_detail": [],
+      "sample": {
+        "url": "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf",
+        "error": null
       }
     }
   ]
