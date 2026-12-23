@@ -81,7 +81,7 @@ Example with web pages, keeping only images and PDFs:
 
 ```json
 {
-  "pageUrls": ["https://www.python.org/"],
+  "pageUrls": ["https://pypi.org/project/pypdf/"],
   "fileTypes": ["image", "pdf"],
   "maxFilesPerPage": 50
 }

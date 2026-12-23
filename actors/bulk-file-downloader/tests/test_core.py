@@ -246,3 +246,12 @@ def test_octet_stream_gets_type_from_extension():
 def test_file_name_from_input_and_dataset_name():
     rec = collect({"urls": [{"url": "https://files.test/img.png", "fileName": "product 7"}]})[0]
     assert rec["fileName"] == "product-7.png"
+
+
+def test_chosen_name_without_extension_keeps_url_extension_on_octet_stream():
+    def handler(request):
+        return httpx.Response(200, headers={"content-type": "application/octet-stream"}, content=PDF)
+    rec = collect({"urls": [{"url": "https://files.test/files/report.pdf", "fileName": "sku-9"}],
+                   "fileTypes": ["pdf"]}, handler=handler)[0]
+    assert rec["status"] == "downloaded" and rec["fileName"] == "sku-9.pdf" and rec["fileType"] == "pdf"
+    assert rec["contentType"] == "application/pdf"

@@ -43,6 +43,6 @@
     {"urls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf", "https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"], "createZip": true, "maxResults": 2},
     {"urls": ["https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/eng.traineddata"], "maxResults": 1},
     {"urls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf", "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf", "https://www.python.org/", "https://this-domain-does-not-exist-xyz.com/a.png", "http://127.0.0.1/secret.zip"], "fileTypes": ["image"], "maxRetries": 0, "maxResults": 5},
-    {"listUrls": ["https://raw.githubusercontent.com/7Fuzzy7/mina-de-dinheiro/main/actors/bulk-file-downloader/tests/fixtures/files.csv"], "listUrlColumns": ["file url"], "listFileNameColumn": "name", "pageUrls": ["https://www.python.org/"], "fileTypes": ["image", "pdf"], "maxFilesPerPage": 2, "maxResults": 4}
+    {"listUrls": ["https://raw.githubusercontent.com/7Fuzzy7/mina-de-dinheiro/main/actors/bulk-file-downloader/tests/fixtures/files.csv"], "listUrlColumns": ["file url"], "listFileNameColumn": "name", "pageUrls": ["https://pypi.org/project/pypdf/"], "fileTypes": ["image", "pdf"], "maxFilesPerPage": 2, "maxResults": 4}
   ]
 }

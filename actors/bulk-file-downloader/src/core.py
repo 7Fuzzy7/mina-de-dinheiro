@@ -298,6 +298,9 @@ def file_name_for(url: str, content_type: str, wanted: Optional[str], dispositio
         ext = _PREFERRED_EXT.get(ctype)
         if ext is None:
             ext = mimetypes.guess_extension(ctype) or ""
+        if not ext and ctype in ("", "application/octet-stream", "binary/octet-stream"):
+            url_ext = _ext_of(posixpath.basename(urlparse(url).path))  # nome escolhido sem extensão
+            ext = f".{url_ext}" if url_ext else ""
         name += ext
     return name
 
