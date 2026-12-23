@@ -203,8 +203,15 @@ def validate_input(raw: dict) -> dict:
     file_name_field = str(raw.get("fileNameField") or "").strip()
     if file_name_field:
         _parse_path(file_name_field)
-    if not targets and not dataset_id:
-        raise InputError("Add at least one file URL to 'urls' or a source dataset in 'datasetId'.")
+    list_urls = [str(u).strip() for u in (raw.get("listUrls") or []) if str(u or "").strip()]
+    page_urls = [str(u).strip() for u in (raw.get("pageUrls") or []) if str(u or "").strip()]
+    list_columns = [str(c).strip() for c in (raw.get("listUrlColumns") or []) if str(c or "").strip()]
+    list_name_column = str(raw.get("listFileNameColumn") or "").strip()
+    if len(list_urls) > 100 or len(page_urls) > 1000:
+        raise InputError("Use at most 100 list links and 1,000 page URLs per run.")
+    if not targets and not dataset_id and not list_urls and not page_urls:
+        raise InputError("Add at least one file URL to 'urls', a CSV or Google Sheet link to 'listUrls', "
+                         "a web page to 'pageUrls' or a source dataset in 'datasetId'.")
     types = [str(t).strip().lower() for t in (raw.get("fileTypes") or []) if str(t).strip()]
     unknown = [t for t in types if t not in FILE_TYPES]
     if unknown:
@@ -217,6 +224,12 @@ def validate_input(raw: dict) -> dict:
         "datasetId": dataset_id,
         "urlFields": url_fields,
         "fileNameField": file_name_field,
+        "listUrls": list_urls,
+        "listUrlColumns": list_columns,
+        "listFileNameColumn": list_name_column,
+        "pageUrls": page_urls,
+        "pageLinkedFiles": bool(raw.get("pageLinkedFiles", True)),
+        "maxFilesPerPage": _bounded_int(raw, "maxFilesPerPage", 200, 1, 5000),
         "maxDatasetItems": _bounded_int(raw, "maxDatasetItems", 1000, 1, 100_000),
         "maxResults": _bounded_int(raw, "maxResults", 1000, 1, 100_000),
         "fileTypes": types,
@@ -413,6 +426,7 @@ def _base_record(target: dict, index: int) -> dict:
         "index": index,
         "url": target.get("url"),
         "sourceItem": target.get("sourceItem"),
+        "sourceUrl": target.get("sourceUrl"),
         "status": None,
         "fileName": None,
         "key": None,

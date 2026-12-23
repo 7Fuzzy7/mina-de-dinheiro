@@ -8,11 +8,49 @@
       "type": "array",
       "editor": "stringList",
       "sectionCaption": "What to download",
-      "description": "Direct links to files: images, PDFs, documents, spreadsheets, audio, video, archives. One per line. Via API you can also send objects like {\"url\": \"https://...\", \"fileName\": \"sku-123-front\"} to choose the file name.",
+      "description": "Direct links to files: images, PDFs, documents, spreadsheets, audio, video, archives. One per line. Via API you can also send objects like {\"url\": \"https://...\", \"fileName\": \"sku-123-front\"} to choose the file name. You can also use a CSV or Google Sheet, web pages or a dataset below, alone or together.",
       "prefill": [
         "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf",
         "https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"
       ]
+    },
+    "listUrls": {
+      "title": "CSV, TXT or Google Sheet links",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Links to a public CSV, TSV or TXT file, or a Google Sheet shared as 'Anyone with the link can view' (edit, share or 'Publish to web' links all work; the tab in #gid= is used). Every cell that holds a URL is downloaded, or only the columns below. Reading the list is free."
+    },
+    "listUrlColumns": {
+      "title": "URL columns in the list",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional column names (from the header row, any case) that hold the file URLs, such as Image or Photo URL. Empty: every cell that looks like a URL is used."
+    },
+    "listFileNameColumn": {
+      "title": "File name column in the list",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional column used as the file name, such as SKU. Rows with several files get _1, _2..."
+    },
+    "pageUrls": {
+      "title": "Web pages to collect files from",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Public web pages whose images and file links are downloaded: <img> (largest srcset size and lazy-load attributes), og:image, video and audio, and links to PDF, ZIP, DOCX, XLSX and other files. One plain HTTP request per page, no browser, so pages that build their content with JavaScript may return nothing. Reading the page is free."
+    },
+    "pageLinkedFiles": {
+      "title": "Also download linked files",
+      "type": "boolean",
+      "default": true,
+      "description": "On: links on the page to files (PDF, ZIP, DOCX, MP3...) are downloaded too. Off: only images, video and audio shown on the page."
+    },
+    "maxFilesPerPage": {
+      "title": "Max files per page",
+      "type": "integer",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 5000,
+      "description": "Use at most this many file URLs from each page."
     },
     "datasetId": {
       "title": "Source dataset (optional)",
@@ -36,12 +74,12 @@
       "description": "Optional dataset field used as the file name, such as sku or id. Rows with several files get _1, _2... The extension is added from the file type."
     },
     "maxDatasetItems": {
-      "title": "Max dataset rows",
+      "title": "Max dataset or list rows",
       "type": "integer",
       "default": 1000,
       "minimum": 1,
       "maximum": 100000,
-      "description": "Read at most this many rows from the source dataset."
+      "description": "Read at most this many rows from the source dataset and from each CSV or Google Sheet."
     },
     "fileTypes": {
       "title": "Only these file types",

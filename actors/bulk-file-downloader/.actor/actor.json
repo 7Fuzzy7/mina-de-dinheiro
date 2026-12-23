@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "bulk-file-downloader",
   "title": "Bulk Image & File Downloader - Dataset or URLs to ZIP",
-  "description": "Bulk image and file downloader: images, PDFs and any files from another Actor's dataset or a URL list, with public links, SHA-256 and an optional ZIP. $0.0015 per file; failed downloads free.",
+  "description": "Bulk image and file downloader: images, PDFs and any files from a URL list, a CSV or Google Sheet, web pages or another Actor's dataset, with public links, SHA-256 and an optional ZIP. $0.0015 per file; failed downloads free.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",
@@ -14,13 +14,32 @@
         "overview": {
           "title": "Files",
           "transformation": {
-            "fields": ["index", "status", "fileName", "fileUrl", "fileType", "contentType", "sizeBytes", "sha256", "url", "sourceItem", "error"]
+            "fields": [
+              "index",
+              "status",
+              "fileName",
+              "fileUrl",
+              "fileType",
+              "contentType",
+              "sizeBytes",
+              "sha256",
+              "url",
+              "sourceItem",
+              "sourceUrl",
+              "error"
+            ]
           },
           "display": {
             "component": "table",
             "properties": {
-              "fileUrl": {"label": "Download link", "format": "link"},
-              "sizeBytes": {"label": "Size (bytes)", "format": "number"}
+              "fileUrl": {
+                "label": "Download link",
+                "format": "link"
+              },
+              "sizeBytes": {
+                "label": "Size (bytes)",
+                "format": "number"
+              }
             }
           }
         }
