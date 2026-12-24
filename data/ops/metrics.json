@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-24T11:18:52+00:00",
-  "monthly_usage_usd": 0.998387421095738,
+  "collected_at": "2026-12-24T17:54:22+00:00",
+  "monthly_usage_usd": 1.0313145563696893,
   "monthly_cap_usd": 5,
   "revenue_usd": null,
   "actors": [
@@ -9,72 +9,72 @@
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 132,
-      "last_run": "2026-12-24T11:14:21.485Z"
+      "runs_total": 135,
+      "last_run": "2026-12-24T11:20:46.269Z"
     },
     {
       "name": "sitemap-url-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 132,
-      "last_run": "2026-12-24T11:14:12.048Z"
+      "runs_total": 135,
+      "last_run": "2026-12-24T11:20:34.569Z"
     },
     {
       "name": "website-screenshot",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 136,
-      "last_run": "2026-12-24T11:14:04.550Z"
+      "runs_total": 140,
+      "last_run": "2026-12-24T11:20:17.691Z"
     },
     {
       "name": "tech-stack-detector",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 109,
-      "last_run": "2026-12-24T11:14:28.293Z"
+      "runs_total": 112,
+      "last_run": "2026-12-24T11:20:59.126Z"
     },
     {
       "name": "pdf-text-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 93,
-      "last_run": "2026-12-24T11:14:35.136Z"
+      "runs_total": 96,
+      "last_run": "2026-12-24T11:21:09.753Z"
     },
     {
       "name": "on-page-seo-audit",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 81,
-      "last_run": "2026-12-24T11:14:42.017Z"
+      "runs_total": 84,
+      "last_run": "2026-12-24T11:21:20.707Z"
     },
     {
       "name": "image-ocr-text",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 72,
-      "last_run": "2026-12-24T11:14:53.605Z"
+      "runs_total": 75,
+      "last_run": "2026-12-24T11:21:30.702Z"
     },
     {
       "name": "bulk-http-request",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 63,
-      "last_run": "2026-12-24T11:15:01.481Z"
+      "runs_total": 66,
+      "last_run": "2026-12-24T11:21:42.263Z"
     },
     {
       "name": "bulk-file-downloader",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 62,
-      "last_run": "2026-12-24T11:15:13.908Z"
+      "runs_total": 66,
+      "last_run": "2026-12-24T11:21:56.206Z"
     }
   ]
 }
