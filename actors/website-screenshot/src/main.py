@@ -5,7 +5,7 @@ import os
 from apify import Actor
 from playwright.async_api import async_playwright
 
-from .core import FORMATS, InputError, capture, store_key, validate_input
+from .core import FORMATS, HttpErrorPage, InputError, capture, store_key, validate_input
 
 CHARGED_EVENT = "screenshot"
 CONCURRENCY = 2
@@ -39,7 +39,8 @@ async def main() -> None:
                         state["failed"] += 1
                         Actor.log.warning(f"Falha em {url}: {type(exc).__name__}")
                         first_line = (str(exc).splitlines() or [""])[0]
-                        item = {"url": url, "error": "capture_failed", "errorMessage": first_line[:300]}
+                        err = "http_error_skipped" if isinstance(exc, HttpErrorPage) else "capture_failed"
+                        item = {"url": url, "error": err, "errorMessage": first_line[:300]}
                         if url in params["userData"]:
                             item["userData"] = params["userData"][url]
                         await Actor.push_data(item)

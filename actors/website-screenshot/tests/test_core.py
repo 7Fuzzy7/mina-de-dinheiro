@@ -199,3 +199,81 @@ def test_wait_for_selector_waits_for_late_element_and_fails_when_missing(spa_ser
     ok, missing = asyncio.run(go())
     assert ok["title"] == "SPA" and ok["_data"].startswith(b"\x89PNG")
     assert missing == "TimeoutError"
+
+
+def test_element_color_and_http_error_options():
+    p = validate_input({"urls": ["a.com"]})
+    assert p["elementSelector"] is None and p["colorScheme"] == "no-preference" and p["skipHttpErrors"] is False
+    p = validate_input({"urls": ["a.com"], "elementSelector": " #box ", "colorScheme": "dark", "skipHttpErrors": True})
+    assert p["elementSelector"] == "#box" and p["colorScheme"] == "dark" and p["skipHttpErrors"] is True
+    for bad in ({"colorScheme": "sepia"}, {"elementSelector": "x" * 501}):
+        with pytest.raises(InputError):
+            validate_input({"urls": ["a.com"], **bad})
+
+
+@pytest.fixture(scope="module")
+def styled_server():
+    class H(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self):
+            if self.path.startswith("/missing"):
+                body, status = b"<html><head><title>Not found</title></head><body>404</body></html>", 404
+            else:
+                status = 200
+                body = (b"<html><head><title>Styled</title><style>body{margin:0;background:#fff}"
+                        b"@media (prefers-color-scheme: dark){body{background:#000}}"
+                        b"#box{width:321px;height:123px;margin:40px;background:red}</style></head>"
+                        b"<body style='height:2000px'><div id='box'></div></body></html>")
+            self.send_response(status)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}/"
+    srv.shutdown()
+
+
+@pytest.mark.skipif(not CHROME, reason="sem Chromium local")
+def test_element_capture_dark_mode_and_skip_http_errors(styled_server):
+    import struct
+
+    from playwright.async_api import async_playwright
+
+    from src.core import HttpErrorPage
+
+    async def go():
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch(executable_path=CHROME, headless=True)
+            try:
+                el = await capture(browser, styled_server, validate_input(
+                    {"urls": [styled_server], "elementSelector": "#box"}))
+                dark = await capture(browser, styled_server, validate_input(
+                    {"urls": [styled_server], "colorScheme": "dark", "fullPage": False, "format": "jpeg"}))
+                kept = await capture(browser, styled_server + "missing", validate_input(
+                    {"urls": [styled_server + "missing"], "fullPage": False}))
+                try:
+                    await capture(browser, styled_server + "missing", validate_input(
+                        {"urls": [styled_server + "missing"], "skipHttpErrors": True}))
+                    skipped = "captured"
+                except HttpErrorPage:
+                    skipped = "skipped"
+                page = await browser.new_page()
+                await page.set_content(f"<img id='i' src='data:image/jpeg;base64,{__import__('base64').b64encode(dark['_data']).decode()}'>")
+                px = await page.evaluate("""() => { const i = document.getElementById('i');
+                    const c = document.createElement('canvas'); c.width = 4; c.height = 4;
+                    const x = c.getContext('2d'); x.drawImage(i, 0, 0, 4, 4, 0, 0, 4, 4);
+                    return Array.from(x.getImageData(0, 0, 1, 1).data.slice(0, 3)); }""")
+                return el, dark, kept, skipped, px
+            finally:
+                await browser.close()
+
+    el, dark, kept, skipped, px = asyncio.run(go())
+    w, h = struct.unpack(">II", el["_data"][16:24])
+    assert (w, h) == (321, 123) and el["elementSelector"] == "#box" and el["fullPage"] is False
+    assert dark["colorScheme"] == "dark" and max(px) < 40  # fundo preto do modo escuro
+    assert kept["httpStatus"] == 404  # sem a opção, páginas de erro continuam capturadas
+    assert skipped == "skipped"

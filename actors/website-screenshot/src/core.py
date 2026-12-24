@@ -16,6 +16,7 @@ DEVICES = {
 }
 FORMATS = {"png": "image/png", "jpeg": "image/jpeg", "pdf": "application/pdf"}
 WAIT_UNTIL = ("load", "domcontentloaded", "networkidle")
+COLOR_SCHEMES = ("no-preference", "light", "dark")
 MAX_FULL_PAGE_HEIGHT = 20000  # px, evita imagens gigantes
 SCROLL_STEP_WAIT_MS = 250  # espera entre passos da rolagem, para imagens "lazy" carregarem
 SCROLL_SETTLE_MS = 3000  # teto da espera por rede ociosa depois da rolagem
@@ -23,6 +24,10 @@ SCROLL_SETTLE_MS = 3000  # teto da espera por rede ociosa depois da rolagem
 
 class InputError(ValueError):
     pass
+
+
+class HttpErrorPage(RuntimeError):
+    """Página respondeu 4xx/5xx e o usuário pediu para pular (não é capturada nem cobrada)."""
 
 
 def validate_input(raw: dict) -> dict:
@@ -74,7 +79,14 @@ def validate_input(raw: dict) -> dict:
     selector = (raw.get("waitForSelector") or "").strip() or None
     if selector and len(selector) > 500:
         raise InputError("waitForSelector deve ter no máximo 500 caracteres")
-    return {"urls": list(dict.fromkeys(urls)), "userData": user_data, "waitForSelector": selector, "device": device, "format": fmt, "fullPage": bool(raw.get("fullPage", True)),
+    element = (raw.get("elementSelector") or "").strip() or None
+    if element and len(element) > 500:
+        raise InputError("elementSelector deve ter no máximo 500 caracteres")
+    color = raw.get("colorScheme") or "no-preference"
+    if color not in COLOR_SCHEMES:
+        raise InputError(f"colorScheme deve ser um de {', '.join(COLOR_SCHEMES)}")
+    return {"urls": list(dict.fromkeys(urls)), "userData": user_data, "waitForSelector": selector,
+            "elementSelector": element, "colorScheme": color, "skipHttpErrors": bool(raw.get("skipHttpErrors", False)), "device": device, "format": fmt, "fullPage": bool(raw.get("fullPage", True)),
             "waitUntil": wait_until, "delayMs": delay, "jpegQuality": quality, "pageTimeoutSecs": timeout,
             "maxResults": max_results, "hideSelectors": hide, "viewportWidth": width,
             "scrollToBottom": bool(raw.get("scrollToBottom", False))}
@@ -126,7 +138,8 @@ async def capture(browser, url: str, params: dict) -> dict:
     width = params.get("viewportWidth") or d["width"]
     context = await browser.new_context(viewport={"width": width, "height": d["height"]},
                                         device_scale_factor=d["scale"], is_mobile=d["mobile"],
-                                        has_touch=d["mobile"])
+                                        has_touch=d["mobile"],
+                                        color_scheme=params.get("colorScheme") or "no-preference")
     page = await context.new_page()
     try:
         try:
@@ -138,6 +151,8 @@ async def capture(browser, url: str, params: dict) -> dict:
             # Páginas pesadas às vezes nunca disparam "load"; tenta de novo com o HTML pronto.
             resp = await page.goto(url, wait_until="domcontentloaded", timeout=params["pageTimeoutSecs"] * 1000)
             await page.wait_for_timeout(2000)
+        if params.get("skipHttpErrors") and resp is not None and resp.status >= 400:
+            raise HttpErrorPage(f"HTTP {resp.status}: página de erro pulada, sem cobrança")
         if params.get("waitForSelector"):
             # Se o elemento não aparecer no prazo, a página conta como falha (não cobrada).
             await page.wait_for_selector(params["waitForSelector"], state="visible",
@@ -149,8 +164,17 @@ async def capture(browser, url: str, params: dict) -> dict:
         if params["delayMs"]:
             await page.wait_for_timeout(params["delayMs"])
         title = await page.title()
+        element = params.get("elementSelector")
         if params["format"] == "pdf":
             data = await page.pdf(print_background=True, format="A4")
+        elif element:
+            # Só o primeiro elemento que casa; se não existir, a página falha sem cobrança.
+            loc = page.locator(element).first
+            await loc.wait_for(state="visible", timeout=params["pageTimeoutSecs"] * 1000)
+            kwargs = {"type": params["format"]}
+            if params["format"] == "jpeg":
+                kwargs["quality"] = params["jpegQuality"]
+            data = await loc.screenshot(**kwargs)
         else:
             full = params["fullPage"]
             if full:
@@ -168,7 +192,9 @@ async def capture(browser, url: str, params: dict) -> dict:
             "device": params["device"],
             "viewportWidth": width,
             "format": params["format"],
-            "fullPage": params["fullPage"],
+            "fullPage": params["fullPage"] and not (element and params["format"] != "pdf"),
+            "elementSelector": element if params["format"] != "pdf" else None,
+            "colorScheme": params.get("colorScheme") or "no-preference",
             "bytes": len(data),
             "takenAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "_data": data,

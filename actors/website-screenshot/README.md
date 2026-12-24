@@ -1,15 +1,16 @@
 # Website Screenshot API - Bulk URLs to PNG, JPEG & PDF
 
-Website Screenshot API for bulk captures: turn any list of URLs into full-page PNG or JPEG screenshots or printable PDFs, from desktop, laptop, tablet or mobile viewports or any custom width. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay $0.0025 per successful screenshot plus $0.003 per run; pages that fail are free.
+Website Screenshot API for bulk captures: turn any list of URLs into full-page PNG or JPEG screenshots or printable PDFs, from desktop, laptop, tablet or mobile viewports or any custom width, of the whole page or of a single element, in light or dark mode. Hide cookie banners with a CSS selector, wait for slow pages, and get a public link to every file plus page metadata. You pay $0.0025 per successful screenshot plus $0.003 per run; pages that fail are free.
 
 ## What it does
 
 - **Full-page or viewport** screenshots of any public URL, in **PNG, JPEG or PDF**.
 - **Device presets**: desktop 1440×900, laptop 1280×800, tablet 820×1180 (2× pixels) and mobile 390×844 (3× pixels, touch), or any custom width from 320 to 3840 px (e.g. 1920 for Full HD).
 - **Clean captures**: hide cookie banners, chat widgets or ads with CSS selectors; scroll through the page first so lazy-loaded images and sections appear in full-page captures; add an extra delay for animations; choose when a page counts as loaded.
+- **Element and dark mode**: capture only one element (a pricing table, a chart, a hero section) with a CSS selector, and emulate dark mode to see a site's dark theme.
 - **Bulk**: paste a long list of URLs; two pages are captured in parallel and each file is stored with a direct public link.
 - **Metadata** per page: final URL after redirects, HTTP status, page title, file size and timestamp.
-- **Fair billing**: pages that fail to load are recorded with the error and are never charged.
+- **Fair billing**: pages that fail to load are recorded with the error and are never charged; turn on `skipHttpErrors` to also skip 404 and 5xx pages for free.
 
 ## Use cases
 
@@ -17,6 +18,7 @@ Website Screenshot API for bulk captures: turn any list of URLs into full-page P
 - **Website audits and client reports**: full-page captures of every page in a list.
 - **Design and competitor reviews**: compare landing pages side by side.
 - **QA across devices**: desktop, laptop, tablet and mobile presets (one preset per run).
+- **Component snapshots**: one element per page, e.g. the pricing table of every competitor, or a site's dark theme.
 - **Directory thumbnails**: previews for link lists and catalogs.
 - **AI agents**: a visual snapshot of a page for multimodal models.
 
@@ -38,6 +40,9 @@ Website Screenshot API for bulk captures: turn any list of URLs into full-page P
 | `scrollToBottom` | Scroll to the end before capturing (default off) so lazy-loaded content is rendered. |
 | `waitUntil` | `load` (default), `domcontentloaded` or `networkidle`. |
 | `waitForSelector` | Optional CSS selector to wait for (visible) before capturing, e.g. `#main`; if it never appears the page fails and is not charged. |
+| `elementSelector` | Optional CSS selector, e.g. `#pricing`: captures only the first matching element (PNG or JPEG; ignored for PDF). If it never appears, the page fails and is not charged. |
+| `colorScheme` | `no-preference` (default, the site's own choice), `light` or `dark`. |
+| `skipHttpErrors` | Skip pages that answer HTTP 4xx or 5xx, free of charge (default off: error pages are captured like any page). |
 | `delayMs` | Extra wait after loading, up to 30 seconds. |
 | `hideSelectors` | CSS selectors to hide, e.g. `#onetrust-banner-sdk`. |
 | `jpegQuality` | 1–100 when the format is JPEG. |
@@ -70,6 +75,8 @@ Each screenshot is saved in the run's key-value store, and one dataset row descr
   "viewportWidth": 390,
   "format": "jpeg",
   "fullPage": true,
+  "elementSelector": null,
+  "colorScheme": "no-preference",
   "bytes": 184233,
   "takenAt": "2026-12-10T17:31:08+00:00",
   "screenshotKey": "www-example-com-1b2df4ff0f.jpeg",
@@ -78,7 +85,7 @@ Each screenshot is saved in the run's key-value store, and one dataset row descr
 }
 ```
 
-Pages that fail produce a row with `error` and `errorMessage` (and the URL's `userData`, if any) and are not charged. `userData` appears only for URLs that had it.
+Pages that fail produce a row with `error` (`capture_failed`, or `http_error_skipped` when `skipHttpErrors` skipped a 4xx/5xx page) and `errorMessage` (and the URL's `userData`, if any) and are not charged. `userData` appears only for URLs that had it.
 
 ## Pricing
 
@@ -109,6 +116,12 @@ The Actor opens the public URLs you provide in a standard headless Chromium brow
 **Can I remove cookie banners?** Yes. Add their CSS selectors to `hideSelectors`. Common ones are `#onetrust-banner-sdk`, `#CybotCookiebotDialog` and `.cc-window`.
 
 **Why is my screenshot blank or missing images?** If images further down the page are empty, turn on `scrollToBottom`: the page is scrolled to the end and back before capturing, so lazy-loaded content is rendered. For single-page apps and dashboards that render after load, set `waitForSelector` to an element that appears when the content is ready (e.g. `#main`); otherwise try `waitUntil: networkidle` or a `delayMs` of 2,000–5,000.
+
+**Can I capture just one part of the page?** Yes. Set `elementSelector` to a CSS selector such as `#pricing` or `.chart`; the image is cropped to the first matching element.
+
+**Can I capture dark mode?** Set `colorScheme` to `dark`. Sites that support `prefers-color-scheme` render their dark theme.
+
+**Am I charged for 404 pages?** Only if you want them: by default error pages are captured (some show useful content), and with `skipHttpErrors` they are skipped and free.
 
 **Can an AI agent use it?** Yes, through the Apify API or MCP server; each row includes a direct image link.
 

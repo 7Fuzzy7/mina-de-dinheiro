@@ -59,6 +59,27 @@
       "description": "Optional. Wait until this element is visible before capturing, e.g. #main or .product-grid, for single-page apps and dashboards that render after load. If it does not appear within the page timeout, the page counts as failed and is not charged.",
       "editor": "textfield"
     },
+    "elementSelector": {
+      "title": "Capture only this element",
+      "type": "string",
+      "description": "Optional CSS selector, e.g. #pricing or .chart. Captures only the first matching element instead of the page (PNG or JPEG; ignored for PDF). If the element never appears, the page fails and is not charged.",
+      "editor": "textfield"
+    },
+    "colorScheme": {
+      "title": "Color scheme",
+      "type": "string",
+      "description": "Emulate the visitor's light or dark preference (prefers-color-scheme), e.g. to capture a site's dark mode.",
+      "editor": "select",
+      "enum": ["no-preference", "light", "dark"],
+      "enumTitles": ["Site default", "Light", "Dark mode"],
+      "default": "no-preference"
+    },
+    "skipHttpErrors": {
+      "title": "Skip error pages (no charge)",
+      "type": "boolean",
+      "description": "Do not capture pages that answer HTTP 4xx or 5xx (e.g. 404, 503); the row says http_error_skipped and is not charged. Off by default, because some sites show useful content with an error status.",
+      "default": false
+    },
     "delayMs": {
       "title": "Extra delay (ms)",
       "type": "integer",
