@@ -20,6 +20,13 @@ COLOR_SCHEMES = ("no-preference", "light", "dark")
 MAX_FULL_PAGE_HEIGHT = 20000  # px, evita imagens gigantes
 SCROLL_STEP_WAIT_MS = 250  # espera entre passos da rolagem, para imagens "lazy" carregarem
 SCROLL_SETTLE_MS = 3000  # teto da espera por rede ociosa depois da rolagem
+# Falhas de rede passageiras (conexão caiu no meio, resposta vazia): tenta de novo
+# antes de dar a página como falha. Domínio inexistente e timeout não entram.
+TRANSIENT_NAV_ERRORS = ("chrome-error://", "ERR_CONNECTION_RESET", "ERR_CONNECTION_CLOSED",
+                        "ERR_EMPTY_RESPONSE", "ERR_NETWORK_CHANGED", "ERR_CONNECTION_TIMED_OUT",
+                        "ERR_HTTP2_PROTOCOL_ERROR", "ERR_SSL_PROTOCOL_ERROR")
+NAV_RETRIES = 2
+NAV_RETRY_WAIT_MS = 1500
 
 
 class InputError(ValueError):
@@ -132,6 +139,22 @@ def hide_css(selectors) -> str:
     return "".join(f"{s}{{visibility:hidden !important}}" for s in selectors)
 
 
+def is_transient_nav_error(message: str) -> bool:
+    return any(s in message for s in TRANSIENT_NAV_ERRORS)
+
+
+async def goto_with_retry(page, url: str, wait_until: str, timeout_ms: int,
+                          retries: int = NAV_RETRIES, wait_ms: int = NAV_RETRY_WAIT_MS):
+    """page.goto com novas tentativas só para falhas de rede passageiras."""
+    for attempt in range(retries + 1):
+        try:
+            return await page.goto(url, wait_until=wait_until, timeout=timeout_ms)
+        except Exception as exc:
+            if attempt >= retries or not is_transient_nav_error(str(exc)):
+                raise
+            await page.wait_for_timeout(wait_ms * (attempt + 1))
+
+
 async def capture(browser, url: str, params: dict) -> dict:
     """Abre a página, espera, captura. Devolve metadados e os bytes do arquivo."""
     d = DEVICES[params["device"]]
@@ -143,13 +166,14 @@ async def capture(browser, url: str, params: dict) -> dict:
     page = await context.new_page()
     try:
         try:
-            resp = await page.goto(url, wait_until=params["waitUntil"], timeout=params["pageTimeoutSecs"] * 1000)
+            resp = await goto_with_retry(page, url, params["waitUntil"], params["pageTimeoutSecs"] * 1000)
         except Exception as exc:
             msg = str(exc)
-            if "ERR_NAME_NOT_RESOLVED" in msg or params["waitUntil"] == "domcontentloaded":
+            if ("ERR_NAME_NOT_RESOLVED" in msg or params["waitUntil"] == "domcontentloaded"
+                    or is_transient_nav_error(msg)):
                 raise
             # Páginas pesadas às vezes nunca disparam "load"; tenta de novo com o HTML pronto.
-            resp = await page.goto(url, wait_until="domcontentloaded", timeout=params["pageTimeoutSecs"] * 1000)
+            resp = await goto_with_retry(page, url, "domcontentloaded", params["pageTimeoutSecs"] * 1000)
             await page.wait_for_timeout(2000)
         if params.get("skipHttpErrors") and resp is not None and resp.status >= 400:
             raise HttpErrorPage(f"HTTP {resp.status}: página de erro pulada, sem cobrança")

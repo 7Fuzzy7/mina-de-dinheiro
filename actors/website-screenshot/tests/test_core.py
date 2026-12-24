@@ -296,3 +296,37 @@ def test_missing_element_error_says_how_many_matched(styled_server):
 
     msg = asyncio.run(go())
     assert msg and "'#nope'" in msg and "0 elementos" in msg
+
+
+class _FlakyPage:
+    """Página falsa: falha `fails` vezes com a mensagem dada e depois responde."""
+
+    def __init__(self, fails, message):
+        self.fails, self.message, self.calls, self.waits = fails, message, 0, []
+
+    async def goto(self, url, wait_until=None, timeout=None):
+        self.calls += 1
+        if self.calls <= self.fails:
+            raise RuntimeError(self.message)
+        return "ok"
+
+    async def wait_for_timeout(self, ms):
+        self.waits.append(ms)
+
+
+def test_goto_retries_transient_network_errors_only():
+    from src.core import goto_with_retry, is_transient_nav_error
+    flaky = 'Page.goto: Navigation to "https://example.com/" is interrupted by another navigation to "chrome-error://chromewebdata/"'
+    assert is_transient_nav_error(flaky)
+    assert not is_transient_nav_error("Page.goto: net::ERR_NAME_NOT_RESOLVED at https://x.invalid/")
+    page = _FlakyPage(2, flaky)
+    assert asyncio.run(goto_with_retry(page, "https://example.com", "load", 1000, wait_ms=1)) == "ok"
+    assert page.calls == 3 and page.waits == [1, 2]
+    page = _FlakyPage(3, flaky)
+    with pytest.raises(RuntimeError):
+        asyncio.run(goto_with_retry(page, "https://example.com", "load", 1000, wait_ms=1))
+    assert page.calls == 3
+    page = _FlakyPage(1, "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://x.invalid/")
+    with pytest.raises(RuntimeError):
+        asyncio.run(goto_with_retry(page, "https://x.invalid", "load", 1000, wait_ms=1))
+    assert page.calls == 1
