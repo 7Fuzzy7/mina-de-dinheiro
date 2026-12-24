@@ -1,7 +1,7 @@
 {
   "website-screenshot": [
     {"urls": [{"url": "https://example.com"}], "format": "png", "device": "desktop", "maxResults": 1},
-    {"urls": [{"url": "https://example.com"}], "elementSelector": "h1", "maxResults": 1},
+    {"urls": [{"url": "https://example.com"}], "elementSelector": "body > *", "maxResults": 1},
     {"urls": [{"url": "https://apify.com"}], "format": "jpeg", "device": "mobile", "fullPage": false, "colorScheme": "dark", "maxResults": 1},
     {"urls": [{"url": "https://www.wikipedia.org"}, {"url": "https://this-domain-does-not-exist-xyz.com"}], "format": "pdf", "maxResults": 2}
   ],
