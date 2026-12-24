@@ -222,7 +222,7 @@ def styled_server():
                 body = (b"<html><head><title>Styled</title><style>body{margin:0;background:#fff}"
                         b"@media (prefers-color-scheme: dark){body{background:#000}}"
                         b"#box{width:321px;height:123px;margin:40px;background:red}</style></head>"
-                        b"<body style='height:2000px'><div id='box'></div></body></html>")
+                        b"<body style='height:2000px'><script>1</script><div id='box'></div></body></html>")
             self.send_response(status)
             self.send_header("Content-Type", "text/html")
             self.end_headers()
@@ -250,7 +250,7 @@ def test_element_capture_dark_mode_and_skip_http_errors(styled_server):
             browser = await pw.chromium.launch(executable_path=CHROME, headless=True)
             try:
                 el = await capture(browser, styled_server, validate_input(
-                    {"urls": [styled_server], "elementSelector": "#box"}))
+                    {"urls": [styled_server], "elementSelector": "body > *"}))  # pula o <script> oculto
                 dark = await capture(browser, styled_server, validate_input(
                     {"urls": [styled_server], "colorScheme": "dark", "fullPage": False, "format": "jpeg"}))
                 kept = await capture(browser, styled_server + "missing", validate_input(
@@ -273,7 +273,7 @@ def test_element_capture_dark_mode_and_skip_http_errors(styled_server):
 
     el, dark, kept, skipped, px = asyncio.run(go())
     w, h = struct.unpack(">II", el["_data"][16:24])
-    assert (w, h) == (321, 123) and el["elementSelector"] == "#box" and el["fullPage"] is False
+    assert (w, h) == (321, 123) and el["elementSelector"] == "body > *" and el["fullPage"] is False
     assert dark["colorScheme"] == "dark" and max(px) < 40  # fundo preto do modo escuro
     assert kept["httpStatus"] == 404  # sem a opção, páginas de erro continuam capturadas
     assert skipped == "skipped"

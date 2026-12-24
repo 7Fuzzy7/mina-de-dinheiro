@@ -40,7 +40,7 @@ Website Screenshot API for bulk captures: turn any list of URLs into full-page P
 | `scrollToBottom` | Scroll to the end before capturing (default off) so lazy-loaded content is rendered. |
 | `waitUntil` | `load` (default), `domcontentloaded` or `networkidle`. |
 | `waitForSelector` | Optional CSS selector to wait for (visible) before capturing, e.g. `#main`; if it never appears the page fails and is not charged. |
-| `elementSelector` | Optional CSS selector, e.g. `#pricing`: captures only the first matching element (PNG or JPEG; ignored for PDF). If it never appears, the page fails and is not charged. |
+| `elementSelector` | Optional CSS selector, e.g. `#pricing`: captures only the first visible matching element (PNG or JPEG; ignored for PDF). If it never appears, the page fails and is not charged. |
 | `colorScheme` | `no-preference` (default, the site's own choice), `light` or `dark`. |
 | `skipHttpErrors` | Skip pages that answer HTTP 4xx or 5xx, free of charge (default off: error pages are captured like any page). |
 | `delayMs` | Extra wait after loading, up to 30 seconds. |
@@ -117,7 +117,7 @@ The Actor opens the public URLs you provide in a standard headless Chromium brow
 
 **Why is my screenshot blank or missing images?** If images further down the page are empty, turn on `scrollToBottom`: the page is scrolled to the end and back before capturing, so lazy-loaded content is rendered. For single-page apps and dashboards that render after load, set `waitForSelector` to an element that appears when the content is ready (e.g. `#main`); otherwise try `waitUntil: networkidle` or a `delayMs` of 2,000–5,000.
 
-**Can I capture just one part of the page?** Yes. Set `elementSelector` to a CSS selector such as `#pricing` or `.chart`; the image is cropped to the first matching element.
+**Can I capture just one part of the page?** Yes. Set `elementSelector` to a CSS selector such as `#pricing` or `.chart`; the image is cropped to the first visible matching element (hidden matches are skipped).
 
 **Can I capture dark mode?** Set `colorScheme` to `dark`. Sites that support `prefers-color-scheme` render their dark theme.
 

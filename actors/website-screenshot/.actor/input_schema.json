@@ -62,7 +62,7 @@
     "elementSelector": {
       "title": "Capture only this element",
       "type": "string",
-      "description": "Optional CSS selector, e.g. #pricing or .chart. Captures only the first matching element instead of the page (PNG or JPEG; ignored for PDF). If the element never appears, the page fails and is not charged.",
+      "description": "Optional CSS selector, e.g. #pricing or .chart. Captures only the first visible matching element instead of the page (PNG or JPEG; ignored for PDF). If the element never appears, the page fails and is not charged.",
       "editor": "textfield"
     },
     "colorScheme": {

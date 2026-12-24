@@ -168,10 +168,11 @@ async def capture(browser, url: str, params: dict) -> dict:
         if params["format"] == "pdf":
             data = await page.pdf(print_background=True, format="A4")
         elif element:
-            # Só o primeiro elemento que casa; se não existir, a página falha sem cobrança.
-            loc = page.locator(element).first
+            # O primeiro elemento VISÍVEL que casa (scripts e itens ocultos são pulados);
+            # se não houver, a página falha sem cobrança.
+            loc = page.locator(f"{element} >> visible=true").first
             try:
-                await loc.wait_for(state="attached", timeout=params["pageTimeoutSecs"] * 1000)
+                await loc.wait_for(state="visible", timeout=params["pageTimeoutSecs"] * 1000)
                 await loc.scroll_into_view_if_needed(timeout=5000)
             except Exception as exc:
                 count = await page.locator(element).count()
