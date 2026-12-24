@@ -170,8 +170,14 @@ async def capture(browser, url: str, params: dict) -> dict:
         elif element:
             # Só o primeiro elemento que casa; se não existir, a página falha sem cobrança.
             loc = page.locator(element).first
-            await loc.wait_for(state="visible", timeout=params["pageTimeoutSecs"] * 1000)
-            kwargs = {"type": params["format"]}
+            try:
+                await loc.wait_for(state="attached", timeout=params["pageTimeoutSecs"] * 1000)
+                await loc.scroll_into_view_if_needed(timeout=5000)
+            except Exception as exc:
+                count = await page.locator(element).count()
+                raise RuntimeError(f"elementSelector {element!r}: {count} elementos na página, "
+                                   f"nenhum visível ({type(exc).__name__})") from exc
+            kwargs = {"type": params["format"], "timeout": 15000}
             if params["format"] == "jpeg":
                 kwargs["quality"] = params["jpegQuality"]
             data = await loc.screenshot(**kwargs)

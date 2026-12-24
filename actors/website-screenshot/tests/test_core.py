@@ -277,3 +277,22 @@ def test_element_capture_dark_mode_and_skip_http_errors(styled_server):
     assert dark["colorScheme"] == "dark" and max(px) < 40  # fundo preto do modo escuro
     assert kept["httpStatus"] == 404  # sem a opção, páginas de erro continuam capturadas
     assert skipped == "skipped"
+
+
+@pytest.mark.skipif(not CHROME, reason="sem Chromium local")
+def test_missing_element_error_says_how_many_matched(styled_server):
+    from playwright.async_api import async_playwright
+
+    async def go():
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch(executable_path=CHROME, headless=True)
+            try:
+                await capture(browser, styled_server, validate_input(
+                    {"urls": [styled_server], "elementSelector": "#nope", "pageTimeoutSecs": 5}))
+            except RuntimeError as exc:
+                return str(exc)
+            finally:
+                await browser.close()
+
+    msg = asyncio.run(go())
+    assert msg and "'#nope'" in msg and "0 elementos" in msg
