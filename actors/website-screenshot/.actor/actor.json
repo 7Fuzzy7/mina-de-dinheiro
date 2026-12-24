@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "website-screenshot",
   "title": "Website Screenshot API - Bulk URLs to PNG, JPEG & PDF",
-  "description": "Bulk website screenshots of any list of URLs as full-page or viewport PNG, JPEG or PDF, with desktop, laptop, tablet and mobile presets. $0.0025 per successful screenshot plus $0.003 per run; failed pages are free.",
+  "description": "Bulk website screenshots of any list of URLs: full-page, viewport or single-element PNG, JPEG or PDF, on desktop, laptop, tablet or mobile, in light or dark mode. $0.0025 per successful screenshot plus $0.003 per run; failed pages are free.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",

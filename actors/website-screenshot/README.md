@@ -85,7 +85,7 @@ Each screenshot is saved in the run's key-value store, and one dataset row descr
 }
 ```
 
-Pages that fail produce a row with `error` (`capture_failed`, or `http_error_skipped` when `skipHttpErrors` skipped a 4xx/5xx page) and `errorMessage` (and the URL's `userData`, if any) and are not charged. `userData` appears only for URLs that had it.
+Pages that fail produce a row with `error` (`capture_failed`, or `http_error_skipped` when `skipHttpErrors` skipped a 4xx/5xx page) and `errorMessage` (and the URL's `userData`, if any) and are not charged. `userData` appears only for URLs that had it. When `elementSelector` is used, the row shows `fullPage: false` and the selector.
 
 ## Pricing
 
