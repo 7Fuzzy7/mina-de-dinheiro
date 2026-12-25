@@ -1,6 +1,6 @@
 # Bulk HTTP Request & API Caller
 
-Send HTTP requests to any REST API in bulk, or one API call at a time from Clay, n8n, Make or Zapier: GET, POST, PUT, PATCH, DELETE, HEAD or OPTIONS, each with its own headers, query parameters and JSON, form or text body. Every request comes back as one row with the status code, response headers and the answer, with JSON already parsed. One run can send one request or thousands, so you do not need one run per API call. It costs **US$ 2.00 per 1,000 requests answered**, with no start fee, and requests that never got an answer (DNS errors, timeouts, refused connections) are free.
+Send HTTP requests to any REST API in bulk, or one API call at a time from Clay, n8n, Make or Zapier: GET, POST, PUT, PATCH, DELETE, HEAD or OPTIONS, each with its own headers, query parameters and JSON, form or text body. Every request comes back as one row with the status code, response headers and the answer, with JSON already parsed. One run can send one request or thousands, so you do not need one run per API call. It costs **$2.00 per 1,000 requests answered**, with no start fee, and requests that never got an answer (DNS errors, timeouts, refused connections) are free.
 
 ## What it does
 
@@ -13,7 +13,7 @@ Send HTTP requests to any REST API in bulk, or one API call at a time from Clay,
 - **Order kept**: results come back in the same order as your input, with your own `label` copied to each row so you can join them back to a spreadsheet or CRM.
 - **Safe by default**: requests to private, loopback, link-local and cloud metadata addresses are refused, including after redirects.
 
-### Use cases
+## Use cases
 
 - Call an API from a no-code tool such as Clay, n8n, Make or Zapier when it has no native integration, using the Apify connector.
 - Enrich a list of rows by calling an API once per row and matching the answer back by `label`.
@@ -21,6 +21,12 @@ Send HTTP requests to any REST API in bulk, or one API call at a time from Clay,
 - Check that a list of API endpoints or webhooks answers, and how fast (`statusCode`, `elapsedMs`).
 - Page through an API by listing the page URLs or `params` and collecting all answers in one dataset.
 - Schedule a recurring API call on Apify and keep the history of answers in datasets.
+
+## How to use it
+
+1. Put one object per call in **requests** (`url`, plus `method`, `headers`, `params`, `json` and `label` as needed), or paste plain URLs into **urls**.
+2. Set what every call shares once: **method**, **headers**, **queryParams**, **jsonBody**, and your API key in the encrypted **authorization** field.
+3. Click **Start**, or call the Actor from Clay, n8n, Make, Zapier or the Apify API. Each dataset row is one request with its status code and answer, in input order.
 
 ## Input
 
@@ -89,15 +95,15 @@ One dataset item per request, in input order. This is the second item of the run
 }
 ```
 
-The whole run (2 requests, both answered) took 2.7 seconds. At the listed price those 2 answered requests cost US$ 0.004.
+The whole run (2 requests, both answered) took 2.7 seconds. At the listed price those 2 answered requests cost $0.004.
 
 `ok` is true for 2xx answers. A 404 or 500 answer is still a real answer: it has `statusCode` and the error body from the API, and `error` stays empty. Requests that got no answer have `statusCode: null` and a readable `error`. Header values you sent are never returned, only their names. Export as JSON, CSV or Excel, or read the dataset through the Apify API.
 
 ## Pricing
 
-Pay per event: **US$ 0.002 per request answered** (US$ 2.00 per 1,000). No start fee. A request counts as answered when the server sent back any HTTP status, including 4xx and 5xx, and it is charged once even if it was retried. DNS failures, timeouts, refused connections, blocked private addresses and invalid rows are listed with the error and **not charged**. Set a maximum charge per run in Apify and the run stops when it is reached.
+Pay per event: **$0.002 per request answered** ($2.00 per 1,000). No start fee. A request counts as answered when the server sent back any HTTP status, including 4xx and 5xx, and it is charged once even if it was retried. DNS failures, timeouts, refused connections, blocked private addresses and invalid rows are listed with the error and **not charged**. Set a maximum charge per run in Apify and the run stops when it is reached.
 
-Cost examples at this price: 1 request costs US$ 0.002; 500 rows enriched through an API cost US$ 1.00; 10,000 webhook calls cost US$ 20.00.
+Cost examples at this price: 1 request costs $0.002; 500 rows enriched through an API cost $1.00; 10,000 webhook calls cost $20.00.
 
 ## Data source and legal
 

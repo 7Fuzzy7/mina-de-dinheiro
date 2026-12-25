@@ -1,6 +1,6 @@
 # Bulk Image & File Downloader - Dataset or URLs to ZIP
 
-Bulk image downloader and bulk file downloader for Apify: paste a list of file URLs, link a CSV or Google Sheet, give it web pages to collect images from, or point it at the dataset of another Actor (a product, real estate or news scraper), and every image, PDF, document, spreadsheet, audio, video or archive is saved to Apify storage with a public download link, its size, type and SHA-256 hash, plus an optional ZIP of everything. It costs **US$ 1.50 per 1,000 files** (the first 5 MB of each file included), with no start fee, and broken links, repeated URLs, web pages and filtered or oversized files are free.
+Bulk image downloader and bulk file downloader for Apify: paste a list of file URLs, link a CSV or Google Sheet, give it web pages to collect images from, or point it at the dataset of another Actor (a product, real estate or news scraper), and every image, PDF, document, spreadsheet, audio, video or archive is saved to Apify storage with a public download link, its size, type and SHA-256 hash, plus an optional ZIP of everything. It costs **$1.50 per 1,000 files** (the first 5 MB of each file included), with no start fee, and broken links, repeated URLs, web pages and filtered or oversized files are free.
 
 ## What it does
 
@@ -16,7 +16,7 @@ Bulk image downloader and bulk file downloader for Apify: paste a list of file U
 - **Reliable**: parallel downloads, retries on network errors and HTTP 408, 425, 429 and 5xx with backoff and `Retry-After`, follows redirects.
 - **Safe by default**: links to private, loopback, link-local and cloud metadata addresses are refused, including after redirects.
 
-### Use cases
+## Use cases
 
 - Download all product images found by a scraper, named by SKU, as one ZIP for a catalog or a marketplace upload.
 - Turn a Google Sheet or CSV export with image links (from a PIM, a CMS or a supplier) into files named by the SKU column.
@@ -26,6 +26,12 @@ Bulk image downloader and bulk file downloader for Apify: paste a list of file U
 - Back up the media of your own website or CDN from a URL list.
 - Turn short-lived links (signed URLs from an export) into stable files in Apify storage before they expire.
 - Feed downloaded files into the next Actor in a pipeline, such as an OCR or PDF text extractor, using the public links.
+
+## How to use it
+
+1. Choose where the file links come from: paste direct links into **urls**, link a public CSV or Google Sheet in **listUrls**, add web pages to **pageUrls**, or give the **datasetId** of another Actor run and the **urlFields** to read.
+2. Optionally keep only some **fileTypes**, name files after a column or field (**listFileNameColumn**, **fileNameField**) and turn on **createZip**.
+3. Click **Start**. Each dataset row is one file with its public download link; the files and the optional `files.zip` are in the run's key-value store. Export the rows as JSON, CSV or Excel, or read them through the Apify API.
 
 ## Input
 
@@ -133,10 +139,10 @@ Pay per event, with no start fee:
 
 | Event | Price | When |
 | --- | --- | --- |
-| File downloaded | US$ 0.0015 | A file was downloaded and stored. Includes its first 5 MB. |
-| Extra 5 MB | US$ 0.0015 | Each started 5 MB of a file beyond its first 5 MB. |
+| File downloaded | $0.0015 | A file was downloaded and stored. Includes its first 5 MB. |
+| Extra 5 MB | $0.0015 | Each started 5 MB of a file beyond its first 5 MB. |
 
-Examples: 1,000 product images under 5 MB cost **US$ 1.50**; a 12 MB PDF costs US$ 0.0045 (file + 2 extra blocks); 100 PDFs of 1 MB cost US$ 0.15. Reading lists, Google Sheets and pages is free. Duplicates, broken links, HTTP errors, web pages, filtered types, oversized files, blocked addresses and timeouts cost nothing, and the ZIP is free. Apify platform usage is included. You can set a maximum charge per run in Apify; the run stops cleanly when it is reached.
+Examples: 1,000 product images under 5 MB cost **$1.50**; a 12 MB PDF costs $0.0045 (file + 2 extra blocks); 100 PDFs of 1 MB cost $0.15. Reading lists, Google Sheets and pages is free. Duplicates, broken links, HTTP errors, web pages, filtered types, oversized files, blocked addresses and timeouts cost nothing, and the ZIP is free. Apify platform usage is included. You can set a maximum charge per run in Apify; the run stops cleanly when it is reached.
 
 ## Data source and legal
 
