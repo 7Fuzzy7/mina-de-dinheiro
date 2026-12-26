@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-26T09:43:15+00:00",
-  "monthly_usage_usd": 1.1745944443903484,
+  "collected_at": "2026-12-26T10:55:32+00:00",
+  "monthly_usage_usd": 1.1887692893930937,
   "monthly_cap_usd": 5,
   "revenue_usd": null,
   "actors": [
@@ -9,48 +9,48 @@
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 147,
-      "last_run": "2026-12-25T17:56:06.082Z"
+      "runs_total": 150,
+      "last_run": "2026-12-26T10:54:59.273Z"
     },
     {
       "name": "sitemap-url-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 147,
-      "last_run": "2026-12-25T17:55:54.808Z"
+      "runs_total": 150,
+      "last_run": "2026-12-26T10:54:48.507Z"
     },
     {
       "name": "website-screenshot",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 156,
-      "last_run": "2026-12-25T17:55:43.265Z"
+      "runs_total": 160,
+      "last_run": "2026-12-26T10:54:37.114Z"
     },
     {
       "name": "tech-stack-detector",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 124,
-      "last_run": "2026-12-25T17:56:17.959Z"
+      "runs_total": 127,
+      "last_run": "2026-12-26T10:55:12.203Z"
     },
     {
       "name": "pdf-text-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 108,
-      "last_run": "2026-12-25T17:56:29.473Z"
+      "runs_total": 111,
+      "last_run": "2026-12-26T10:55:22.509Z"
     },
     {
       "name": "on-page-seo-audit",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 96,
-      "last_run": "2026-12-25T17:56:41.213Z"
+      "runs_total": 98,
+      "last_run": "2026-12-26T10:55:30.020Z"
     },
     {
       "name": "image-ocr-text",
@@ -75,6 +75,14 @@
       "users_30d": 0,
       "runs_total": 82,
       "last_run": "2026-12-25T17:57:21.976Z"
+    },
+    {
+      "name": "domain-availability-checker",
+      "public": false,
+      "users_total": 1,
+      "users_30d": 0,
+      "runs_total": 0,
+      "last_run": null
     }
   ]
 }
