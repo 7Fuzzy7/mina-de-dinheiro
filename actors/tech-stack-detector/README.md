@@ -1,6 +1,6 @@
-# Tech Stack Detector
+# Tech Stack Detector - Bulk Website Technology Lookup
 
-Website technology lookup in bulk: paste a list of domains and get the CMS, JavaScript framework, analytics and ad pixels, CDN, hosting, web server, payment provider and 150+ other technologies behind each site, with versions when the site exposes them and the evidence for every detection. One fast HTTP request per site, no browser, and you pay only for sites analyzed successfully.
+Website technology lookup in bulk, a pay-per-use alternative to BuiltWith and Wappalyzer lookups: paste a list of domains and get the CMS, JavaScript framework, analytics and ad pixels, CDN, hosting, web server, payment provider and 150+ other technologies behind each site, with versions when the site exposes them and the evidence for every detection. One fast HTTP request per site, no browser, and you pay only for sites analyzed successfully.
 
 ## What it does
 
