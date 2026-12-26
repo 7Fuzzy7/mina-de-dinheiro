@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-26T10:56:23+00:00",
-  "total_cost_usd": 0.0115,
+  "ran_at": "2026-12-26T10:59:17+00:00",
+  "total_cost_usd": 0.0128,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 20.753,
-      "cost_usd": 5e-05,
+      "seconds": 19.143,
+      "cost_usd": 0.0035,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/sNMFJKFXcSqTOSdlS/records/example-com-327c3fda87.png?signature=1HFwHjxqtm9sNh0QZ0Vhr"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/WNTJaY8UNk1jrcZNa/records/example-com-327c3fda87.png?signature=27GwIckCOOP00n2Hoc6Y"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 21.493,
+      "seconds": 21.518,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/5mYMBK5KoahbaDkz3/records/example-com-327c3fda87.png?signature=mIlFjLeoiqxrDivHbgl2"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/y4FVCRGl9aTfT1dYa/records/example-com-327c3fda87.png?signature=1xipjpppATpTHHi8arRuK"
       }
     },
     {
@@ -40,14 +40,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 18.863,
+      "seconds": 18.274,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/V5IQfZQBNNo4G6LDP/records/apify-com-7c0cb88185.jpeg?signature=QZAnRyJu7MyVquVQvIlV"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/096XxPRlSlvBrNBcb/records/apify-com-7c0cb88185.jpeg?signature=1as6zGr6hkGPEKIHKjPEz"
       }
     },
     {
@@ -56,8 +56,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 2.689,
-      "cost_usd": 0.00066,
+      "seconds": 18.312,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -74,8 +74,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.7,
-      "cost_usd": 0.00031,
+      "seconds": 3.151,
+      "cost_usd": 0.00023,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -89,8 +89,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.928,
-      "cost_usd": 0.00027,
+      "seconds": 3.087,
+      "cost_usd": 0.00022,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -104,8 +104,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.39,
-      "cost_usd": 0.00024,
+      "seconds": 2.798,
+      "cost_usd": 0.00021,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 3.567,
-      "cost_usd": 0.00025,
+      "seconds": 6.6,
+      "cost_usd": 0.00042,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,8 +137,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 2.638,
-      "cost_usd": 0.0002,
+      "seconds": 3.274,
+      "cost_usd": 6e-05,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -153,8 +153,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.371,
-      "cost_usd": 0.00024,
+      "seconds": 2.186,
+      "cost_usd": 0.00017,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -169,8 +169,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.345,
-      "cost_usd": 0.00029,
+      "seconds": 2.352,
+      "cost_usd": 0.00018,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -184,8 +184,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.077,
-      "cost_usd": 0.00028,
+      "seconds": 1.642,
+      "cost_usd": 0.00014,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -199,8 +199,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.466,
-      "cost_usd": 0.00024,
+      "seconds": 1.696,
+      "cost_usd": 0.00014,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -216,8 +216,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.069,
-      "cost_usd": 0.00073,
+      "seconds": 2.109,
+      "cost_usd": 0.00052,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -231,8 +231,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.715,
-      "cost_usd": 0.00065,
+      "seconds": 1.953,
+      "cost_usd": 0.00048,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -246,8 +246,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.914,
-      "cost_usd": 0.00092,
+      "seconds": 2.035,
+      "cost_usd": 0.0005,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -263,8 +263,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.683,
-      "cost_usd": 0.0002,
+      "seconds": 2.114,
+      "cost_usd": 0.00017,
       "status_message": "2 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -278,8 +278,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 2.494,
-      "cost_usd": 0.00019,
+      "seconds": 2.273,
+      "cost_usd": 0.00018,
       "status_message": "3 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -293,8 +293,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.417,
-      "cost_usd": 0.00024,
+      "seconds": 3.264,
+      "cost_usd": 0.00023,
       "status_message": "0 pages audited, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -310,8 +310,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.174,
-      "cost_usd": 0.00098,
+      "seconds": 4.121,
+      "cost_usd": 0.00097,
       "status_message": "1 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -325,8 +325,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.591,
-      "cost_usd": 0.00107,
+      "seconds": 3.582,
+      "cost_usd": 0.00085,
       "status_message": "2 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -340,8 +340,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 14.119,
-      "cost_usd": 5e-05,
+      "seconds": 1.436,
+      "cost_usd": 0.00037,
       "status_message": "0 pages with text, 1 without text or failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -357,8 +357,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.674,
-      "cost_usd": 0.00035,
+      "seconds": 1.844,
+      "cost_usd": 0.00026,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -372,8 +372,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.62,
-      "cost_usd": 0.00026,
+      "seconds": 1.573,
+      "cost_usd": 0.00023,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -387,8 +387,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 2,
-      "seconds": 2.664,
-      "cost_usd": 0.00035,
+      "seconds": 1.409,
+      "cost_usd": 0.00021,
       "status_message": "0 requests answered (0 with a non-2xx status), 2 not sent or not answered (not charged).",
       "errors_detail": [
         "Connection failed (ConnectionError: DNS lookup failed for this-domain-does-not-exist-xyz.com (Name or service not known)); not charged.",
@@ -405,8 +405,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.034,
-      "cost_usd": 0.00072,
+      "seconds": 1.889,
+      "cost_usd": 0.00047,
       "status_message": "2 files stored (0.0 MB), 0 skipped or failed (not charged). ZIP with 2 files: key files.zip.",
       "errors_detail": [],
       "sample": {
@@ -420,8 +420,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.063,
-      "cost_usd": 0.00073,
+      "seconds": 1.792,
+      "cost_usd": 0.00045,
       "status_message": "1 files stored (3.9 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -435,8 +435,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 5,
-      "seconds": 2.569,
-      "cost_usd": 0.00062,
+      "seconds": 1.657,
+      "cost_usd": 0.00042,
       "status_message": "0 files stored (0.0 MB), 5 skipped or failed (not charged).",
       "errors_detail": [
         "Same URL already downloaded in this run; not charged.",
@@ -454,8 +454,8 @@
       "status": "SUCCEEDED",
       "items": 4,
       "errors": 0,
-      "seconds": 3.133,
-      "cost_usd": 0.00031,
+      "seconds": 1.902,
+      "cost_usd": 0.00048,
       "status_message": "4 files stored (0.1 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -465,7 +465,47 @@
     },
     {
       "actor": "domain-availability-checker",
-      "status": "NOT_DEPLOYED"
+      "case": 1,
+      "status": "SUCCEEDED",
+      "items": 2,
+      "errors": 0,
+      "seconds": 2.973,
+      "cost_usd": 0.00022,
+      "status_message": "0 available, 2 registered, 0 unknown (free), 0 invalid (free).",
+      "errors_detail": [],
+      "sample": {
+        "error": null
+      }
+    },
+    {
+      "actor": "domain-availability-checker",
+      "case": 2,
+      "status": "SUCCEEDED",
+      "items": 2,
+      "errors": 0,
+      "seconds": 2.697,
+      "cost_usd": 0.0002,
+      "status_message": "2 available, 0 registered, 0 unknown (free), 0 invalid (free).",
+      "errors_detail": [],
+      "sample": {
+        "error": null
+      }
+    },
+    {
+      "actor": "domain-availability-checker",
+      "case": 3,
+      "status": "SUCCEEDED",
+      "items": 2,
+      "errors": 1,
+      "seconds": 2.723,
+      "cost_usd": 0.0002,
+      "status_message": "0 available, 1 registered, 0 unknown (free), 1 invalid (free).",
+      "errors_detail": [
+        "Invalid domain: not_a_domain"
+      ],
+      "sample": {
+        "error": "Invalid domain: not_a_domain"
+      }
     }
   ]
 }
