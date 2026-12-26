@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-25T17:57:25+00:00",
-  "total_cost_usd": 0.0169,
+  "ran_at": "2026-12-26T10:56:23+00:00",
+  "total_cost_usd": 0.0115,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 18.545,
+      "seconds": 20.753,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/zdGaSGCjYcA0s2odN/records/example-com-327c3fda87.png?signature=1AcRgOXMFDyYs5tI6mZlU"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/sNMFJKFXcSqTOSdlS/records/example-com-327c3fda87.png?signature=1HFwHjxqtm9sNh0QZ0Vhr"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 18.628,
+      "seconds": 21.493,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/kf52hR1xHs8mYTTsz/records/example-com-327c3fda87.png?signature=1uvxrHnaEDGnWKZWrfh7g"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/5mYMBK5KoahbaDkz3/records/example-com-327c3fda87.png?signature=mIlFjLeoiqxrDivHbgl2"
       }
     },
     {
@@ -40,14 +40,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 19.518,
-      "cost_usd": 0.00441,
+      "seconds": 18.863,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/oqeE7TcPDIJWSLa1C/records/apify-com-7c0cb88185.jpeg?signature=1dwWLZd2QN6bobMJHWguA"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/V5IQfZQBNNo4G6LDP/records/apify-com-7c0cb88185.jpeg?signature=QZAnRyJu7MyVquVQvIlV"
       }
     },
     {
@@ -56,8 +56,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 2.542,
-      "cost_usd": 0.00065,
+      "seconds": 2.689,
+      "cost_usd": 0.00066,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -74,8 +74,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.516,
-      "cost_usd": 0.00026,
+      "seconds": 3.7,
+      "cost_usd": 0.00031,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -89,8 +89,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.309,
-      "cost_usd": 0.00023,
+      "seconds": 3.928,
+      "cost_usd": 0.00027,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -104,8 +104,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.283,
-      "cost_usd": 0.00023,
+      "seconds": 3.39,
+      "cost_usd": 0.00024,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -121,14 +121,14 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 3.004,
-      "cost_usd": 0.00022,
+      "seconds": 3.567,
+      "cost_usd": 0.00025,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "Show HN: Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
-        "url": "https://github.com/ErikHellman/kiri/",
-        "published": "2026-12-25T17:15:56+00:00"
+        "title": "SonicBoom-v0.2.0, Vulkan and compacted SBoM",
+        "url": "https://hardenedvault.com/articles/sonicboom-v0-2-0",
+        "published": "2026-12-26T07:02:46+00:00"
       }
     },
     {
@@ -137,8 +137,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 2.907,
-      "cost_usd": 0.00021,
+      "seconds": 2.638,
+      "cost_usd": 0.0002,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -153,14 +153,14 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 2.876,
-      "cost_usd": 0.00021,
+      "seconds": 3.371,
+      "cost_usd": 0.00024,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
-        "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
-        "published": "2026-12-25T05:05:00+00:00"
+        "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+        "published": "2026-12-26T05:05:00+00:00"
       }
     },
     {
@@ -169,8 +169,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.707,
-      "cost_usd": 0.00026,
+      "seconds": 4.345,
+      "cost_usd": 0.00029,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -184,8 +184,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.048,
-      "cost_usd": 0.00022,
+      "seconds": 4.077,
+      "cost_usd": 0.00028,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -199,8 +199,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.404,
-      "cost_usd": 0.00014,
+      "seconds": 3.466,
+      "cost_usd": 0.00024,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -216,8 +216,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.081,
-      "cost_usd": 0.00074,
+      "seconds": 3.069,
+      "cost_usd": 0.00073,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -231,8 +231,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.799,
-      "cost_usd": 0.00067,
+      "seconds": 2.715,
+      "cost_usd": 0.00065,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -246,8 +246,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.056,
-      "cost_usd": 0.00073,
+      "seconds": 3.914,
+      "cost_usd": 0.00092,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -263,8 +263,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.197,
-      "cost_usd": 0.00023,
+      "seconds": 2.683,
+      "cost_usd": 0.0002,
       "status_message": "2 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -278,8 +278,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 3.44,
-      "cost_usd": 0.00024,
+      "seconds": 2.494,
+      "cost_usd": 0.00019,
       "status_message": "3 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -293,7 +293,7 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.477,
+      "seconds": 3.417,
       "cost_usd": 0.00024,
       "status_message": "0 pages audited, 1 failed (not charged).",
       "errors_detail": [
@@ -310,8 +310,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 4.216,
-      "cost_usd": 0.00099,
+      "seconds": 4.174,
+      "cost_usd": 0.00098,
       "status_message": "1 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -325,8 +325,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.82,
-      "cost_usd": 0.0009,
+      "seconds": 4.591,
+      "cost_usd": 0.00107,
       "status_message": "2 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -340,8 +340,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.376,
-      "cost_usd": 0.0008,
+      "seconds": 14.119,
+      "cost_usd": 5e-05,
       "status_message": "0 pages with text, 1 without text or failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -357,7 +357,7 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.651,
+      "seconds": 2.674,
       "cost_usd": 0.00035,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
@@ -372,8 +372,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.925,
-      "cost_usd": 0.00018,
+      "seconds": 3.62,
+      "cost_usd": 0.00026,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -387,8 +387,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 2,
-      "seconds": 2.894,
-      "cost_usd": 0.00037,
+      "seconds": 2.664,
+      "cost_usd": 0.00035,
       "status_message": "0 requests answered (0 with a non-2xx status), 2 not sent or not answered (not charged).",
       "errors_detail": [
         "Connection failed (ConnectionError: DNS lookup failed for this-domain-does-not-exist-xyz.com (Name or service not known)); not charged.",
@@ -405,12 +405,12 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.923,
-      "cost_usd": 0.00092,
+      "seconds": 3.034,
+      "cost_usd": 0.00072,
       "status_message": "2 files stored (0.0 MB), 0 skipped or failed (not charged). ZIP with 2 files: key files.zip.",
       "errors_detail": [],
       "sample": {
-        "url": "https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif",
+        "url": "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf",
         "error": null
       }
     },
@@ -420,8 +420,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.089,
-      "cost_usd": 0.00074,
+      "seconds": 3.063,
+      "cost_usd": 0.00073,
       "status_message": "1 files stored (3.9 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -435,8 +435,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 5,
-      "seconds": 3.025,
-      "cost_usd": 0.00072,
+      "seconds": 2.569,
+      "cost_usd": 0.00062,
       "status_message": "0 files stored (0.0 MB), 5 skipped or failed (not charged).",
       "errors_detail": [
         "Same URL already downloaded in this run; not charged.",
@@ -454,14 +454,18 @@
       "status": "SUCCEEDED",
       "items": 4,
       "errors": 0,
-      "seconds": 3.533,
-      "cost_usd": 0.00091,
+      "seconds": 3.133,
+      "cost_usd": 0.00031,
       "status_message": "4 files stored (0.1 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://pypi.org/static/images/og-card.00947198.webp",
+        "url": "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf",
         "error": null
       }
+    },
+    {
+      "actor": "domain-availability-checker",
+      "status": "NOT_DEPLOYED"
     }
   ]
 }
