@@ -1,0 +1,37 @@
+{
+  "name": "domain-availability-checker",
+  "title": "Bulk Domain Availability Checker - RDAP & DNS",
+  "description": "Check thousands of domains in bulk: available or registered, with registrar, creation and expiry dates, days to expiry, status and nameservers from official registry RDAP, plus DNS for endings without RDAP. $0.0004 per domain answered; unknown and invalid rows are free.",
+  "status": "pronto para publicar",
+  "conflict_of_interest": false,
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 26/12/2026), Actors de disponibilidade de domínio: ucchiii/domain-availability-checker 19 → 23 → 34 → 35 → 49 → 60 → 62 usuários/30d (28 nos últimos 7 dias; US$ 0,0005 por domínio respondido, desconhecidos grátis), automation-lab/domain-availability-checker 84 → 91 → 77 (US$ 0,002; 163 em 90 dias), pvalyou/website-liveness-check 27 → 34 (US$ 0,001, inclui WHOIS). Os 2 específicos somam 103 em 10/12 e 139 em 26/12 (+35% em 16 dias), crescimento sustentado e sem nenhuma avaliação no nicho.",
+  "data_source": {
+    "url": "Servidores RDAP oficiais dos registros, pela lista da IANA (https://data.iana.org/rdap/dns.json); DNS público só para terminações sem RDAP",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "https://www.rfc-editor.org/rfc/rfc9224",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "domain-checked",
+    "price_usd": 0.0004,
+    "typical_run": {
+      "results": 100,
+      "price_per_result": 0.0004,
+      "start_fee": 0.0,
+      "memory_gb": 0.25,
+      "seconds": 30,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.0
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  },
+  "notes": "RDAP é o protocolo público que a ICANN exige dos registros (RFC 9082/9083) e substitui o WHOIS; consultas automatizadas são o uso previsto, com limite de taxa: no máximo 4 consultas simultâneas por registro e novas tentativas respeitando Retry-After. Só o registrador (empresa) sai das entidades; titular, contatos administrativos e técnicos são descartados. Cobra por domínio respondido (disponível, registrado ou provavelmente disponível); desconhecido e inválido grátis. Margem 78% em 100 domínios; execução de 1 domínio ainda dá lucro (27%). Sem conta, chave, proxy ou navegador."
+}

@@ -1,0 +1,41 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-availability-checker",
+  "title": "Bulk Domain Availability Checker - RDAP & DNS",
+  "description": "Check thousands of domains in bulk: available or registered, with registrar, creation and expiry dates, days to expiry, status and nameservers from the official registry RDAP, plus DNS for endings without RDAP. $0.0004 per domain answered; unknown and invalid rows are free.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "domain",
+              "availability",
+              "registrar",
+              "createdAt",
+              "expiresAt",
+              "daysToExpiry",
+              "source",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

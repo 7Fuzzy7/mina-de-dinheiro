@@ -1,0 +1,68 @@
+{
+  "title": "Bulk Domain Availability Checker input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Domains to check, one per line (example.com). URLs and 'www.' are cleaned up automatically, duplicates are removed and invalid lines are listed for free.",
+      "prefill": [
+        "google.com",
+        "this-name-is-surely-free-4821.com"
+      ]
+    },
+    "names": {
+      "title": "Names to try across endings",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional: names without an ending (for example acme). Each name is checked with every ending in 'Endings'.",
+      "default": []
+    },
+    "tlds": {
+      "title": "Endings (TLDs)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Endings used with 'Names', without the dot (com, io, ai, co.uk...). Empty uses com, net, org, io, ai, co, app and dev.",
+      "default": []
+    },
+    "onlyAvailable": {
+      "title": "Only save available domains",
+      "type": "boolean",
+      "default": false,
+      "description": "Save (and pay for) only domains that are available or likely available. Registered domains are skipped for free."
+    },
+    "dnsFallback": {
+      "title": "DNS check for endings without RDAP",
+      "type": "boolean",
+      "default": true,
+      "description": "For endings whose registry has no RDAP server, look up DNS nameservers instead: no records means 'likely_available'. Turn off to mark those rows as unknown (free)."
+    },
+    "maxResults": {
+      "title": "Max domains",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 100000,
+      "description": "Maximum number of domains to check in this run. You are charged only for domains answered (available, registered or likely available)."
+    },
+    "maxConcurrency": {
+      "title": "Parallel lookups",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "description": "How many domains are checked at the same time. At most 4 go to the same registry at once, to respect registry rate limits."
+    },
+    "requestTimeoutSecs": {
+      "title": "Timeout per lookup (seconds)",
+      "type": "integer",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 60,
+      "description": "Time limit for each registry answer. Lookups that time out after retries are marked unknown and not charged."
+    }
+  },
+  "required": []
+}
