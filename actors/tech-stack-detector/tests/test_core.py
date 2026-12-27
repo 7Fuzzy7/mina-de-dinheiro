@@ -218,3 +218,104 @@ def test_input_schema_categories_match_signatures():
     schema = json.loads((pathlib.Path(__file__).parent.parent / ".actor" / "input_schema.json").read_text())
     enum = schema["properties"]["categories"]["items"]["enum"]
     assert sorted(enum) == sorted({s["category"] for s in SIGNATURES.values()})
+
+
+# ------------------------------------------------------------ e-mail via DNS (MX e SPF)
+
+from src.core import email_domain, email_provider, lookup_email_dns, spf_mechanisms  # noqa: E402
+
+
+def test_spf_mechanisms_reads_include_and_redirect_only_from_spf():
+    txt = ['"v=spf1 include:_spf.google.com include:SendGrid.net ~include:mail.zendesk.com -all"',
+           "google-site-verification=abc", "v=spf1 redirect=_spf.example.net"]
+    assert spf_mechanisms(txt) == ["_spf.google.com", "sendgrid.net", "mail.zendesk.com", "_spf.example.net"]
+    assert spf_mechanisms(["hello world"]) == [] and spf_mechanisms(None) == []
+
+
+def test_email_domain_strips_www_only():
+    assert email_domain("https://www.acme.com/pricing") == "acme.com"
+    assert email_domain("https://shop.acme.com") == "shop.acme.com"
+    assert email_domain("https://www.com") == "www.com"
+
+
+def test_email_provider_by_mx_then_spf_behind_gateway():
+    assert email_provider(["aspmx.l.google.com.", "alt1.aspmx.l.google.com"], []) == \
+        {"provider": "Google Workspace", "source": "mx", "security": None}
+    behind = email_provider(["us-smtp-inbound-1.mimecast.com"], ["spf.protection.outlook.com"])
+    assert behind == {"provider": "Microsoft 365", "source": "spf", "security": "Mimecast"}
+    assert email_provider([], [])["provider"] is None
+
+
+def test_detect_email_techs_from_dns_with_high_confidence():
+    t = names(detect({}, [], "<html></html>", mx_hosts=["acme-com.mail.protection.outlook.com"],
+                     spf_includes=["spf.protection.outlook.com", "sendgrid.net", "amazonses.com",
+                                   "servers.mcsv.net", "1234.hubspotemail.net"]))
+    assert {"Microsoft 365", "SendGrid", "Amazon SES", "Mailchimp", "HubSpot"} <= set(t)
+    assert t["Microsoft 365"]["confidence"] == "high" and len(t["Microsoft 365"]["evidence"]) == 2
+    assert t["SendGrid"]["category"] == "Email delivery"
+
+
+def test_dns_patterns_do_not_cross_match():
+    t = names(detect({}, [], "", mx_hosts=["mx.notgoogle.com.evil.org", "mail.example.com"],
+                     spf_includes=["google.com.example.net"]))
+    assert t == {}
+
+
+def test_build_record_email_block_and_category_filter():
+    dns = {"domain": "acme.com", "mx": ["aspmx.l.google.com"], "txt": ["v=spf1 include:mailgun.org ~all"], "error": None}
+    rec = build_record("https://acme.com", "https://www.acme.com/", 200, {}, [], "<html></html>",
+                       categories={"Email hosting"}, dns=dns)
+    assert rec["emailProvider"] == "Google Workspace"
+    assert rec["email"] == {"domain": "acme.com", "checked": True, "provider": "Google Workspace",
+                            "providerSource": "mx", "security": None,
+                            "mxRecords": ["aspmx.l.google.com"], "spfIncludes": ["mailgun.org"]}
+    assert rec["technologyNames"] == ["Google Workspace"]  # Mailgun filtrado pela categoria
+
+
+def test_build_record_without_dns_has_no_email_fields():
+    rec = build_record("https://ex.com", "https://ex.com", 200, {}, [], "<html></html>")
+    assert "email" not in rec and "emailProvider" not in rec
+
+
+def test_lookup_email_dns_errors_and_timeouts_are_soft():
+    async def resolve(name, rtype):
+        if rtype == "MX":
+            raise RuntimeError("SERVFAIL")
+        await asyncio.sleep(5)
+
+    out = asyncio.run(lookup_email_dns("acme.com", resolve, timeout=0.05))
+    assert out["mx"] == [] and out["txt"] == []
+    assert out["error"] == "DNS lookup failed: MX RuntimeError, TXT timeout"
+    assert asyncio.run(lookup_email_dns("localhost", resolve))["error"] == "No domain name to look up."
+
+
+def test_fetch_records_with_dns_and_toggle_off():
+    pages = {"https://acme.com": Resp("https://www.acme.com/", 200, "<html></html>")}
+    asked = []
+
+    async def resolve(name, rtype):
+        asked.append((name, rtype))
+        return {"MX": ["mx01.mail.icloud.com"], "TXT": ["v=spf1 include:icloud.com ~all"]}[rtype]
+
+    async def go(params):
+        return [r async for r in fetch_records(params, FakeClient(pages), log=lambda *_: None, resolve=resolve)]
+
+    rec = asyncio.run(go(validate_input({"startUrls": ["acme.com"]})))[0]
+    assert asked == [("acme.com", "MX"), ("acme.com", "TXT")]
+    assert rec["emailProvider"] == "iCloud Mail" and rec["email"]["checked"] is True
+    off = asyncio.run(go(validate_input({"startUrls": ["acme.com"], "checkEmailDns": False})))[0]
+    assert "email" not in off and len(asked) == 2
+
+
+def test_failed_site_skips_dns():
+    asked = []
+
+    async def resolve(name, rtype):
+        asked.append(name)
+        return []
+
+    async def go():
+        params = validate_input({"startUrls": ["gone.com"]})
+        return [r async for r in fetch_records(params, FakeClient({}), log=lambda *_: None, resolve=resolve)]
+
+    assert "error" in asyncio.run(go())[0] and asked == []

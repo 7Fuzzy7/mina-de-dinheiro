@@ -18,6 +18,7 @@
   "tech-stack-detector": [
     {"startUrls": ["wordpress.org", "https://vercel.com"], "maxResults": 2},
     {"startUrls": ["pypi.org"], "categories": ["CDN", "Hosting"], "includeEvidence": false, "maxResults": 1},
+    {"startUrls": ["github.com", "apify.com"], "categories": ["Email hosting", "Email security", "Email delivery"], "includeEvidence": false, "maxResults": 2},
     {"startUrls": ["https://this-domain-does-not-exist-xyz.com"], "maxResults": 1}
   ],
   "pdf-text-extractor": [

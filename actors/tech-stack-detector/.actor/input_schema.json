@@ -40,7 +40,10 @@
           "Database",
           "Documentation",
           "Ecommerce platform",
+          "Email delivery",
+          "Email hosting",
           "Email marketing",
+          "Email security",
           "Error monitoring",
           "Font",
           "Forms",
@@ -77,6 +80,12 @@
       "type": "boolean",
       "default": true,
       "description": "Add up to 3 short evidence strings per technology (the header, script URL or HTML snippet that matched), so every detection can be checked."
+    },
+    "checkEmailDns": {
+      "title": "Detect email provider (DNS)",
+      "type": "boolean",
+      "default": true,
+      "description": "Also read the domain's public MX and SPF (TXT) DNS records to report the email provider (Google Workspace, Microsoft 365, Zoho, Proton...), email security gateways (Mimecast, Proofpoint...) and sending services (SendGrid, Amazon SES, Mailgun, HubSpot...). Two DNS queries per site, same price. No email addresses are collected."
     },
     "maxConcurrency": {
       "title": "Parallel requests",

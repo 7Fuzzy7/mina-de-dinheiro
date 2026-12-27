@@ -1,12 +1,12 @@
 {
   "name": "tech-stack-detector",
   "title": "Tech Stack Detector - Bulk Website Technology Lookup",
-  "description": "Detect the technologies behind any website: CMS, frameworks, analytics, CDN, hosting, servers and more, with versions and evidence. Bulk domains, pay only per site analyzed.",
+  "description": "Detect the technologies behind any website: CMS, frameworks, analytics, CDN, hosting, servers, email provider (MX/SPF) and more, with versions and evidence. Bulk domains, pay only per site analyzed.",
   "status": "pronto para publicar",
   "conflict_of_interest": false,
-  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 13/12/2026), Actors de detecção de tecnologia: builtwith/builtwith-official-technology-scraper 149 usuários/30d (US$ 0,002), scrapemint/website-tech-stack-detector 54 (US$ 0,01 por tecnologia), automation-lab/tech-stack-detector 42 (US$ 0,002), apivault_labs/tech-stack-lookup 33 (US$ 0,003), misterkhan 15, oneary 14, benthepythondev 8, lofomachines 4: ~319 usuários em 8 Actors, estável nos 4 dias (1.519–1.543 no recorte amplo); só o líder tem mais de 3 avaliações. Busca ao vivo na Store em 26/12/2026: magicfingers/techstack-detector entrou no top 5.000 da coleta com 140 usuários/30d (424 no total, nota 4,31 em 2 avaliações), US$ 0,002 por site + US$ 0,00005 de início, com preço por plano (US$ 0,0018 SILVER, 0,0016 GOLD) e e-mail do domínio via DNS; builtwith oficial 144 → 161, automation-lab 50 (US$ 0,002 + US$ 0,035 de início). Nosso US$ 0,0015 sem início segue abaixo de todos em qualquer plano.",
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw, 10 a 13/12/2026), Actors de detecção de tecnologia: builtwith/builtwith-official-technology-scraper 149 usuários/30d (US$ 0,002), scrapemint/website-tech-stack-detector 54 (US$ 0,01 por tecnologia), automation-lab/tech-stack-detector 42 (US$ 0,002), apivault_labs/tech-stack-lookup 33 (US$ 0,003), misterkhan 15, oneary 14, benthepythondev 8, lofomachines 4: ~319 usuários em 8 Actors, estável nos 4 dias (1.519–1.543 no recorte amplo); só o líder tem mais de 3 avaliações. Busca ao vivo na Store em 26/12/2026: magicfingers/techstack-detector entrou no top 5.000 da coleta com 140 usuários/30d (424 no total, nota 4,31 em 2 avaliações), US$ 0,002 por site + US$ 0,00005 de início, com preço por plano (US$ 0,0018 SILVER, 0,0016 GOLD) e e-mail do domínio via DNS; builtwith oficial 144 → 161, automation-lab 50 (US$ 0,002 + US$ 0,035 de início). Nosso US$ 0,0015 sem início segue abaixo de todos em qualquer plano. Coleta de 27/12/2026 (data/raw): magicfingers/techstack-detector 140 → 141 usuários/30d (46 em 7 dias) e builtwith oficial 161 → 167 (83 em 7 dias), os 2 maiores do nicho em alta; magicfingers, automation-lab (50) e benthepythondev trazem o provedor de e-mail do domínio via DNS e o nosso não trazia. Adicionado em 27/12: provedor de e-mail (MX), filtro de segurança e serviços de envio (SPF), no mesmo preço.",
   "data_source": {
-    "url": "Página pública inicial de cada site informado pelo usuário (uma requisição HTTP por site)",
+    "url": "Página pública inicial de cada site informado pelo usuário (uma requisição HTTP por site) e os registros DNS públicos MX e TXT (SPF) do domínio",
     "official_or_open": true,
     "requires_login": false,
     "bypasses_blocking": false,
@@ -33,5 +33,5 @@
     "d30": null,
     "d60": null
   },
-  "notes": "Assinaturas escritas à mão (src/signatures.py), sem copiar bases de terceiros com licença restritiva. Sites com 4xx/5xx, timeout ou conteúdo não HTML não são cobrados. Sem proxy e sem navegador: sites que bloqueiam robôs aparecem com o erro."
+  "notes": "Assinaturas escritas à mão (src/signatures.py), sem copiar bases de terceiros com licença restritiva. Sites com 4xx/5xx, timeout ou conteúdo não HTML não são cobrados. Sem proxy e sem navegador: sites que bloqueiam robôs aparecem com o erro. E-mail via DNS (desde 27/12): 2 consultas DNS por site (MX e TXT), só nomes de servidores, nunca endereços; falha de DNS não derruba o site nem muda a cobrança."
 }

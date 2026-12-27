@@ -2,20 +2,24 @@
 
 Baixa a página de cada site uma vez (sem navegador, sem proxy) e compara
 cabeçalhos, cookies, metatags, scripts, links e HTML com as assinaturas de
-signatures.py. Não coleta e-mails, telefones nem qualquer dado pessoal.
+signatures.py. Opcionalmente lê os registros DNS públicos MX e TXT (SPF) do
+domínio para apontar o provedor de e-mail e os serviços de envio. Não coleta
+e-mails, telefones nem qualquer dado pessoal.
 """
 import asyncio
 import datetime as dt
 import re
 from html.parser import HTMLParser
-from typing import Any, AsyncIterator, Callable, Optional
+from typing import Any, AsyncIterator, Awaitable, Callable, Optional
 from urllib.parse import urlparse
 
 from .signatures import SIGNATURES
 
 MAX_HTML_BYTES = 3 * 1024 * 1024
 EVIDENCE_MAX = 120
-STRONG_SOURCES = {"header", "cookie", "meta", "script", "link"}
+STRONG_SOURCES = {"header", "cookie", "meta", "script", "link", "mx", "spf"}
+DNS_TIMEOUT_SECS = 8
+MAX_DNS_ITEMS = 20
 
 
 class InputError(ValueError):
@@ -67,6 +71,7 @@ def validate_input(raw: dict) -> dict:
         "requestTimeoutSecs": timeout,
         "categories": set(cats),
         "includeEvidence": bool(raw.get("includeEvidence", True)),
+        "checkEmailDns": bool(raw.get("checkEmailDns", True)),
     }
 
 
@@ -146,7 +151,50 @@ def _version(match) -> Optional[str]:
     return v or None
 
 
-def detect(headers: dict, cookies: list, html: str, page: Optional[dict] = None) -> list:
+def _host(value: str) -> str:
+    return str(value or "").strip().rstrip(".").lower()
+
+
+def spf_mechanisms(txt_records) -> list:
+    """Domínios citados em include:/redirect= do registro SPF (v=spf1)."""
+    out = []
+    for txt in txt_records or []:
+        txt = str(txt).strip().strip('"')
+        if not txt.lower().startswith("v=spf1"):
+            continue
+        for term in txt.split():
+            low = term.lower().lstrip("+?~-")
+            for prefix in ("include:", "redirect="):
+                if low.startswith(prefix) and _host(low[len(prefix):]) not in out:
+                    out.append(_host(low[len(prefix):]))
+    return out[:MAX_DNS_ITEMS]
+
+
+def email_domain(final_url: str) -> str:
+    host = _host(urlparse(final_url).hostname or "")
+    return host[4:] if host.startswith("www.") and host.count(".") >= 2 else host
+
+
+def _first_match(kind: str, values: list, category: str) -> Optional[str]:
+    for value in values:
+        for name, sig in SIGNATURES.items():
+            if sig["category"] == category and any(_rx(p).search(_host(value)) for p in sig.get(kind) or []):
+                return name
+    return None
+
+
+def email_provider(mx_hosts: list, spf_includes: list) -> dict:
+    """Provedor da caixa de entrada: o 1º MX que casa (ordem de preferência);
+    se o MX for um filtro (Mimecast, Proofpoint...) ou desconhecido, o SPF decide."""
+    by_mx = _first_match("mx", mx_hosts or [], "Email hosting")
+    by_spf = None if by_mx else _first_match("spf", spf_includes or [], "Email hosting")
+    security = _first_match("mx", mx_hosts or [], "Email security")
+    return {"provider": by_mx or by_spf, "source": "mx" if by_mx else ("spf" if by_spf else None),
+            "security": security}
+
+
+def detect(headers: dict, cookies: list, html: str, page: Optional[dict] = None,
+           mx_hosts=None, spf_includes=None) -> list:
     """Devolve as tecnologias encontradas, já com as implicações resolvidas."""
     headers = {k.lower(): str(v) for k, v in (headers or {}).items()}
     page = page or parse_page(html or "")
@@ -187,6 +235,12 @@ def detect(headers: dict, cookies: list, html: str, page: Optional[dict] = None)
             m = _rx(pattern).search(html or "")
             if m:
                 hit(name, "html", f"html …{m.group(0)}…", _version(m))
+        for kind, values in (("mx", mx_hosts or []), ("spf", spf_includes or [])):
+            for pattern in sig.get(kind) or []:
+                for value in values:
+                    if _rx(pattern).search(_host(value)):
+                        hit(name, kind, f"{kind} {_host(value)}")
+                        break
 
     # implicações (ex.: Next.js → React), em cadeia
     queue = list(found)
@@ -214,9 +268,12 @@ def detect(headers: dict, cookies: list, html: str, page: Optional[dict] = None)
 
 
 def build_record(url: str, final_url: str, status: int, headers: dict, cookies: list, html: str,
-                 categories=frozenset(), include_evidence=True) -> dict:
+                 categories=frozenset(), include_evidence=True, dns: Optional[dict] = None) -> dict:
     page = parse_page(html)
-    techs = detect(headers, cookies, html, page)
+    mx = (dns or {}).get("mx") or []
+    spf = spf_mechanisms((dns or {}).get("txt"))
+    techs = detect(headers, cookies, html, page, mx_hosts=mx, spf_includes=spf)
+    provider = email_provider(mx, spf)
     if categories:
         techs = [t for t in techs if t["category"] in categories]
     if not include_evidence:
@@ -225,7 +282,15 @@ def build_record(url: str, final_url: str, status: int, headers: dict, cookies: 
     by_cat: dict = {}
     for t in techs:
         by_cat.setdefault(t["category"], []).append(t["name"])
-    return {
+    email = None
+    if dns is not None:
+        email = {"domain": dns.get("domain"), "checked": dns.get("error") is None,
+                 "provider": provider["provider"], "providerSource": provider["source"],
+                 "security": provider["security"],
+                 "mxRecords": mx, "spfIncludes": spf}
+        if dns.get("error"):
+            email["error"] = dns["error"]
+    rec = {
         "url": url,
         "finalUrl": final_url,
         "domain": urlparse(final_url).hostname or "",
@@ -238,6 +303,10 @@ def build_record(url: str, final_url: str, status: int, headers: dict, cookies: 
         "technologies": techs,
         "checkedAt": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
     }
+    if email is not None:
+        rec["emailProvider"] = email["provider"]
+        rec["email"] = email
+    return rec
 
 
 def error_record(url: str, message: str, status: Optional[int] = None) -> dict:
@@ -255,7 +324,31 @@ def _set_cookies(resp) -> list:
     return [value] if value else []
 
 
-async def analyze_url(url: str, client: Any, params: dict) -> dict:
+async def lookup_email_dns(domain: str, resolve: Callable[[str, str], Awaitable[list]],
+                           timeout: float = DNS_TIMEOUT_SECS) -> dict:
+    """MX (ordenado por preferência) e TXT do domínio. Falha de DNS não derruba o site."""
+    out = {"domain": domain, "mx": [], "txt": [], "error": None}
+    if not domain or "." not in domain:
+        out["error"] = "No domain name to look up."
+        return out
+    errors = []
+    for rtype in ("MX", "TXT"):
+        try:
+            values = await asyncio.wait_for(resolve(domain, rtype), timeout)
+        except asyncio.TimeoutError:
+            errors.append(f"{rtype} timeout")
+            continue
+        except Exception as exc:  # SERVFAIL, rede
+            errors.append(f"{rtype} {type(exc).__name__}")
+            continue
+        values = list(values or [])[:MAX_DNS_ITEMS]
+        out["mx" if rtype == "MX" else "txt"] = [_host(v) for v in values] if rtype == "MX" else values
+    if errors:
+        out["error"] = "DNS lookup failed: " + ", ".join(errors)
+    return out
+
+
+async def analyze_url(url: str, client: Any, params: dict, resolve=None) -> dict:
     try:
         resp = await asyncio.wait_for(client.get(url, follow_redirects=True), params["requestTimeoutSecs"])
     except asyncio.TimeoutError:
@@ -270,11 +363,15 @@ async def analyze_url(url: str, client: Any, params: dict) -> dict:
         return error_record(url, f"The URL is not an HTML page ({ctype}); not charged.", status)
     html = resp.content[:MAX_HTML_BYTES].decode(getattr(resp, "encoding", None) or "utf-8", errors="replace")
     headers = {k: v for k, v in resp.headers.items()}
-    return build_record(url, str(getattr(resp, "url", url)), status, headers, _set_cookies(resp), html,
-                        params["categories"], params["includeEvidence"])
+    final_url = str(getattr(resp, "url", url))
+    dns = None
+    if resolve is not None and params.get("checkEmailDns", True):
+        dns = await lookup_email_dns(email_domain(final_url), resolve)
+    return build_record(url, final_url, status, headers, _set_cookies(resp), html,
+                        params["categories"], params["includeEvidence"], dns=dns)
 
 
-async def fetch_records(params: dict, client: Any, log: Callable = print) -> AsyncIterator[dict]:
+async def fetch_records(params: dict, client: Any, log: Callable = print, resolve=None) -> AsyncIterator[dict]:
     """Analisa os sites em paralelo e devolve um registro por site, na ordem de conclusão."""
     urls = params["startUrls"][: params["maxResults"]]
     if len(params["startUrls"]) > len(urls):
@@ -283,7 +380,7 @@ async def fetch_records(params: dict, client: Any, log: Callable = print) -> Asy
 
     async def one(u):
         async with sem:
-            return await analyze_url(u, client, params)
+            return await analyze_url(u, client, params, resolve)
 
     tasks = [asyncio.ensure_future(one(u)) for u in urls]
     try:
