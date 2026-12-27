@@ -61,9 +61,14 @@ One row per site. Example (shortened):
   "statusCode": 200,
   "title": "Example Blog",
   "language": "en-US",
-  "technologyCount": 9,
-  "technologyNames": ["WordPress", "Elementor", "Yoast SEO", "PHP", "MySQL", "Nginx", "Cloudflare", "Google Analytics", "jQuery"],
-  "technologiesByCategory": { "CMS": ["WordPress"], "Web server": ["Nginx"], "CDN": ["Cloudflare"], "Email hosting": ["Google Workspace"] },
+  "technologyCount": 11,
+  "technologyNames": ["WordPress", "Elementor", "Yoast SEO", "PHP", "MySQL", "Nginx", "Cloudflare", "Google Analytics", "jQuery", "Google Workspace", "SendGrid"],
+  "technologiesByCategory": {
+    "CMS": ["WordPress"], "Page builder": ["Elementor"], "SEO": ["Yoast SEO"],
+    "Programming language": ["PHP"], "Database": ["MySQL"], "Web server": ["Nginx"], "CDN": ["Cloudflare"],
+    "Analytics": ["Google Analytics"], "JavaScript library": ["jQuery"],
+    "Email hosting": ["Google Workspace"], "Email delivery": ["SendGrid"]
+  },
   "technologies": [
     {
       "name": "WordPress",
