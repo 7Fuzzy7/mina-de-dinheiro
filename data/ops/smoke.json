@@ -1,6 +1,6 @@
 {
-  "ran_at": "2026-12-27T10:55:59+00:00",
-  "total_cost_usd": 0.0155,
+  "ran_at": "2026-12-27T10:58:16+00:00",
+  "total_cost_usd": 0.0106,
   "results": [
     {
       "actor": "website-screenshot",
@@ -8,14 +8,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 20.131,
+      "seconds": 16.946,
       "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/o0Udhg47mb4oDXOQt/records/example-com-327c3fda87.png?signature=Y1kxXJMKeTWrZpbROWzN"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/mKG3aThSiWIODEUmG/records/example-com-327c3fda87.png?signature=vpBmEw19Y3FJlZC5P0j6"
       }
     },
     {
@@ -24,14 +24,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 5.5,
-      "cost_usd": 0.00128,
+      "seconds": 18.555,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://example.com",
         "title": "Example Domain",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/mkXLZrx4vnKMnVfCb/records/example-com-327c3fda87.png?signature=1bRxusqro92HzxhRqdi6G"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/PBVbgWJAANClyBske/records/example-com-327c3fda87.png?signature=vUzw4biEGGMsgoGUk7GT"
       }
     },
     {
@@ -40,14 +40,14 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 17.928,
-      "cost_usd": 5e-05,
+      "seconds": 2.7,
+      "cost_usd": 0.00068,
       "status_message": "1 capturas, 0 falhas (falhas não são cobradas).",
       "errors_detail": [],
       "sample": {
         "url": "https://apify.com",
         "title": "Apify: Marketplace of ready-to-run tools for AI",
-        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/y8WKHVQq7a8CMnMiK/records/apify-com-7c0cb88185.jpeg?signature=1M3n9s8qT0tjG972wlVKQ"
+        "screenshotUrl": "https://api.apify.com/v2/key-value-stores/9frHcxpQZF6j9dgUA/records/apify-com-7c0cb88185.jpeg?signature=1voNZvDxfN2DUVyTmITzv"
       }
     },
     {
@@ -56,8 +56,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 2.801,
-      "cost_usd": 0.00068,
+      "seconds": 2.298,
+      "cost_usd": 5e-05,
       "status_message": "1 capturas, 1 falhas (falhas não são cobradas).",
       "errors_detail": [
         "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://this-domain-does-not-exist-xyz.com/"
@@ -74,8 +74,8 @@
       "status": "SUCCEEDED",
       "items": 20,
       "errors": 0,
-      "seconds": 3.76,
-      "cost_usd": 0.00026,
+      "seconds": 2.039,
+      "cost_usd": 0.00016,
       "status_message": "20 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -89,8 +89,8 @@
       "status": "SUCCEEDED",
       "items": 15,
       "errors": 0,
-      "seconds": 3.216,
-      "cost_usd": 0.00023,
+      "seconds": 1.933,
+      "cost_usd": 0.00016,
       "status_message": "15 URLs extraídas.",
       "errors_detail": [],
       "sample": {
@@ -104,8 +104,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.018,
-      "cost_usd": 0.00022,
+      "seconds": 1.402,
+      "cost_usd": 0.00013,
       "status_message": "0 URLs extraídas.",
       "errors_detail": [
         "no_sitemap_found"
@@ -121,8 +121,8 @@
       "status": "SUCCEEDED",
       "items": 10,
       "errors": 0,
-      "seconds": 5.774,
-      "cost_usd": 0.00014,
+      "seconds": 3.001,
+      "cost_usd": 0.00022,
       "status_message": "10 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -137,8 +137,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.094,
-      "cost_usd": 0.00022,
+      "seconds": 2.342,
+      "cost_usd": 0.00018,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -153,8 +153,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 0,
-      "seconds": 3.318,
-      "cost_usd": 0.00023,
+      "seconds": 1.83,
+      "cost_usd": 0.00015,
       "status_message": "5 itens lidos.",
       "errors_detail": [],
       "sample": {
@@ -169,8 +169,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.985,
-      "cost_usd": 0.00028,
+      "seconds": 4.87,
+      "cost_usd": 0.00032,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -185,8 +185,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.909,
-      "cost_usd": 0.00021,
+      "seconds": 1.544,
+      "cost_usd": 0.00014,
       "status_message": "1 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -201,8 +201,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.424,
-      "cost_usd": 0.00024,
+      "seconds": 3.385,
+      "cost_usd": 0.00025,
       "status_message": "2 sites analyzed, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -217,8 +217,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.566,
-      "cost_usd": 0.00019,
+      "seconds": 1.793,
+      "cost_usd": 0.00015,
       "status_message": "0 sites analyzed, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -234,8 +234,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.928,
-      "cost_usd": 0.0007,
+      "seconds": 2.693,
+      "cost_usd": 0.00065,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -249,8 +249,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 2.657,
-      "cost_usd": 0.00064,
+      "seconds": 2.856,
+      "cost_usd": 0.00069,
       "status_message": "1 PDFs extracted, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -264,8 +264,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 2.694,
-      "cost_usd": 0.00065,
+      "seconds": 2.575,
+      "cost_usd": 0.00062,
       "status_message": "0 PDFs extracted, 1 failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -281,13 +281,13 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.79,
-      "cost_usd": 0.00021,
+      "seconds": 2.097,
+      "cost_usd": 0.00017,
       "status_message": "2 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://pypi.org/",
-        "title": "PyPI · The Python Package Index"
+        "url": "https://www.python.org/",
+        "title": "Welcome to Python.org"
       }
     },
     {
@@ -296,8 +296,8 @@
       "status": "SUCCEEDED",
       "items": 3,
       "errors": 0,
-      "seconds": 5.047,
-      "cost_usd": 0.00033,
+      "seconds": 2.337,
+      "cost_usd": 0.00018,
       "status_message": "3 pages audited, 0 failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -311,8 +311,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 3.077,
-      "cost_usd": 0.00022,
+      "seconds": 2.068,
+      "cost_usd": 0.00017,
       "status_message": "0 pages audited, 1 failed (not charged).",
       "errors_detail": [
         "Connection failed (ConnectError: [Errno -2] Name or service not known); not charged."
@@ -328,8 +328,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.979,
-      "cost_usd": 0.00093,
+      "seconds": 4.649,
+      "cost_usd": 0.00109,
       "status_message": "1 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -343,8 +343,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 4.826,
-      "cost_usd": 0.00112,
+      "seconds": 3.095,
+      "cost_usd": 0.00074,
       "status_message": "2 pages with text, 0 without text or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -358,8 +358,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 1,
-      "seconds": 4.226,
-      "cost_usd": 0.00099,
+      "seconds": 1.532,
+      "cost_usd": 0.00039,
       "status_message": "0 pages with text, 1 without text or failed (not charged).",
       "errors_detail": [
         "Download failed: ConnectError."
@@ -375,8 +375,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.653,
-      "cost_usd": 0.00046,
+      "seconds": 1.632,
+      "cost_usd": 0.00023,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -390,8 +390,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.701,
-      "cost_usd": 0.00046,
+      "seconds": 1.841,
+      "cost_usd": 0.00025,
       "status_message": "2 requests answered (0 with a non-2xx status), 0 not sent or not answered (not charged).",
       "errors_detail": [],
       "sample": {
@@ -405,8 +405,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 2,
-      "seconds": 2.798,
-      "cost_usd": 0.00036,
+      "seconds": 2.165,
+      "cost_usd": 0.00029,
       "status_message": "0 requests answered (0 with a non-2xx status), 2 not sent or not answered (not charged).",
       "errors_detail": [
         "Connection failed (ConnectionError: DNS lookup failed for this-domain-does-not-exist-xyz.com (Name or service not known)); not charged.",
@@ -423,8 +423,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 3.064,
-      "cost_usd": 0.00073,
+      "seconds": 1.975,
+      "cost_usd": 0.00049,
       "status_message": "2 files stored (0.0 MB), 0 skipped or failed (not charged). ZIP with 2 files: key files.zip.",
       "errors_detail": [],
       "sample": {
@@ -438,8 +438,8 @@
       "status": "SUCCEEDED",
       "items": 1,
       "errors": 0,
-      "seconds": 3.478,
-      "cost_usd": 0.00116,
+      "seconds": 2.012,
+      "cost_usd": 0.0005,
       "status_message": "1 files stored (3.9 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
       "sample": {
@@ -453,8 +453,8 @@
       "status": "SUCCEEDED",
       "items": 5,
       "errors": 5,
-      "seconds": 3.035,
-      "cost_usd": 0.00072,
+      "seconds": 1.68,
+      "cost_usd": 0.00042,
       "status_message": "0 files stored (0.0 MB), 5 skipped or failed (not charged).",
       "errors_detail": [
         "Same URL already downloaded in this run; not charged.",
@@ -472,12 +472,12 @@
       "status": "SUCCEEDED",
       "items": 4,
       "errors": 0,
-      "seconds": 3.418,
-      "cost_usd": 0.00082,
+      "seconds": 2.238,
+      "cost_usd": 0.00055,
       "status_message": "4 files stored (0.1 MB), 0 skipped or failed (not charged).",
       "errors_detail": [],
       "sample": {
-        "url": "https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf",
+        "url": "https://pypi.org/static/images/og-card.00947198.webp",
         "error": null
       }
     },
@@ -487,8 +487,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.679,
-      "cost_usd": 0.0002,
+      "seconds": 2.074,
+      "cost_usd": 0.00018,
       "status_message": "0 available, 2 registered, 0 unknown (free), 0 invalid (free).",
       "errors_detail": [],
       "sample": {
@@ -501,8 +501,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 0,
-      "seconds": 2.789,
-      "cost_usd": 0.00021,
+      "seconds": 1.764,
+      "cost_usd": 0.00015,
       "status_message": "2 available, 0 registered, 0 unknown (free), 0 invalid (free).",
       "errors_detail": [],
       "sample": {
@@ -515,8 +515,8 @@
       "status": "SUCCEEDED",
       "items": 2,
       "errors": 1,
-      "seconds": 3.165,
-      "cost_usd": 0.00023,
+      "seconds": 2.227,
+      "cost_usd": 0.00018,
       "status_message": "0 available, 1 registered, 0 unknown (free), 1 invalid (free).",
       "errors_detail": [
         "Invalid domain: not_a_domain"
