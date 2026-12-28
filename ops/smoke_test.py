@@ -7,12 +7,31 @@ import datetime as dt
 import json
 import pathlib
 import sys
+import time
 import urllib.error
 
 from apify_api import call
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_TOTAL_USD = 0.50  # teto de custo de uma rodada de testes
+
+
+def refresh_final_costs(results, wait_secs=90):
+    """O usageTotalUsd lido logo ao fim da execução ainda não está fechado (vinha até 80x menor).
+    Espera e relê cada execução para gravar o custo final."""
+    if not any(r.get("run_id") for r in results):
+        return
+    time.sleep(wait_secs)
+    for r in results:
+        if not r.get("run_id"):
+            continue
+        try:
+            run = call("GET", f"/actor-runs/{r['run_id']}") or {}
+        except urllib.error.HTTPError:
+            continue
+        if run.get("usageTotalUsd") is not None:
+            r["cost_usd"] = round(run["usageTotalUsd"], 5)
+            r["cost_final"] = True
 
 
 def main():
@@ -41,7 +60,7 @@ def main():
             cost = run.get("usageTotalUsd") or 0
             spent += cost
             results.append({
-                "actor": name, "case": i, "status": run.get("status"),
+                "actor": name, "case": i, "status": run.get("status"), "run_id": run.get("id"),
                 "items": len(items), "errors": sum(1 for x in items if x.get("error")),
                 "seconds": (run.get("stats") or {}).get("runTimeSecs"),
                 "cost_usd": round(cost, 5), "status_message": run.get("statusMessage"),
@@ -50,6 +69,8 @@ def main():
                            if k in ("url", "title", "screenshotUrl", "error", "errorMessage", "lastmod", "published",
                                      "emailProvider")},
             })
+    refresh_final_costs(results)
+    spent = sum(r.get("cost_usd") or 0 for r in results)
     out = {"ran_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "total_cost_usd": round(spent, 4), "results": results}
     path = ROOT / "data" / "ops" / "smoke.json"
