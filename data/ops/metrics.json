@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-30T05:59:25+00:00",
-  "monthly_usage_usd": 1.479066542351629,
+  "collected_at": "2026-12-30T10:55:40+00:00",
+  "monthly_usage_usd": 1.4867623269244472,
   "monthly_cap_usd": 5,
   "revenue_usd": null,
   "actors": [
@@ -9,56 +9,56 @@
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 174,
-      "last_run": "2026-12-29T17:57:01.108Z"
+      "runs_total": 177,
+      "last_run": "2026-12-30T10:54:53.239Z"
     },
     {
       "name": "sitemap-url-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 174,
-      "last_run": "2026-12-29T17:56:43.602Z"
+      "runs_total": 177,
+      "last_run": "2026-12-30T10:54:43.774Z"
     },
     {
       "name": "website-screenshot",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 195,
-      "last_run": "2026-12-29T17:56:30.928Z"
+      "runs_total": 200,
+      "last_run": "2026-12-30T10:54:30.789Z"
     },
     {
       "name": "tech-stack-detector",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 157,
-      "last_run": "2026-12-29T17:57:16.890Z"
+      "runs_total": 161,
+      "last_run": "2026-12-30T10:55:10.696Z"
     },
     {
       "name": "pdf-text-extractor",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 135,
-      "last_run": "2026-12-29T17:57:26.735Z"
+      "runs_total": 138,
+      "last_run": "2026-12-30T10:55:21.185Z"
     },
     {
       "name": "on-page-seo-audit",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 123,
-      "last_run": "2026-12-29T17:57:40.822Z"
+      "runs_total": 126,
+      "last_run": "2026-12-30T10:55:30.739Z"
     },
     {
       "name": "image-ocr-text",
       "public": false,
       "users_total": 1,
       "users_30d": 0,
-      "runs_total": 114,
-      "last_run": "2026-12-29T17:57:53.002Z"
+      "runs_total": 116,
+      "last_run": "2026-12-30T10:55:38.818Z"
     },
     {
       "name": "bulk-http-request",
