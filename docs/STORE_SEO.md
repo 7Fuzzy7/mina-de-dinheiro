@@ -18,7 +18,7 @@ set in the Console.
 | Bulk PDF Text Extractor | 151 | PDF to text in bulk: full text, text per page, page ranges and metadata from PDF URLs. No browser, no start fee. $0.002 per PDF; failed files are free. |
 | Bulk OCR - Image to Text & Scanned PDF OCR | 152 | Bulk OCR for images and scanned PDFs: text, confidence and line boxes in 20 languages. $0.003 per page, no start fee; blank pages and failures are free. |
 | On-Page SEO Audit - Bulk SEO Checker | 146 | Bulk on-page SEO checker: titles, meta, H1, canonicals, noindex, schema, alt text and links for any URL list, with a 0-100 score. $0.002 per page. |
-| Bulk HTTP Request & API Caller | 148 | Send bulk HTTP requests to any API: GET, POST, PUT, PATCH, DELETE with headers and JSON bodies; get status and parsed JSON. Network errors are free. |
+| Bulk HTTP Request & API Caller | 153 | Bulk HTTP request and API caller for Clay, n8n and Make: GET, POST, PUT, PATCH, DELETE with JSON; parsed answers, rows to a webhook. Network errors free. |
 | Bulk Image & File Downloader - Dataset or URLs to ZIP | 150 | Bulk image and file downloader: files from URLs, a CSV, Google Sheet, web pages or a dataset, public links, optional ZIP. $0.0015 per file up to 5 MB. |
 | Bulk Domain Availability Checker - RDAP & DNS | 146 | Bulk domain availability checker: available or registered, registrar, expiry date and nameservers from official RDAP. $0.0004 per domain answered. |
 

@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "bulk-http-request",
   "title": "Bulk HTTP Request & API Caller",
-  "description": "Send GET, POST, PUT, PATCH or DELETE requests to any API in bulk with headers, query params and JSON or form bodies; get status, headers and parsed JSON back. $0.002 per request answered; network errors are free.",
+  "description": "Send GET, POST, PUT, PATCH or DELETE requests to any API in bulk with headers, query params and JSON or form bodies; get status, headers and parsed JSON back, optionally POSTed to your webhook. $0.002 per request answered; network errors are free.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",
