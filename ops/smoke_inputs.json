@@ -40,7 +40,8 @@
   "bulk-http-request": [
     {"requests": [{"url": "https://jsonplaceholder.typicode.com/todos/1", "label": "read-one"}, {"url": "https://jsonplaceholder.typicode.com/posts", "method": "POST", "json": {"title": "Hello", "userId": 1}, "label": "create-one"}], "maxResults": 2},
     {"urls": ["https://pypi.org/pypi/httpx/json", "https://registry.npmjs.org/left-pad/latest"], "headers": {"Accept": "application/json"}, "includeResponseHeaders": false, "maxResponseKb": 64, "maxResults": 2},
-    {"urls": ["https://this-domain-does-not-exist-xyz.com/api", "http://127.0.0.1/admin"], "maxRetries": 0, "maxResults": 2}
+    {"urls": ["https://this-domain-does-not-exist-xyz.com/api", "http://127.0.0.1/admin"], "maxRetries": 0, "maxResults": 2},
+    {"requests": [{"url": "https://jsonplaceholder.typicode.com/todos/2", "lookupKey": "row-2"}], "callbackUrl": "https://jsonplaceholder.typicode.com/posts", "maxResults": 1}
   ],
   "bulk-file-downloader": [
     {"urls": ["https://raw.githubusercontent.com/py-pdf/pypdf/main/resources/crazyones.pdf", "https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif"], "createZip": true, "maxResults": 2},

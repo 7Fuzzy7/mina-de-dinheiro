@@ -8,7 +8,7 @@
       "type": "array",
       "editor": "json",
       "sectionCaption": "What to send",
-      "description": "List of requests. Each one is an object with a url and, optionally, method (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS), headers, params (query string), one body (json, body as text, or form fields) and a label that is copied to the output so you can match results to your rows. Values you leave out come from the defaults below.",
+      "description": "List of requests. Each one is an object with a url and, optionally, method (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS), headers, params (query string), one body (json, body as text, or form fields) and a label (or lookupKey) that is copied to the output so you can match results to your rows. Values you leave out come from the defaults below.",
       "prefill": [
         {
           "url": "https://jsonplaceholder.typicode.com/todos/1",
@@ -142,6 +142,20 @@
       "type": "boolean",
       "default": true,
       "description": "Add the headers the server sent back (rate-limit counters, pagination links, ETags)."
+    },
+    "callbackUrl": {
+      "title": "Callback URL (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "sectionCaption": "Send each result to your webhook",
+      "description": "If set, every dataset row is also POSTed here as JSON as soon as its request finishes, including rows with an error, the way Clay, n8n and Make webhooks receive results. Free. Redirects are not followed and private or internal addresses are refused. Each row gets callbackStatus and callbackError so you can see what your webhook answered."
+    },
+    "callbackAuthorization": {
+      "title": "Callback Authorization header (secret)",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true,
+      "description": "Optional Authorization header for the callback, for example 'Bearer ...'. Stored encrypted by Apify and never written to the output."
     }
   },
   "required": []

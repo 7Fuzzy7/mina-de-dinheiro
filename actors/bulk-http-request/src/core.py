@@ -10,6 +10,9 @@ Regras:
 - Bloqueia endereços internos (loopback, rede privada, link-local, metadados de
   nuvem) em toda URL, inclusive nos redirecionamentos.
 - Nunca devolve os cabeçalhos enviados (podem conter tokens), só os nomes.
+- Callback opcional: cada linha do dataset também é enviada por POST (JSON) a uma
+  URL do próprio usuário (padrão de Clay e n8n). O envio é grátis, não segue
+  redirecionamentos e respeita o mesmo bloqueio de endereços internos.
 """
 import asyncio
 import base64
@@ -135,6 +138,8 @@ def build_request(item: Any, index: int, defaults: dict) -> dict:
         if (json_body is not None or text_body is not None or form_body) and method not in BODY_METHODS:
             raise InputError(f"{where}: {method} requests cannot have a body; use POST, PUT, PATCH or DELETE.")
         label = item.get("label")
+        if label is None:
+            label = item.get("lookupKey")  # mesmo nome usado por outros Actors de HTTP
         return {
             "index": index,
             "label": None if label is None else str(label)[:200],
@@ -148,7 +153,9 @@ def build_request(item: Any, index: int, defaults: dict) -> dict:
         }
     except InputError as exc:
         url = item.get("url") if isinstance(item, dict) else item
-        return {"index": index, "label": item.get("label") if isinstance(item, dict) else None,
+        label = (item.get("label") if item.get("label") is not None else item.get("lookupKey")) \
+            if isinstance(item, dict) else None
+        return {"index": index, "label": None if label is None else str(label)[:200],
                 "url": None if url is None else str(url)[:500], "invalid": str(exc)}
 
 
@@ -185,6 +192,14 @@ def validate_input(raw: dict) -> dict:
     if not items:
         raise InputError("Add at least one request to 'requests' or one URL to 'urls'.")
     max_results = _bounded_int(raw, "maxResults", 1000, 1, 100_000)
+    callback = str(raw.get("callbackUrl") or "").strip()
+    if callback:
+        callback = _check_url(callback, "callbackUrl")
+    callback_auth = str(raw.get("callbackAuthorization") or "").strip()
+    if "\r" in callback_auth or "\n" in callback_auth:
+        raise InputError("callbackAuthorization must be a single line.")
+    if callback_auth and not callback:
+        raise InputError("callbackAuthorization needs a callbackUrl.")
     return {
         "requests": [build_request(it, n, defaults) for n, it in enumerate(items)],
         "maxResults": max_results,
@@ -196,6 +211,8 @@ def validate_input(raw: dict) -> dict:
         "followRedirects": bool(raw.get("followRedirects", True)),
         "parseJson": bool(raw.get("parseJson", True)),
         "includeResponseHeaders": bool(raw.get("includeResponseHeaders", True)),
+        "callbackUrl": callback or None,
+        "callbackAuthorization": callback_auth or None,
     }
 
 
@@ -395,6 +412,46 @@ async def send_request(req: dict, client: Any, params: dict, resolver: Resolver 
     return error_record(req, f"{last_err}; not charged.", attempts)
 
 
+CALLBACK_RETRY_STATUSES = RETRY_STATUSES | {500}
+
+
+async def deliver_callback(rec: dict, client: Any, params: dict, resolver: Resolver = system_resolver,
+                           sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> dict:
+    """POST da linha (JSON) para a callbackUrl do usuário. Grátis; nunca derruba a linha.
+
+    Devolve {'callbackStatus': int|None, 'callbackError': str|None}. Uma nova tentativa
+    em erro de rede, timeout, 429 ou 5xx; sem redirecionamentos.
+    """
+    url = params["callbackUrl"]
+    headers = {"Content-Type": "application/json", "User-Agent": DEFAULT_USER_AGENT}
+    if params.get("callbackAuthorization"):
+        headers["Authorization"] = params["callbackAuthorization"]
+    payload = json.dumps(rec, ensure_ascii=False, default=str).encode("utf-8")
+    last = ""
+    for attempt in range(2):
+        try:
+            await ensure_public(url, resolver)
+            resp = await asyncio.wait_for(
+                client.post(url, content=payload, headers=headers, follow_redirects=False),
+                params["requestTimeoutSecs"])
+            if resp.status_code < 300:
+                return {"callbackStatus": resp.status_code, "callbackError": None}
+            last = f"Callback answered HTTP {resp.status_code}"
+            if resp.status_code not in CALLBACK_RETRY_STATUSES:
+                return {"callbackStatus": resp.status_code, "callbackError": last}
+            status = resp.status_code
+        except BlockedAddress as exc:
+            return {"callbackStatus": None,
+                    "callbackError": f"Callback blocked: {exc}. Only public addresses are allowed."}
+        except asyncio.TimeoutError:
+            last, status = f"Callback timed out after {params['requestTimeoutSecs']} s", None
+        except Exception as exc:
+            last, status = f"Callback failed ({type(exc).__name__}: {_short(exc)})", None
+        if attempt == 0:
+            await sleep(1)
+    return {"callbackStatus": status, "callbackError": last}
+
+
 async def fetch_records(params: dict, client: Any, log: Callable = print,
                         resolver: Resolver = system_resolver,
                         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> AsyncIterator[dict]:
@@ -409,6 +466,8 @@ async def fetch_records(params: dict, client: Any, log: Callable = print,
     async def one(r):
         async with sem:
             rec = await send_request(r, client, params, resolver, sleep)
+            if params.get("callbackUrl"):
+                rec.update(await deliver_callback(rec, client, params, resolver, sleep))
             if delay and not r.get("invalid"):
                 await sleep(delay)
             return rec

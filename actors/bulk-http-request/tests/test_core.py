@@ -294,3 +294,107 @@ def test_send_request_timeout_is_free():
 
     rec = run(go())
     assert rec["error"].startswith("Timed out") and rec["statusCode"] is None
+
+
+# ---------------------------------------------------------------- callback e lookupKey
+
+def test_lookup_key_is_alias_of_label():
+    params = params_for(reqs=[{"url": "https://api.test/a", "lookupKey": "row-7"},
+                              {"url": "https://api.test/b", "label": "L", "lookupKey": "ignored"},
+                              {"url": "ftp://bad", "lookupKey": "row-9"}])
+    reqs = params["requests"]
+    assert [r["label"] for r in reqs] == ["row-7", "L", "row-9"]
+    assert reqs[2]["invalid"]
+
+
+def test_callback_url_validation():
+    assert params_for()["callbackUrl"] is None
+    assert params_for(callbackUrl="hooks.test/in")["callbackUrl"] == "https://hooks.test/in"
+    with pytest.raises(InputError):
+        params_for(callbackUrl="ftp://hooks.test/in")
+    with pytest.raises(InputError):
+        params_for(callbackAuthorization="Bearer x")
+    with pytest.raises(InputError):
+        params_for(callbackUrl="https://hooks.test/in", callbackAuthorization="a\nb")
+
+
+def test_callback_posts_every_row_including_failures():
+    seen = []
+
+    def handler(request):
+        if request.url.host == "hooks.test":
+            seen.append((dict(request.headers), json.loads(request.content)))
+            return httpx.Response(200)
+        return httpx.Response(200, json={"ok": True})
+
+    params = params_for(reqs=[{"url": "https://api.test/a", "lookupKey": "r1"},
+                              {"url": "https://evil.test/meta", "label": "r2"}],
+                        callbackUrl="https://hooks.test/in", callbackAuthorization="Bearer cb-secret")
+    recs = collect(params, handler)
+    assert [r["callbackStatus"] for r in recs] == [200, 200]
+    assert all(r["callbackError"] is None for r in recs)
+    assert recs[0]["error"] is None and recs[1]["error"]  # a linha bloqueada segue grátis
+    labels = sorted(body["label"] for _, body in seen)
+    assert labels == ["r1", "r2"]
+    assert all(h["authorization"] == "Bearer cb-secret" for h, _ in seen)
+    assert all(h["content-type"] == "application/json" for h, _ in seen)
+    assert "cb-secret" not in json.dumps(recs)  # o segredo nunca vai para o dataset
+
+
+def test_callback_retries_once_then_reports_error_without_touching_row():
+    calls = {"n": 0}
+
+    def handler(request):
+        if request.url.host == "hooks.test":
+            calls["n"] += 1
+            return httpx.Response(503)
+        return httpx.Response(200, json={"v": 1})
+
+    recs = collect(params_for(callbackUrl="https://hooks.test/in"), handler)
+    assert calls["n"] == 2
+    assert recs[0]["callbackStatus"] == 503 and "503" in recs[0]["callbackError"]
+    assert recs[0]["error"] is None and recs[0]["json"] == {"v": 1}  # a requisição segue cobrável
+
+
+def test_callback_4xx_is_not_retried_and_redirect_not_followed():
+    calls = {"n": 0}
+
+    def handler(request):
+        if request.url.host == "hooks.test":
+            calls["n"] += 1
+            if request.url.path == "/moved":
+                return httpx.Response(302, headers={"location": "http://169.254.169.254/"})
+            return httpx.Response(401)
+        return httpx.Response(200, json={})
+
+    recs = collect(params_for(callbackUrl="https://hooks.test/in"), handler)
+    assert calls["n"] == 1 and recs[0]["callbackStatus"] == 401
+    calls["n"] = 0
+    recs = collect(params_for(callbackUrl="https://hooks.test/moved"), handler)
+    assert calls["n"] == 1 and recs[0]["callbackStatus"] == 302 and recs[0]["callbackError"]
+
+
+def test_callback_to_internal_address_is_blocked():
+    def handler(request):
+        assert request.url.host != "evil.test"
+        return httpx.Response(200, json={})
+
+    recs = collect(params_for(callbackUrl="https://evil.test/in"), handler)
+    assert recs[0]["callbackStatus"] is None
+    assert recs[0]["callbackError"].startswith("Callback blocked")
+    assert recs[0]["error"] is None
+
+
+def test_callback_network_error_is_reported():
+    def handler(request):
+        if request.url.host == "hooks.test":
+            raise httpx.ConnectError("refused")
+        return httpx.Response(200, json={})
+
+    recs = collect(params_for(callbackUrl="https://hooks.test/in"), handler)
+    assert recs[0]["callbackStatus"] is None and "ConnectError" in recs[0]["callbackError"]
+
+
+def test_no_callback_fields_without_callback_url():
+    recs = collect(params_for(), lambda r: httpx.Response(200, json={}))
+    assert "callbackStatus" not in recs[0]

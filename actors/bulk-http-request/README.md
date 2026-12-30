@@ -10,7 +10,8 @@ Send HTTP requests to any REST API in bulk, or one API call at a time from Clay,
 - **Secret API key field**: the `authorization` input is stored encrypted by Apify, is never written to the output and is removed automatically when a redirect goes to another host.
 - **Parsed answers**: JSON answers land in the `json` field as real objects; other text goes to `body`; images, PDFs and other binary answers come back as base64.
 - **Retries and rate limits**: retries network errors and HTTP 429, 502, 503 and 504 with backoff, honoring `Retry-After`; control parallel requests and add a pause after each request.
-- **Order kept**: results come back in the same order as your input, with your own `label` copied to each row so you can join them back to a spreadsheet or CRM.
+- **Order kept**: results come back in the same order as your input, with your own `label` (or `lookupKey`) copied to each row so you can join them back to a spreadsheet or CRM.
+- **Results to your webhook**: set `callbackUrl` and every row is also POSTed to it as JSON as soon as its request finishes, the way Clay, n8n and Make receive results. Free, with an optional secret `callbackAuthorization` header.
 - **Safe by default**: requests to private, loopback, link-local and cloud metadata addresses are refused, including after redirects.
 
 ## Use cases
@@ -48,6 +49,8 @@ Send HTTP requests to any REST API in bulk, or one API call at a time from Clay,
 | `parseJson` | true | Parse JSON answers into the `json` field. |
 | `maxResponseKb` | 1024 | Answers above this size are cut and flagged. |
 | `includeResponseHeaders` | true | Return the response headers. |
+| `callbackUrl` | — | Optional webhook: each row is also POSTed here as JSON (free). |
+| `callbackAuthorization` | — | Secret `Authorization` header for the callback. |
 
 Example (the exact input of our test run on Apify, 17 Dec 2026):
 
@@ -97,7 +100,7 @@ One dataset item per request, in input order. This is the second item of the run
 
 The whole run (2 requests, both answered) took 2.7 seconds. At the listed price those 2 answered requests cost $0.004.
 
-`ok` is true for 2xx answers. A 404 or 500 answer is still a real answer: it has `statusCode` and the error body from the API, and `error` stays empty. Requests that got no answer have `statusCode: null` and a readable `error`. Header values you sent are never returned, only their names. Export as JSON, CSV or Excel, or read the dataset through the Apify API.
+`ok` is true for 2xx answers. A 404 or 500 answer is still a real answer: it has `statusCode` and the error body from the API, and `error` stays empty. Requests that got no answer have `statusCode: null` and a readable `error`. Header values you sent are never returned, only their names. With `callbackUrl` set, each row also gets `callbackStatus` (the HTTP status your webhook answered) and `callbackError` (empty when the webhook answered 2xx); the row POSTed to the webhook is the same item without these two fields. Export as JSON, CSV or Excel, or read the dataset through the Apify API.
 
 ## Pricing
 
@@ -116,6 +119,7 @@ The Actor only sends the requests you describe to the URLs you give it and retur
 - No JavaScript, cookie jar or browser session: this is a plain HTTP client, not a scraper.
 - Answers are kept up to 8 MB each (1 MB by default); larger ones are cut and flagged with `bodyTruncated`.
 - No file upload (multipart) in this version.
+- The callback is tried twice at most (once more after a network error, a timeout, a 429 or a 5xx answer), does not follow redirects and only goes to public addresses; a webhook that fails never changes the row or its price.
 
 ## FAQ
 
@@ -124,5 +128,7 @@ The Actor only sends the requests you describe to the URLs you give it and retur
 **How do I keep my API key safe?** Put it in the `authorization` field. Apify stores it encrypted, the Actor never writes it to the dataset, and it is not forwarded to a different host after a redirect.
 
 **Can I call it once per row from Clay, n8n or Make?** Yes. Send one request per run with a `label`, or batch many rows in one run to save start-up time; the price per request is the same.
+
+**Can it send the results straight to my n8n, Make or Clay webhook?** Yes. Put the webhook address in `callbackUrl`; each row is POSTed there as JSON when its request finishes, at no extra cost, and `label` or `lookupKey` tells you which of your rows it belongs to.
 
 **Does it follow pagination by itself?** No. List the page URLs or `params` you need; each one is a request.
