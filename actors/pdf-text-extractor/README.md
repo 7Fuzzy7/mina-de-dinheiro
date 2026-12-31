@@ -1,6 +1,6 @@
 # Bulk PDF Text Extractor
 
-PDF to text in bulk: paste a list of PDF URLs and get clean, searchable text for each document, the text of every page separately, and the document metadata (title, subject, producer, creation and modification dates). It downloads each file once with a plain HTTP request, with no browser, and you pay only for PDFs where text was actually extracted. Scanned, password-protected, broken or oversized files are listed with the reason and cost nothing.
+PDF to text in bulk: paste a list of PDF URLs and get clean, searchable text for each document, the text of every page separately, and the document metadata (title, subject, producer, creation and modification dates). It downloads each file once with a plain HTTP request, with no browser, and you pay one flat price only for PDFs where text was actually extracted, with no per-page fee, however long the document. Scanned, password-protected, broken or oversized files are listed with the reason and cost nothing.
 
 ## What it does
 
@@ -89,7 +89,7 @@ A failed PDF keeps `url`, `finalUrl` when there was a response, and `error`, for
 
 ## Pricing
 
-Pay per event: **$2.00 per 1,000 PDFs with extracted text** ($0.002 per PDF), with no start fee and no charge per page, so a run of 10 PDFs costs $0.02 in results. Failed PDFs cost nothing. Platform usage is small because there is no browser, no proxy and no OCR engine; the Actor runs on 512 MB of memory by default.
+Pay per event: **$2.00 per 1,000 PDFs with extracted text** ($0.002 per PDF), with no start fee and no charge per page, so a run of 10 PDFs costs $0.02 in results, and a 300-page report costs the same $0.002 as a 3-page memo. Failed PDFs cost nothing. Platform usage is small because there is no browser, no proxy and no OCR engine; the Actor runs on 512 MB of memory by default.
 
 | PDFs extracted | Price for results |
 | --- | --- |
