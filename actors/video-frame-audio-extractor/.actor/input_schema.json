@@ -1,0 +1,177 @@
+{
+  "title": "Video Frame & Audio Extractor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "videoUrls": {
+      "title": "Video file URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Direct links to video files (.mp4, .webm, .mov, .mkv, .avi, .m4v...) or audio files. One result per URL. Links to YouTube, TikTok, Instagram, Facebook, X, Vimeo and similar platform pages are not supported and are not charged.",
+      "prefill": [
+        "https://download.samplelib.com/mp4/sample-5s.mp4"
+      ]
+    },
+    "frameMode": {
+      "title": "Frame mode",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "count",
+        "interval",
+        "timestamps",
+        "none"
+      ],
+      "enumTitles": [
+        "N frames evenly spaced",
+        "One frame every N seconds",
+        "Frames at exact timestamps",
+        "No frames (metadata and/or audio only)"
+      ],
+      "default": "count",
+      "description": "How to pick frames: 'count' takes frameCount frames spread evenly over the video (or the clip window); 'interval' takes one frame every intervalSecs seconds; 'timestamps' takes a frame at each value in timestamps; 'none' extracts no frames."
+    },
+    "frameCount": {
+      "title": "Number of frames (count mode)",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Frames per video in 'count' mode, taken at the centre of equal slices so you avoid black first frames."
+    },
+    "intervalSecs": {
+      "title": "Seconds between frames (interval mode)",
+      "type": "number",
+      "default": 10,
+      "minimum": 0.1,
+      "maximum": 3600,
+      "description": "In 'interval' mode, one frame every this many seconds, starting at clipStartSecs."
+    },
+    "timestamps": {
+      "title": "Timestamps (timestamps mode)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "In 'timestamps' mode, the moments to capture, in seconds (12.5) or hh:mm:ss (00:01:30). Moments past the end of the video are skipped and not charged."
+    },
+    "maxFramesPerVideo": {
+      "title": "Max frames per video",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Upper limit of frames per video in any mode, to keep the cost of long videos under control."
+    },
+    "frameFormat": {
+      "title": "Frame image format",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "jpg",
+        "png",
+        "webp"
+      ],
+      "default": "jpg",
+      "description": "JPEG (small, good quality), PNG (lossless) or WebP (smallest)."
+    },
+    "frameWidth": {
+      "title": "Frame width (px)",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 3840,
+      "description": "Resize frames to this width keeping the aspect ratio (e.g. 1280 or 512 for AI vision models). 0 keeps the original size."
+    },
+    "extractAudio": {
+      "title": "Extract audio track",
+      "type": "boolean",
+      "default": false,
+      "description": "Also save the audio track of each video as a separate file (MP4 to MP3, for example). Charged per started minute of audio delivered."
+    },
+    "audioFormat": {
+      "title": "Audio format",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "mp3",
+        "m4a",
+        "wav",
+        "flac"
+      ],
+      "default": "mp3",
+      "description": "MP3 or M4A (AAC) for small files, WAV or FLAC for lossless audio (e.g. for speech-to-text)."
+    },
+    "audioBitrateKbps": {
+      "title": "Audio bitrate (kbps)",
+      "type": "integer",
+      "default": 128,
+      "minimum": 32,
+      "maximum": 320,
+      "description": "Bitrate for MP3 and M4A. Ignored for WAV and FLAC."
+    },
+    "clipStartSecs": {
+      "title": "Clip start (seconds)",
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "description": "Only use the part of each video from this second. Applies to count and interval frames and to the audio."
+    },
+    "clipDurationSecs": {
+      "title": "Clip length (seconds)",
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "description": "Only use this many seconds from clipStartSecs. 0 means until the end of the video."
+    },
+    "maxFileSizeMb": {
+      "title": "Max file size (MB)",
+      "type": "integer",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 2000,
+      "description": "Files larger than this are skipped without charge. Raise the run memory for very large files."
+    },
+    "maxDurationMins": {
+      "title": "Max video length (minutes)",
+      "type": "integer",
+      "default": 180,
+      "minimum": 1,
+      "maximum": 600,
+      "description": "Videos longer than this are skipped without charge."
+    },
+    "maxResults": {
+      "title": "Max videos",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000,
+      "description": "Maximum number of video URLs to process in this run."
+    },
+    "maxConcurrency": {
+      "title": "Parallel videos",
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 4,
+      "description": "How many videos are downloaded and processed at the same time."
+    },
+    "requestTimeoutSecs": {
+      "title": "Download timeout (seconds)",
+      "type": "integer",
+      "default": 120,
+      "minimum": 10,
+      "maximum": 900,
+      "description": "Network timeout for each download (time without data, not total time)."
+    },
+    "maxRetries": {
+      "title": "Retries on network errors",
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Extra attempts after a network error, timeout, HTTP 429 or 5xx. Failed files are never charged."
+    }
+  },
+  "required": [
+    "videoUrls"
+  ]
+}

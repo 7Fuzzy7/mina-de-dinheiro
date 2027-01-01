@@ -53,5 +53,10 @@
     {"domains": ["google.com", "wikipedia.org"], "maxResults": 2},
     {"names": ["zq-free-check-7319"], "tlds": ["com", "io"], "maxResults": 2},
     {"domains": ["example.de", "not_a_domain"], "maxResults": 1}
+  ],
+  "video-frame-audio-extractor": [
+    {"videoUrls": ["https://raw.githubusercontent.com/7Fuzzy7/mina-de-dinheiro/main/actors/video-frame-audio-extractor/tests/fixtures/sample-12s.mp4"], "frameMode": "count", "frameCount": 3, "extractAudio": true, "audioFormat": "mp3", "maxResults": 1},
+    {"videoUrls": ["https://raw.githubusercontent.com/7Fuzzy7/mina-de-dinheiro/main/actors/video-frame-audio-extractor/tests/fixtures/sample-12s.mp4"], "frameMode": "timestamps", "timestamps": ["2", "00:00:10", "60"], "frameFormat": "png", "frameWidth": 320, "maxResults": 1},
+    {"videoUrls": ["https://www.youtube.com/watch?v=aqz-KE-bpKQ", "http://127.0.0.1/video.mp4", "https://this-domain-does-not-exist-xyz.com/a.mp4"], "maxRetries": 0, "maxResults": 3}
   ]
 }

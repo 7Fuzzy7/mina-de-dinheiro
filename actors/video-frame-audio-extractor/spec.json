@@ -1,0 +1,41 @@
+{
+  "name": "video-frame-audio-extractor",
+  "title": "Video Frame & Audio Extractor - MP4 URLs to Images & MP3",
+  "description": "Extract frames (N evenly spaced, one every X seconds or at exact timestamps) and the audio track (MP3, M4A, WAV, FLAC) from direct video file URLs with FFmpeg, plus metadata. $0.0005 per frame + $0.002 per video; failed files free.",
+  "status": "pronto para publicar",
+  "conflict_of_interest": false,
+  "demand_evidence": "Coleta diária da API pública da Apify Store (data/raw). Extração de frames de vídeo: kantolabs/video-frame-extractor 473 usuários/30d em 24/12/2026 → 607 em 01/01/2027 (269 nos últimos 7 dias; 948 em 90 dias), US$ 0,002 por frame + 2 eventos, 0 avaliações; seemuapps/video-frame-extractor 66 (US$ 0,002 por frame, 0 avaliações). Processamento de arquivo de vídeo direto (critério do doc: passar de ~150 usuários/30d somados): gazidev/media-converter 74 → 106 em 7 dias (53 nos últimos 7 dias; US$ 0,01 por minuto de vídeo), whitewalk/ffmpeg-cloud-mcp 31 (US$ 0,01 por operação), kantolabs/video-ocr 22: 159 somados em 01/01/2027. Nenhum concorrente do nicho tem avaliação.",
+  "data_source": {
+    "url": "Arquivo de vídeo ou áudio em cada URL direta informada pelo usuário (uma requisição HTTP GET por arquivo); processamento local com FFmpeg",
+    "official_or_open": true,
+    "requires_login": false,
+    "bypasses_blocking": false,
+    "personal_data": false,
+    "terms_url": "https://www.rfc-editor.org/rfc/rfc9110",
+    "terms_allow_automation": true
+  },
+  "pricing": {
+    "event": "frame-extracted",
+    "price_usd": 0.0005,
+    "extra_events": {
+      "video-processed": 0.002,
+      "audio-minute": 0.002
+    },
+    "typical_run": {
+      "results": 100,
+      "price_per_result": 0.0007,
+      "start_fee": 0.0,
+      "memory_gb": 0.5,
+      "seconds": 180,
+      "proxy_gb": 0.0,
+      "external_api_usd": 0.005
+    }
+  },
+  "reviews": {
+    "d7": null,
+    "d15": null,
+    "d30": null,
+    "d60": null
+  },
+  "notes": "Perfil típico: 10 vídeos de ~50 MB com 10 frames cada (100 frames a US$ 0,0005 + 10 vídeos a US$ 0,002 = US$ 0,07, ou US$ 0,0007 por frame) em 180 s com 512 MB; external_api_usd = gravações no key-value store a US$ 0,05/1.000: margem 65%. Pessimistas (factory/economics.py): 600 s no mesmo lote 48%; 1 vídeo com 1 frame em 20 s 54%; 1 vídeo com 10 frames em 30 s 60%; 10 min de áudio em 90 s 68%. Medido localmente em 01/01/2027: 10 frames de um vídeo 1080p de 2 min em 3,5 s de CPU e 2 min de áudio para MP3 em 0,8 s; como o CU da Apify é proporcional à CPU (4 GB = 1 núcleo), o custo por frame fica em ~US$ 0,0001. Sem transcodificação de vídeo (o item caro de CPU); a conversão de vídeo fica para depois, só com uso real. Recusa sem cobrança links de YouTube, TikTok, Instagram, Facebook, X, Vimeo e outras plataformas (os termos delas proíbem baixar), páginas HTML, endereços internos, arquivos acima de maxFileSizeMb ou maxDurationMins, repetidos e arquivos sem vídeo/áudio legível. O usuário é responsável pelos direitos sobre os arquivos que processa. Campos de autor ou título embutidos no arquivo não são devolvidos."
+}

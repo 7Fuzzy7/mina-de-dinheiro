@@ -1,0 +1,62 @@
+{
+  "actorSpecification": 1,
+  "name": "video-frame-audio-extractor",
+  "title": "Video Frame & Audio Extractor - MP4 URLs to Images & MP3",
+  "description": "Extract frames (N evenly spaced, one every X seconds or at exact timestamps) and the audio track (MP3, M4A, WAV, FLAC) from direct video file URLs with FFmpeg, plus metadata. $0.0005 per frame + $0.002 per video; failed files free.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Videos",
+          "transformation": {
+            "fields": [
+              "index",
+              "status",
+              "fileName",
+              "durationSecs",
+              "width",
+              "height",
+              "fps",
+              "videoCodec",
+              "audioCodec",
+              "framesExtracted",
+              "frames",
+              "audio",
+              "sizeBytes",
+              "url",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "durationSecs": {
+                "label": "Duration (s)",
+                "format": "number"
+              },
+              "framesExtracted": {
+                "label": "Frames",
+                "format": "number"
+              },
+              "sizeBytes": {
+                "label": "Size (bytes)",
+                "format": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 512,
+    "timeoutSecs": 3600
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 8192
+}

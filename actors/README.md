@@ -12,6 +12,7 @@
 | bulk-http-request | US$ 2,00 / 1.000 requisições respondidas (erros de rede grátis) | pronto (17/12), aguardando aprovação de publicação |
 | bulk-file-downloader | US$ 1,50 / 1.000 arquivos (5 MB incluídos; US$ 0,0015 por 5 MB extras; falhas grátis) | pronto (18/12), aguardando aprovação de publicação |
 | domain-availability-checker | US$ 0,40 / 1.000 domínios respondidos (desconhecidos e inválidos grátis) | pronto (26/12), aguardando aprovação de publicação |
+| video-frame-audio-extractor | US$ 0,50 / 1.000 frames + US$ 0,002 por vídeo + US$ 0,002 por minuto de áudio (falhas grátis) | pronto (01/01/2027), aguardando aprovação de publicação |
 
 Cada push nesta pasta dispara `.github/workflows/ops.yml`: trava de custo, deploy na Apify (só quem passa no portão de qualidade) e métricas.
 
