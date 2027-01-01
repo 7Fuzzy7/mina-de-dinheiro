@@ -21,10 +21,12 @@ set in the Console.
 | Bulk HTTP Request & API Caller | 153 | Bulk HTTP request and API caller for Clay, n8n and Make: GET, POST, PUT, PATCH, DELETE with JSON; parsed answers, rows to a webhook. Network errors free. |
 | Bulk Image & File Downloader - Dataset or URLs to ZIP | 150 | Bulk image and file downloader: files from URLs, a CSV, Google Sheet, web pages or a dataset, public links, optional ZIP. $0.0015 per file up to 5 MB. |
 | Bulk Domain Availability Checker - RDAP & DNS | 146 | Bulk domain availability checker: available or registered, registrar, expiry date and nameservers from official RDAP. $0.0004 per domain answered. |
+| Video Frame & Audio Extractor - MP4 URLs to Images & MP3 | 149 | Video frame extractor for direct video file URLs: N frames, one every X seconds or exact timestamps as JPG, PNG or WebP, plus MP3 audio and metadata. |
 
 Notes
 
-- Website Screenshot, RSS and Bulk HTTP Request carry no price on purpose:
-  their price (start fee, per-item price) is still an open decision.
+- Website Screenshot, RSS, Bulk HTTP Request and Video Frame & Audio Extractor
+  carry no price on purpose: their price (start fee, per-item or per-video
+  price) is still an open decision.
 - If a price changes, update the SEO description together with the README,
   `spec.json` and `.actor/actor.json`.
