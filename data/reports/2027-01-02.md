@@ -230,8 +230,46 @@ Premissas: paying_share=0.1, results_per_paying_user=500, apify_commission=0.2. 
 | apify/web-fetch | 74276 | 0.00045 | 1336.97 |
 | tubetext/instagram-reels-transcript | 3292 | 0.01 | 1316.8 |
 
+## 9. Nichos leves em alta (dentro das regras; contra 2026-12-19)
+
+Sem redes sociais, dados de pessoas, contatos ou e-commerce; mín. 25 usuários em 30d e ganho de 20% ou mais. É triagem: cada nicho ainda precisa de fonte oficial ou aberta, sem conta nova nem API paga, e margem de 50%.
+
+
+| slug | users_30d | users_30d_before | gain | primary_price_usd | rating | title |
+| --- | --- | --- | --- | --- | --- | --- |
+| apify/web-fetch | 74276 | 51145 | 23131 | 0.00045 | 5 | Web Fetch |
+| apify/rag-web-browser | 31663 | 20033 | 11630 | 0.00228 | 4.66 | RAG Web Browser |
+| apify/screenshot-url | 10990 | 4095 | 6895 |  | 3.88 | Website Screenshot Generator |
+| apify/website-content-crawler | 16844 | 13151 | 3693 |  | 4.8 | Website Content Crawler |
+| apify/openrouter | 3938 | 1507 | 2431 | 0.0001 | 4.92 | OpenRouter |
+| tri_angle/fast-similarweb-scraper | 3387 | 1797 | 1590 | 0.002 | 5.0 | Similarweb Fast Scraper |
+| trakk/ahrefs-seo-scraper | 1539 | 698 | 841 | 0.0036 |  | Ahrefs Scraper — Backlinks, Traffic, Keywords & AI Visibilit |
+| scrapesmith/google-search-scraper | 774 |  | 774 | 0.0004 |  | Google Search Scraper - ($0.35/1000 Pages) |
+| memo23/keyword-metrics | 1856 | 1098 | 758 | 0.25 |  | Keyword Volume, Search Volume & CPC — Google Keyword Planner |
+| scraperlink/google-search-results-serp-scraper | 2781 | 2228 | 553 | 0.0005 | 4.8 | Google Search Results (~$0.05/1K Results) |
+| precisionlabs/keyword-search-volume | 607 | 66 | 541 | 0.0015 |  | Keyword Search Volume API: Google Keyword Planner & CPC |
+| magenta_waterwheel/keyword-search-volume | 1460 | 922 | 538 | 0.0006 |  | Keyword Planner API: Google Search Volume, CPC & Local Keywo |
+| trakk/similarweb-scraper | 960 | 494 | 466 | 0.0008 | 5 | Similarweb Scraper · Website & AI Traffic |
+| steadyfetch/keyword-search-volume-scraper | 986 | 626 | 360 | 0.012 |  | Google Keyword Search Volume: Keyword Planner, Keyword Resea |
+| scrape.badger/google-search-scraper | 1218 | 905 | 313 | 0.002 |  | Google Search Scraper — SERP, AI Overview, Ads |
+| hyperbach/ai-search-answers | 1172 | 869 | 303 | 0.01 |  | ChatGPT Scraper: Perplexity, Gemini, AI Mode & AI Overview |
+| lergassy/google-flights-scraper | 1539 | 1246 | 293 | 0.001 | 4.86 | Google Flights Scraper 💰$1/1K — Fares, Calendar & Booking |
+| aitorsm/keyword-volume | 1190 | 936 | 254 | 0.012 |  | Keyword Search Volume & CPC: Bulk Google Keyword Planner Dat |
+| igolaizola/google-search-scraper-ppe | 879 | 635 | 244 | 0.0003 | 4.09 | Google Search Scraper ($0.15 per 1000 results) |
+| chris_elder/bulk-file-downloader | 191 |  | 191 | 0.002 |  | Bulk File & Image Downloader: Download PDFs & Files from URL |
+| santhej/keyword-research-tool | 500 | 317 | 183 | 0.002 | 5 | Keyword Research Tool: Search Volume, CPC & Keyword Ideas |
+| johnvc/google-images-api | 629 | 450 | 179 | 0.0001 | 5.0 | Google Images API - $0.10 per 1,000 - Fast Image API |
+| danitn11/flux2-klein-image-generator | 394 | 216 | 178 | 0.004 |  | FLUX.2 Klein Image Generator (Text-to-Image & Image-to-Image |
+| danitn11/minimax-h3-video-generator | 301 | 129 | 172 | 0.04 |  | MiniMax Hailuo H3 AI Video Generator (Text & Reference) |
+| lergassy/skyscanner-flights-scraper | 295 | 130 | 165 | 0.0008 |  | Skyscanner Scraper — $0.80/1K flights, agents & calendar |
+| magicfingers/techstack-detector | 160 |  | 160 | 0.002 | 4.31 | Tech Stack Detector: Website CMS, Analytics, Hosting Lookup |
+| cheapapi/website-screenshot-api | 573 | 420 | 153 | 0.00089 | 5 | Website Screenshot API — Full-Page, Element & Device Capture |
+| knagymate/apify-turo-scraper | 174 | 22 | 152 | 0.0034 | 5 | Turo.com Vehicle Listings Scraper |
+| speakvela/elevenlabs-text-to-speech | 340 | 192 | 148 | 1e-05 |  | ElevenLabs Text to Speech (v3, v4, Multilingual v2) |
+| newpo/ai-image-generator | 335 | 193 | 142 | 0.06 |  | AI Image Generator & Editor: GPT Image 2, 2.5 & 2.6 (up to 4 |
+
 ## Limitações
 
 - Reclamações em texto, issues e receita real não estão na API pública: ficam para leitura manual das páginas dos líderes mal avaliados.
 
-- Crescimento compara 30 dias com a média de 90 dias do próprio Actor; tendência entre retratos diários entra quando houver histórico.
+- Crescimento (seções 1 a 6) compara 30 dias com a média de 90 dias do próprio Actor; a seção 9 compara com o retrato de ~14 dias antes.
